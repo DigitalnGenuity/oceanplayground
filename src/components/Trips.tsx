@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { lazy, Suspense } from 'preact/compat';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Item } from '../lib/types.ts';
@@ -53,6 +54,12 @@ export default function Trip({ builtAt }: { builtAt: string }) {
   return <TripEditor key={l.id} l={l} others={s.lists.filter((x) => x.id !== l.id)} now={now} />;
 }
 
+/** Not a <details>: Chrome 153 leaves one blank when it is opened after its row has been reordered. */
+function Fields({ title, children }: { title: string; children: ComponentChildren }) {
+  const [open, setOpen] = useState(false);
+  return <div class="stop-edit"><button type="button" class="disclose" aria-expanded={open} aria-label={`Edit ${title}`} onClick={() => setOpen(!open)}>Edit</button>{open && <div class="stop-fields">{children}</div>}</div>;
+}
+
 function TripEditor({ l, others, now }: { l: Itinerary; others: Itinerary[]; now: Date }) {
   const day = today(now), live = useLive(l.stops.map((s) => s.itemId)), [map, setMap] = useState(true), [sel, setSel] = useState<string>(), [say, setSay] = useState('');
   const edit = (f: (x: Itinerary) => Itinerary) => { store().editList(l.id, f); if (store().failed) toast({ text: 'Your browser blocked saving. Export this itinerary before you close the tab.' }); };
@@ -100,7 +107,7 @@ function TripEditor({ l, others, now }: { l: Itinerary; others: Itinerary[]; now
                   {off && !ended && <p class="flag flag-changed">Your chosen day is outside this event’s dates.</p>}
                   {priced && s.override == null && lv && <p class="flag flag-changed">Price is now listed as <PriceTag price={lv.price} />. <button type="button" class="link" onClick={() => setStop(s.key, { snapshot: { ...s.snapshot, price: lv.price } })}>Use it</button></p>}
                   {s.note && <p class="stop-note">{s.note}</p>}
-                  <details class="stop-edit"><summary>Edit</summary><div class="stop-fields">
+                  <Fields title={s.snapshot.title}>
                     <label>Day<input type="date" value={s.day ?? ''} onChange={(e) => setStop(s.key, { day: isDay(e.currentTarget.value) ? e.currentTarget.value : undefined })} /></label>
                     <label>Your time<input type="time" value={s.time ?? ''} onChange={(e) => setStop(s.key, { time: e.currentTarget.value || undefined })} /></label>
                     <label>{it.type === 'dining' ? 'Meals each' : it.type === 'stay' ? 'Nights' : 'Tickets each'}<input type="number" min="0" max="99" value={s.qty ?? ''} placeholder={it.type === 'stay' ? String(l.nights) : '1'} onChange={(e) => setStop(s.key, { qty: e.currentTarget.value === '' ? undefined : Math.min(99, Math.max(0, +e.currentTarget.value)) })} /></label>
@@ -108,7 +115,7 @@ function TripEditor({ l, others, now }: { l: Itinerary; others: Itinerary[]; now
                     <label class="wide">Note<textarea maxLength={1000} rows={2} value={s.note ?? ''} onChange={(e) => setStop(s.key, { note: e.currentTarget.value.trim() || undefined })} /></label>
                     <label class="wide">Move or copy<select value="" onChange={(e) => { const [how, to] = e.currentTarget.value.split(':'); if (to) send(s, to, how === 'copy'); e.currentTarget.value = ''; }}><option value="">Choose an itinerary…</option>{others.map((o) => <option key={`m${o.id}`} value={`move:${o.id}`}>Move to {o.name}</option>)}<option value="move:new">Move to a new itinerary</option>{others.map((o) => <option key={`c${o.id}`} value={`copy:${o.id}`}>Copy to {o.name}</option>)}</select></label>
                     {it.type === 'attraction' && <p class="note wide">A planned time doesn’t mean it’s open then. Check hours with the operator.</p>}
-                  </div></details>
+                  </Fields>
                 </div>
                 <div class="stop-cost"><strong class={c.known ? '' : 'price-unknown'}>{c.known ? (c.how === 'Free' ? 'Free' : money(c.low, c.high)) : 'Price unknown'}</strong>{c.known && c.how !== 'Free' && <small>{c.how}{c.estimated && !c.yours ? ', estimate' : ''}{c.openEnded ? ', starting price' : ''}</small>}{c.yours && s.snapshot.price.state !== 'unknown' && <small>Listed: <PriceTag price={s.snapshot.price} /></small>}</div>
                 <div class="stop-tools"><button type="button" class="icon-btn grip" title="Drag to reorder" tabIndex={-1} aria-hidden="true" onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDrag({ key: s.key }); }} onPointerMove={(e) => { if (drag) setDrag({ key: drag.key, over: over(e) }); }} onPointerUp={drop} onPointerCancel={() => setDrag(null)}><Icon name="drag" /></button>
