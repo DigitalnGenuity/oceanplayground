@@ -1,0 +1,41 @@
+# Puts the built site on the "release" branch, which is what the host should serve. Nothing runs this
+# automatically: someone starts it from the Actions tab. See docs/runbook.md before the first use.
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type "release" to publish the current main
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run data validate
+      - run: npm test
+      - run: npm run build
+      - name: Commit the built files to the release branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin release; then git worktree add out -B release origin/release; else git worktree add --orphan -b release out; fi
+          rsync -a --delete --exclude .git dist/ out/
+          cd out
+          git add -A
+          git diff --cached --quiet && { echo "Nothing changed"; exit 0; }
+          git commit -q -m "Release ${GITHUB_SHA::12}"
+          git push origin release

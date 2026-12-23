@@ -1,0 +1,732 @@
+[
+ {
+  "id": "ns-government-news",
+  "publisher": "Province of Nova Scotia",
+  "url": "https://news.novascotia.ca/",
+  "content": [
+   "news"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Province of Nova Scotia",
+  "everyHours": 6,
+  "parser": 1,
+  "enabled": true,
+  "notes": "The old RSS address no longer returns a feed (checked December 23, 2026) and the news site links to none, so the page is read instead."
+ },
+ {
+  "id": "global-halifax",
+  "publisher": "Global News",
+  "url": "https://globalnews.ca/halifax/",
+  "content": [
+   "news"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 4,
+  "access": "rss",
+  "feed": "https://globalnews.ca/halifax/feed/",
+  "attribution": "Facts and link only, credited to Global News",
+  "everyHours": 6,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "the-coast",
+  "publisher": "The Coast",
+  "url": "https://www.thecoast.ca/",
+  "content": [
+   "news"
+  ],
+  "geography": "Halifax",
+  "trust": 4,
+  "access": "rss",
+  "feed": "https://www.thecoast.ca/feed/",
+  "attribution": "Facts and link only, credited to The Coast",
+  "everyHours": 6,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "ctv-atlantic",
+  "publisher": "CTV Atlantic",
+  "url": "https://www.ctvnews.ca/atlantic/nova-scotia/",
+  "content": [
+   "news"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 4,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to CTV Atlantic",
+  "everyHours": 6,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "go-rock",
+  "publisher": "Go Rock",
+  "url": "https://www.gorock.ca/",
+  "content": [
+   "news"
+  ],
+  "geography": "South Shore",
+  "trust": 3,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Go Rock",
+  "everyHours": 12,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "xfm-antigonish",
+  "publisher": "98.9 XFM",
+  "url": "https://www.989xfm.ca/",
+  "content": [
+   "news"
+  ],
+  "geography": "Antigonish",
+  "trust": 3,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to 98.9 XFM",
+  "everyHours": 12,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "quad-counties",
+  "publisher": "Your Quad Counties",
+  "url": "https://yourquadcounties.ca/",
+  "content": [
+   "news"
+  ],
+  "geography": "Strait area",
+  "trust": 3,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Your Quad Counties",
+  "everyHours": 12,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "ns-health",
+  "publisher": "Nova Scotia Health",
+  "url": "https://www.nshealth.ca/",
+  "content": [
+   "news"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Nova Scotia Health",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "cbrm",
+  "publisher": "Cape Breton Regional Municipality",
+  "url": "https://www.cbrm.ns.ca/",
+  "content": [
+   "news"
+  ],
+  "geography": "Cape Breton",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Cape Breton Regional Municipality",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "port-hawkesbury-reporter",
+  "publisher": "Port Hawkesbury Reporter",
+  "url": "https://porthawkesburyreporter.com/",
+  "content": [
+   "news"
+  ],
+  "geography": "Strait area",
+  "trust": 4,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Port Hawkesbury Reporter",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "halifax-herald",
+  "publisher": "Halifax Herald",
+  "url": "https://halifaxherald.com/",
+  "content": [
+   "news"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 4,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Halifax Herald",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "neptune",
+  "publisher": "Neptune Theatre",
+  "url": "https://www.neptunetheatre.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Halifax",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Neptune Theatre",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "symphony-ns",
+  "publisher": "Symphony Nova Scotia",
+  "url": "https://symphonynovascotia.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Symphony Nova Scotia",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "decoste",
+  "publisher": "deCoste Centre",
+  "url": "https://decostecentre.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Pictou",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to deCoste Centre",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "centrestage",
+  "publisher": "CentreStage Theatre",
+  "url": "https://centrestage.org/",
+  "content": [
+   "events"
+  ],
+  "geography": "Kentville",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to CentreStage Theatre",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "halifax-libraries",
+  "publisher": "Halifax Public Libraries",
+  "url": "https://halifax.bibliocommons.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Halifax",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Halifax Public Libraries",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "chester-playhouse",
+  "publisher": "Chester Playhouse",
+  "url": "https://chesterplayhouse.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Chester",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Chester Playhouse",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "debut-atlantic",
+  "publisher": "Debut Atlantic",
+  "url": "https://www.debutatlantic.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Debut Atlantic",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "annapolis-royal",
+  "publisher": "Town of Annapolis Royal",
+  "url": "https://annapolisroyal.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Annapolis Royal",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Town of Annapolis Royal",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "victoria-county",
+  "publisher": "Victoria County",
+  "url": "https://community.victoriacounty.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Victoria County",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Victoria County",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "astor",
+  "publisher": "Astor Theatre",
+  "url": "https://astortheatre.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Liverpool",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Astor Theatre",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "acadia-pas",
+  "publisher": "Acadia Performing Arts Series",
+  "url": "https://pas.acadiau.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Wolfville",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Acadia Performing Arts Series",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "the-carleton",
+  "publisher": "The Carleton",
+  "url": "https://www.thecarleton.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Halifax",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to The Carleton",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "st-peters",
+  "publisher": "Village of St. Peter’s",
+  "url": "https://www.visitstpeters.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "St. Peter’s",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Village of St. Peter’s",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "cb-library",
+  "publisher": "Cape Breton Regional Library",
+  "url": "https://cbrl.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Cape Breton",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Cape Breton Regional Library",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "kings-theatre",
+  "publisher": "King’s Theatre",
+  "url": "https://www.kingstheatre.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Annapolis Royal",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to King’s Theatre",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "scotiabank-centre",
+  "publisher": "Scotiabank Centre",
+  "url": "https://www.scotiabank-centre.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Halifax",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Scotiabank Centre",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "gaelic-college",
+  "publisher": "Colaisde na Gàidhlig",
+  "url": "https://gaeliccollege.edu/",
+  "content": [
+   "events"
+  ],
+  "geography": "St. Ann’s",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Colaisde na Gàidhlig",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "novascotia-tourism",
+  "publisher": "Tourism Nova Scotia",
+  "url": "https://novascotia.com/",
+  "content": [
+   "events",
+   "places"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 4,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Tourism Nova Scotia",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "cape-breton-tourism",
+  "publisher": "Destination Cape Breton",
+  "url": "https://www.cbisland.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Cape Breton",
+  "trust": 4,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Destination Cape Breton",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "discover-halifax",
+  "publisher": "Discover Halifax",
+  "url": "https://discoverhalifaxns.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Halifax",
+  "trust": 4,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Discover Halifax",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "coastal-ns",
+  "publisher": "Coastal Nova Scotia",
+  "url": "https://coastalnovascotia.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 3,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Coastal Nova Scotia",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "eventbrite",
+  "publisher": "Eventbrite",
+  "url": "https://www.eventbrite.ca/",
+  "content": [
+   "events"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 3,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Eventbrite",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
+ },
+ {
+  "id": "songkick",
+  "publisher": "Songkick",
+  "url": "https://www.songkick.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 2,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Songkick",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
+ },
+ {
+  "id": "axs",
+  "publisher": "AXS",
+  "url": "https://www.axs.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 3,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to AXS",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
+ },
+ {
+  "id": "livenation",
+  "publisher": "Live Nation",
+  "url": "https://www.livenation.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 3,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Live Nation",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
+ },
+ {
+  "id": "allevents",
+  "publisher": "AllEvents",
+  "url": "https://allevents.in/",
+  "content": [
+   "events"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 1,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to AllEvents",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
+ },
+ {
+  "id": "facebook",
+  "publisher": "Facebook events",
+  "url": "https://www.facebook.com/",
+  "content": [
+   "events"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 1,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Facebook events",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "notes": "Needs a sign-in, so it is not collected. Kept so imported links stay credited."
+ },
+ {
+  "id": "ns-government-jobs",
+  "publisher": "Nova Scotia Government Jobs",
+  "url": "https://jobs.novascotia.ca/",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Nova Scotia Government Jobs",
+  "everyHours": 12,
+  "parser": 1,
+  "enabled": false,
+  "notes": "Answers HTTP 403 to the site's own collector (December 23, 2026). Ask the Province before turning this on."
+ },
+ {
+  "id": "ns-health-jobs",
+  "publisher": "Nova Scotia Health",
+  "url": "https://jobs.nshealth.ca/nsha/",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "careers",
+  "feed": "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/",
+  "attribution": "Facts and link only, credited to Nova Scotia Health",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true,
+  "employer": "Nova Scotia Health"
+ },
+ {
+  "id": "ns-school-jobs",
+  "publisher": "Nova Scotia public schools",
+  "url": "https://jobs.ednet.ns.ca/",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "careers",
+  "feed": "https://jobs.ednet.ns.ca/search/?q=&sortColumn=referencedate&sortDirection=desc",
+  "attribution": "Facts and link only, credited to Nova Scotia public schools",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "employer": "Nova Scotia public schools",
+  "notes": "Answers HTTP 403 to the site's own collector (December 23, 2026). Ask the Department of Education before turning it on."
+ },
+ {
+  "id": "cbrm-jobs",
+  "publisher": "Cape Breton Regional Municipality",
+  "url": "https://cbrm.ns.ca/jobs",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Cape Breton Regional Municipality",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true
+ },
+ {
+  "id": "iwk-jobs",
+  "publisher": "IWK Health",
+  "url": "https://jobs.nshealth.ca/iwk/",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "careers",
+  "feed": "https://jobs.nshealth.ca/iwk/go/All_Opportunities/2570317/",
+  "attribution": "Facts and link only, credited to IWK Health",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "employer": "IWK Health",
+  "notes": "Works the same way as Nova Scotia Health, but the IWK’s terms of use page could not be opened on December 23, 2026. Read it before turning this on."
+ },
+ {
+  "id": "job-bank",
+  "publisher": "Job Bank",
+  "url": "https://www.jobbank.gc.ca/",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Canada",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Job Bank",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "notes": "The site’s terms of use prohibit robots, crawlers and artificial intelligence. Not collected without written permission. Previously imported postings keep their link until they close."
+ },
+ {
+  "id": "previous-site",
+  "publisher": "Previous Ocean Playground listings",
+  "url": "https://oceanplayground.ca/",
+  "content": [
+   "events",
+   "news",
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 1,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Previous Ocean Playground listings",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "notes": "Records imported once from the earlier site whose own publisher is not in this list. Each record still links to its original page."
+ },
+ {
+  "id": "official-site",
+  "publisher": "Official websites",
+  "url": "https://oceanplayground.ca/sources/",
+  "content": [
+   "places"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Official websites",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true,
+  "notes": "The place’s own website, linked on each record."
+ },
+ {
+  "id": "overture-places",
+  "publisher": "Overture Maps Foundation",
+  "url": "https://overturemaps.org/",
+  "content": [
+   "places"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 2,
+  "access": "open-data",
+  "attribution": "Overture Maps Foundation, CDLA Permissive 2.0",
+  "everyHours": 720,
+  "parser": 1,
+  "enabled": true,
+  "notes": "Built by hand with pipeline/geo/build_places.py."
+ }
+]

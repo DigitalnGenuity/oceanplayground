@@ -1,0 +1,6 @@
+---
+import PlacePage from '../../components/PlacePage.astro';
+import { geo } from '../../server/data.ts';
+export const getStaticPaths = () => geo.communities.map((c) => ({ params: { slug: c.slug }, props: { id: c.id } }));
+---
+<PlacePage c={Astro.props.id} />

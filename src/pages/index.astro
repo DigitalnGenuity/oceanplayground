@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { AroundYou } from '../components/MyCommunities.tsx';
+import { Soon } from '../components/Small.tsx';
+import { RowList } from '../components/rows.tsx';
+import { Icon, Photo } from '../components/ui.tsx';
+import { addDays } from '../lib/dates.ts';
+import { plural } from '../lib/text.ts';
+import { RANGES } from '../lib/dates.ts';
+import { assets, builtAt, day, geo, inside, live, of, REGION_PHOTO, first } from '../server/data.ts';
+const soon = first(['event'], { when: 'custom', from: day, to: addDays(day, 10) }, 24).items, places = of('attraction').filter((i) => i.curated && i.price.state !== 'unknown').slice(0, 6);
+const hero = assets.find((a) => a.id === 'hero');
+---
+<Base title="Ocean Playground: what’s on in Nova Scotia" description="Events, attractions, places to eat and stay, local news and jobs across Nova Scotia. Follow your communities or plan a trip." image="hero">
+  <div class="home">
+    <section class="home-top">
+      <div class="home-find"><h1>What’s on, anywhere in Nova Scotia</h1>
+        <form action="/explore/" class="find"><label class="f-q">What<input type="search" name="q" placeholder="Music, museum, lighthouse…" /></label>
+          <label>Where<select name="regions"><option value="">All of Nova Scotia</option>{geo.regions.map((r) => <option value={r.id}>{r.name}</option>)}</select></label>
+          <label>When<select name="when">{RANGES.map(([k, t]) => <option value={k} selected={k === 'weekend'}>{t}</option>)}</select></label><button class="btn btn-primary">Find</button></form>
+        <p class="home-links"><a href="/communities/">Choose your communities</a><a href="/map/">Browse the map</a></p></div>
+      {hero && <figure class="home-photo"><Photo id="hero" eager sizes="(max-width: 800px) 100vw, 520px" wide /><figcaption>{hero.subject}. <a href="/photo-credits/">{hero.creator}</a></figcaption></figure>}
+    </section>
+    <div class="home-cols">
+      <section class="home-events" aria-labelledby="h-soon"><div class="sec-head"><h2 id="h-soon">Coming up</h2><a href="/events/">All {plural(live.length, 'event')}</a></div><Soon client:load builtAt={builtAt} items={soon} /></section>
+      <section class="home-around"><AroundYou client:load builtAt={builtAt} /></section>
+    </div>
+    <section aria-labelledby="h-reg"><div class="sec-head"><h2 id="h-reg">Around the province</h2><a href="/communities/">All communities</a></div>
+      <ul class="atlas">{geo.regions.map((r) => { const x = inside([], [r.id]); return <li><a href={`/region/${r.slug}/`}>{REGION_PHOTO[r.id] ? <Photo id={REGION_PHOTO[r.id]!} sizes="(max-width: 700px) 50vw, 25vw" /> : <span class='no-photo'><Icon name='map' /></span>}<h3>{r.name}</h3><p class="meta"><span>{plural(x.events.length, 'event')}</span><span>{plural(x.places.filter((p) => p.type === 'attraction').length, 'attraction')}</span></p></a></li>; })}</ul></section>
+    <section aria-labelledby="h-see"><div class="sec-head"><h2 id="h-see">Places with prices we’ve checked</h2><a href="/attractions/">All attractions</a></div><RowList client:visible items={places} now={day} wide /></section>
+  </div>
+</Base>

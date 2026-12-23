@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { checked, jobs, meta, news, sources } from '../server/data.ts';
+import { fmtLong } from '../lib/dates.ts';
+const on = sources.filter((s) => s.enabled && s.id !== 'previous-site').sort((a, b) => a.publisher.localeCompare(b.publisher)), stamp = meta.refreshed ? new Date(meta.refreshed).toLocaleString('en-CA', { timeZone: 'America/Halifax', dateStyle: 'long', timeStyle: 'short' }) : null;
+const list = (k: string) => on.filter((s) => (s.content as string[]).includes(k));
+---
+<Base title="Sources and freshness" description="Where Ocean Playground’s events, places, news and jobs come from and when they were last checked."><article class="prose"><h1>Sources and freshness</h1>
+<dl class="facts"><div><dt>Last refresh</dt><dd>{stamp ? `${stamp}, Atlantic time` : 'No automatic refresh has run yet. Listings came from the previous version of this site.'}</dd></div><div><dt>Newest event check</dt><dd>{checked && fmtLong(checked)}</dd></div>{news[0] && <div><dt>Newest story</dt><dd>{fmtLong(news[0].date)}</dd></div>}{jobs[0] && <div><dt>Newest job posting</dt><dd>{fmtLong(jobs[0].posted)}</dd></div>}</dl>
+{([['events', 'Events'], ['news', 'News'], ['jobs', 'Jobs'], ['places', 'Places']] as const).map(([k, t]) => list(k).length > 0 && <section><h2>{t}</h2><ul class="plain cols">{list(k).map((s) => <li><a href={s.url} rel="noopener external">{s.publisher}</a> <small>{s.geography}</small></li>)}</ul></section>)}
+<h2>Open data and maps</h2><p>Places come from the <a href="https://overturemaps.org/" rel="noopener external">Overture Maps Foundation</a> places release 2026-12-16.0, under <a href="https://cdla.dev/permissive-2-0/" rel="noopener external">CDLA Permissive 2.0</a>. The map and town positions are built from Overture data that includes <a href="https://www.openstreetmap.org/copyright" rel="noopener external">© OpenStreetMap contributors</a>, under the Open Database License. Map lettering is Noto Sans, under the SIL Open Font License.</p>
+<h2>What we copy and what we don’t</h2><p>For news we store the headline, publisher, date and a short factual line, and link to the original. For jobs we store the title, employer, place, dates and stated pay. We don’t copy articles, posters or photos from organizers.</p></article></Base>

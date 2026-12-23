@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Browser from '../components/Browser.tsx';
+import { Icon, Photo } from '../components/ui.tsx';
+import { builtAt, first, geo, REGION_PHOTO } from '../server/data.ts';
+const f = first(['event', 'attraction'], { when: 'weekend' });
+---
+<Base title="Explore Nova Scotia" description="Find events, attractions, places to eat and places to stay across Nova Scotia by place, date and cost." mode="explore">
+  <PageHead title="Explore Nova Scotia" />
+  <nav aria-label="Regions"><ul class="atlas atlas-strip">{geo.regions.map((r) => <li><a href={`/region/${r.slug}/`}>{REGION_PHOTO[r.id] ? <Photo id={REGION_PHOTO[r.id]!} sizes="180px" /> : <span class='no-photo'><Icon name='map' /></span>}<span>{r.name}</span></a></li>)}</ul></nav>
+  <Browser client:load builtAt={builtAt} initial={f.items} total={f.total} types={['event', 'attraction']} base={{ when: 'weekend' }} pickTypes what="listings" />
+</Base>

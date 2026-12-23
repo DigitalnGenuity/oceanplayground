@@ -1,0 +1,6 @@
+---
+import Detail from '../../components/Detail.astro';
+import { places } from '../../server/data.ts';
+export const getStaticPaths = () => places.filter((p) => p.type === 'attraction').map((r) => ({ params: { slug: r.slug }, props: { r } }));
+---
+<Detail r={Astro.props.r} />

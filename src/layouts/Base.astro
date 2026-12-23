@@ -1,0 +1,41 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '../styles/site.css';
+import { HeaderTools, SetMode } from '../components/Small.tsx';
+import { Icon, Toaster } from '../components/ui.tsx';
+interface Props { title: string; description?: string; noindex?: boolean; mode?: 'communities' | 'explore'; wide?: boolean; image?: string; ld?: string; canonical?: string }
+const { title, description, noindex, mode, wide, image, ld, canonical = Astro.url.pathname } = Astro.props;
+const path = Astro.url.pathname, full = path === '/' ? title : `${title} | Ocean Playground`, url = new URL(canonical, Astro.site).href;
+const L = { events: ['/events/', 'Events'], attractions: ['/attractions/', 'Attractions'], dining: ['/dining/', 'Dining'], stays: ['/stays/', 'Stays'], news: ['/news/', 'News'], jobs: ['/jobs/', 'Jobs'], communities: ['/communities/', 'Communities'] } as const;
+const sub = { explore: [L.events, L.attractions, L.dining, L.stays, L.communities, L.news, L.jobs], communities: [L.events, L.news, L.jobs, L.attractions, L.dining, L.stays, L.communities] };
+const cur = (h: string) => (path === h ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en-CA" data-mode={mode}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{full}</title>{description && <meta name="description" content={description} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:title" content={title} /><meta property="og:type" content="website" /><meta property="og:url" content={url} />{description && <meta property="og:description" content={description} />}{image && <meta property="og:image" content={new URL(`/photos/${image}-960.webp`, Astro.site).href} />}
+    <meta name="theme-color" content="#163C44" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/theme.js"></script>
+    {ld && <script is:inline type="application/ld+json" set:html={ld} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="wordmark" href="/" aria-label="Ocean Playground home">ocean playground<span>.</span></a>
+        <nav class="modes" aria-label="Main"><a href="/my-communities/" data-m="communities" aria-current={cur('/my-communities/')}>My Communities</a><a href="/explore/" data-m="explore" aria-current={cur('/explore/')}>Explore Nova Scotia</a><a href="/map/" data-m="map" aria-current={cur('/map/')}>Map</a></nav>
+        <form class="head-search" role="search" action="/search/"><label class="sr" for="hq">Search Ocean Playground</label><input id="hq" type="search" name="q" placeholder="Search" /><button class="icon-btn"><Icon name="search" /><span class="sr">Search</span></button></form>
+        <div class="tools"><a class="tool search-link" href="/search/"><Icon name="search" /><span>Search</span></a><HeaderTools client:load /></div>
+      </div>
+      {(['explore', 'communities'] as const).map((m) => <nav class={`subnav for-${m}`} aria-label="Sections"><ul class="wrap">{sub[m].map(([h, t]) => <li><a href={h} aria-current={cur(h)}>{t}</a></li>)}</ul></nav>)}
+    </header>
+    <main id="main" tabindex="-1" class={wide ? 'wide' : 'wrap'}><slot /></main>
+    <footer class="site-foot"><div class="wrap"><p class="wordmark" aria-hidden="true">ocean playground<span>.</span></p><nav aria-label="About this site"><a href="/about/">About</a><a href="/sources/">Sources and freshness</a><a href="/photo-credits/">Photo credits</a><a href="/privacy/">Privacy</a><a href="/communities/">All communities</a></nav><p>An independent guide to Nova Scotia. Dates, prices and hours change, so confirm with the organizer before you go.</p></div></footer>
+    <nav class="tabbar" aria-label="Quick links">{([['/my-communities/', 'heartpin', 'My Communities'], ['/explore/', 'search', 'Explore'], ['/map/', 'map', 'Map'], ['/itineraries/', 'route', 'Itineraries']] as const).map(([h, i, t]) => <a href={h} aria-current={cur(h)}><Icon name={i === 'heartpin' ? 'pin' : i} />{t}</a>)}</nav>
+    {mode && <SetMode client:idle mode={mode} />}
+    <Toaster client:load />
+  </body>
+</html>

@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Trip from '../components/Trips.tsx';
+import { builtAt } from '../server/data.ts';
+---
+<Base title="Itinerary" noindex><Trip client:load builtAt={builtAt} /></Base>

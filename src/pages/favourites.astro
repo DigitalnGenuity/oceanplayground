@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Favourites from '../components/Saved.tsx';
+import { builtAt } from '../server/data.ts';
+---
+<Base title="Favourites" noindex><PageHead title="Favourites" /><Favourites client:load builtAt={builtAt} /></Base>

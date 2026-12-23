@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Browser from '../components/Browser.tsx';
+import { builtAt, first } from '../server/data.ts';
+const f = first(['event', 'attraction']);
+---
+<Base title="Map" description="Events and attractions on a map of Nova Scotia, with places to eat and stay if you want them." wide>
+  <h1 class="sr">Map of Nova Scotia</h1>
+  <Browser client:load builtAt={builtAt} initial={f.items} total={f.total} types={['event', 'attraction']} layout="map" pickTypes what="listings" />
+</Base>

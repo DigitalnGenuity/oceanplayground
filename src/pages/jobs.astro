@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { JobsList } from '../components/NewsJobs.tsx';
+import { builtAt, jobs } from '../server/data.ts';
+---
+<Base title="Jobs" description="Current job postings in Nova Scotia by community and type of work, with pay where it is stated."><PageHead title="Jobs" lead="Current postings. Apply on the employer’s or job board’s site." /><JobsList client:load builtAt={builtAt} initial={jobs.slice(0, 30)} total={jobs.length} /></Base>
