@@ -292,12 +292,14 @@ html{scroll-padding-top:78px}
 /* Split editorial hero. The existing image is a real DOM child.
    Overflow is intentionally visible: autocomplete must not be clipped. */
 .hero{padding-top:0;position:relative;z-index:3}
-.hero .wrap{max-width:1520px;padding:0}
+.hero .wrap{max-width:none;padding:0}
 .hbox{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);align-items:stretch;min-height:clamp(300px,26vw,365px);background:var(--sand);color:var(--ink);overflow:visible;border-radius:0;isolation:auto}
 .hbox::after{content:none}
 .hbox .bgimg{position:relative;inset:auto;grid-column:2;grid-row:1;z-index:auto;overflow:hidden;min-height:100%;background:var(--glass)}
 .hbox .bgimg img,.hbox .bgimg svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 58%}
 .hin{grid-column:1;grid-row:1;align-self:center;position:relative;z-index:2;width:auto;padding:clamp(24px,4vw,58px) var(--gutter)}
+/* Full-bleed hero on wide screens; text stays aligned with the 1520px content column */
+@media(min-width:1521px){.hin{padding-left:calc((100vw - 1520px)/2 + var(--gutter))}}
 .kick{font-size:clamp(13px,1.2vw,16px);font-weight:600;color:var(--teal-ink);opacity:1}
 .hero h1{font-size:clamp(38px,4.6vw,66px);font-weight:700;letter-spacing:-.055em;line-height:1.04;color:var(--ink);max-width:11em;margin:10px 0 23px;text-wrap:balance}
 .sbox{gap:9px;background:transparent;border-radius:0;padding:0;box-shadow:none;max-width:100%;align-items:stretch}
