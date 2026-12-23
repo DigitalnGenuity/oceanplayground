@@ -7,9 +7,9 @@
 At claude.ai/code/routines (a research preview, so screens may differ):
 
 - Repository: this one.
-- Schedule while each refresh waits for a review: `CRON_TZ=America/Halifax 7 5 * * *` (daily at 5:07 AM, Halifax time). Go to four a day, `7 5,11,17,23`, only once publishing is automatic. Without the `CRON_TZ` part the times are read as UTC.
+- Schedule: `CRON_TZ=America/Halifax 7 5,11,17,23 * * *` (5:07 and 11:07, morning and evening, Halifax time). Without the `CRON_TZ` part the times are read as UTC.
 - Environment: allow the hosts in `data/registry/sources.json`. The default list blocks most of them. No secrets are needed.
-- Run it once by hand and read the pull request before turning on the schedule.
+- After changing the prompt, run it once by hand and read the pull request.
 
 Runs count against the Claude plan's normal usage. Each costs more when many `assistant` sources are due.
 
@@ -38,11 +38,14 @@ Refresh the listings in this repository. Change only files under data/store, dat
 5. npm run data validate && npm test && npm run build
    If anything fails, stop and report it.
 6. If git diff shows changes only in the three allowed folders, commit as "Refresh listings <date and time>", push the
-   branch and open (or update) a pull request titled "Refresh listings" with the counts, failed sources and anything new in quarantine. If other files
-   changed, stop and say which.
+   branch and open (or update) a pull request titled "Refresh listings" with the counts, failed sources and anything new in
+   quarantine. Open it ready for review, not as a draft: a workflow merges and publishes it once its checks pass. If
+   other files changed, stop and say which. If a check fails because of the data, say so and leave it for a person.
 7. Never push to main or release, merge, change workflows, or put credentials or personal details in a commit.
 ```
 
-## After it has earned trust
+## Publishing
 
-Each refresh waits for someone to merge it and run Release. To make publishing automatic, the owner has to approve it and these need adding: auto-merge for pull requests that touch only the three data folders and pass Checks, and a Release trigger for those merges. That is left out on purpose, because it would publish to the live site with nobody looking.
+The owner chose automatic publishing on December 23, 2026. When Checks pass on a refresh pull request, `.github/workflows/publish-refresh.yml` merges it and starts Release, provided it comes from a `claude/refresh-*` branch of this repository and changes only the three data folders. Release validates, tests and builds again before the host gets anything. A pull request that fails stays open, and the next run adds to it.
+
+To stop automatic publishing, disable "Publish refresh" in the Actions tab, or pause the scheduled task to stop refreshing altogether.

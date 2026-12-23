@@ -76,7 +76,7 @@ How the first switch was done:
 4. Go through the list below. If something is wrong, change the branch back to `main` and deploy: that restores the old site.
 5. Only now merge to `main`, which the host no longer watches. The Release workflow becomes available.
 6. Stop the old scheduled jobs that write to `main`.
-7. In GitHub, Settings > Environments > `production`, add a required reviewer if releases should wait for one.
+7. In GitHub, Settings > Environments > `production`, add a required reviewer only if every release should wait for one. That would also hold up the automatic refreshes.
 
 After that, each release is Actions > Release. Pushing `release` triggers the host.
 

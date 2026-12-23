@@ -1,0 +1,46 @@
+# Publishes a listings refresh without a person, as the owner chose on December 23, 2026.
+# It acts only when Checks pass on a pull request from a claude/refresh-* branch of this repository that changes
+# nothing outside the three data folders. Everything else waits for a person. It runs from main and never checks
+# out or runs code from the pull request. To stop automatic publishing, disable this workflow in the Actions tab.
+name: Publish refresh
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: publish-refresh
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'claude/refresh-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Merge the refresh and start a release
+        run: |
+          set -euo pipefail
+          pr=$(gh api -X GET "repos/$REPO/pulls" -f state=open -f base=main -f head="$OWNER:$BRANCH" --jq '.[0].number // empty')
+          [ -n "$pr" ] || { echo "No open pull request for $BRANCH"; exit 0; }
+          files=$(gh api --paginate "repos/$REPO/pulls/$pr/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
+          [ -n "$files" ] || { echo "Nothing to publish"; exit 0; }
+          if grep -vE '^data/(store|state|quarantine)/' <<<"$files"; then
+            echo "::error::These files are outside the data folders, so a person has to review pull request $pr."
+            exit 1
+          fi
+          # The sha makes GitHub refuse if anything was pushed after the checks ran.
+          gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f sha="$SHA" --jq .message
+          gh workflow run release.yml --repo "$REPO" --ref main -f confirm=release

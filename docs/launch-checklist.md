@@ -4,11 +4,10 @@ The host has served this site from `release` since December 23, 2026. What is le
 
 - [ ] Turn on Job Bank when its XML feed for job sites is approved (requested by the owner, https://www.jobbank.gc.ca/network). Until then its imported postings stay up until they close or reach 45 days, and public employers fill in. Private-sector jobs will be scarce. CareerBeacon needs written consent first.
 - [ ] Say whether staging can go on a subdomain of the current plan.
-- [ ] Create the `production` environment in GitHub with a required reviewer.
 - [x] Switch the Plesk branch to `release`.
 - [ ] Stop the old scheduled jobs that write to `main`.
 - [ ] Set up the scheduled refresh from [refresh-task.md](refresh-task.md) and check its first run.
-- [ ] Decide later whether refreshes may publish without a review.
+- [x] Decide whether refreshes may publish without a review: yes, when only listings change and every check passes.
 
 ## Not yet proven
 
