@@ -241,7 +241,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
    Theme layer, based on the existing production stylesheet.
    Keep the structural/behavioural rules above: existing HTML, JS, SVGs,
    carousels, filters, saved events and places drawer remain unchanged.
-   No additional font or image requests are required.
+   Headlines use Gelasio (Google Fonts); it matches Georgia's letter widths.
    ===================================================================== */
 
 :root {
@@ -258,7 +258,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
   --shadow:0 6px 22px -17px rgba(16,43,61,.35);
   --on-teal:light-dark(#fff,#102b3d);
   --on-coral:light-dark(#fff,#102b3d);
-  --serif:Georgia,"Times New Roman",serif;
+  --serif:Gelasio,Georgia,"Times New Roman",serif;
   --sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --gutter:clamp(16px,3vw,42px);
 }
