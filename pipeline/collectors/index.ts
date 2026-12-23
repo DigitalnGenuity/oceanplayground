@@ -75,7 +75,7 @@ export function printedDay(s: string): string | undefined {
   return i < 0 ? undefined : `${y!.length === 2 ? `20${y}` : y}-${String(i + 1).padStart(2, '0')}-${d!.padStart(2, '0')}`;
 }
 const PAGE = 25;
-/** The listing table of SAP SuccessFactors career sites, which the Province, its health authority and its schools all use. */
+/** The listing table of SAP SuccessFactors career sites, which Nova Scotia Health, the Province and its schools use. */
 export const careers: Collector = (body, src) => {
   const rows = body.split(/<tr[^>]*class="[^"]*\bdata-row\b[^"]*"[^>]*>/i).slice(1).map((r) => r.split(/<\/tr>/i)[0]!);
   if (!rows.length) throw new Error('no job table on the page');

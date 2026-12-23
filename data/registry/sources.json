@@ -584,13 +584,12 @@
   ],
   "geography": "Nova Scotia",
   "trust": 5,
-  "access": "careers",
+  "access": "assistant",
   "attribution": "Facts and link only, credited to Nova Scotia Government Jobs",
   "everyHours": 12,
   "parser": 1,
   "enabled": true,
-  "feed": "https://jobs.novascotia.ca/go/All-Opportunities/502817/",
-  "employer": "Province of Nova Scotia"
+  "notes": "Answers HTTP 403 to the site's own collector (December 23, 2026), so Claude reads it during the scheduled refresh. If it refuses that too, leave it."
  },
  {
   "id": "ns-health-jobs",
@@ -623,8 +622,9 @@
   "attribution": "Facts and link only, credited to Nova Scotia public schools",
   "everyHours": 24,
   "parser": 1,
-  "enabled": true,
-  "employer": "Nova Scotia public schools"
+  "enabled": false,
+  "employer": "Nova Scotia public schools",
+  "notes": "Answers HTTP 403 to the site's own collector (December 23, 2026). Ask the Department of Education before turning it on."
  },
  {
   "id": "cbrm-jobs",

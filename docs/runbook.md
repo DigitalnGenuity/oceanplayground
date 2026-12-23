@@ -38,6 +38,7 @@ Jobs come from employers' own career sites. A posting that leaves the employer's
 
 - **Job Bank**: its terms of use prohibit robots and automated collection.
 - **IWK Health**: its terms page couldn't be opened. The entry is ready and switched off.
+- **Schools** (jobs.ednet.ns.ca): the site refuses automated requests. The entry is switched off. Don't work around a refusal by posing as a browser.
 - **CareerBeacon and Indeed**: commercial boards, and no terms were found that allow reuse. Halifax, NSCC and many towns post through CareerBeacon, so those jobs are missing.
 - **GoodWork**: its terms don't address collection, and most of its listings are remote or in other provinces.
 

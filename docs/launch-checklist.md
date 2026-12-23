@@ -13,7 +13,7 @@ Only the owner can do or approve these.
 
 ## Not yet proven
 
-- The Global News and The Coast feeds answer (the `sources` job in Checks tries them on every pull request). Every other source, including the Province's news, has to be read by Claude in the scheduled refresh, and that hasn't been run yet.
+- The Nova Scotia Health job list and the Global News and The Coast feeds answer (the `sources` job in Checks tries them on every pull request). Every other source, including the Province's news, has to be read by Claude in the scheduled refresh, and that hasn't been run yet.
 - The site hasn't run on the real host. Clean addresses, compression rules and range requests for the map need checking there.
 - Photo licences came from the old site's credits and weren't rechecked at the source.
 - About 25 places have a checked price. Imported events have no prices or start times, because the old data had none.
