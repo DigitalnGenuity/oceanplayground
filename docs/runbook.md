@@ -36,7 +36,7 @@ Sources are in `data/registry/sources.json`. Before adding one, read its terms a
 
 Jobs come from employers' own career sites. A posting that leaves the employer's list leaves this site at the next refresh. Left out on purpose:
 
-- **Job Bank**: its terms of use prohibit robots and automated collection.
+- **Job Bank**: its terms of use prohibit robots and automated collection. It does offer an XML feed to approved job sites (https://www.jobbank.gc.ca/network), which the owner has to request.
 - **IWK Health**: its terms page couldn't be opened. The entry is ready and switched off.
 - **Schools** (jobs.ednet.ns.ca): the site refuses automated requests. The entry is switched off. Don't work around a refusal by posing as a browser.
 - **CareerBeacon and Indeed**: commercial boards, and no terms were found that allow reuse. Halifax, NSCC and many towns post through CareerBeacon, so those jobs are missing.
