@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { geo, load, readJson, ROOT, save, sources, validate, writeJson, type Data } from './db.ts';
 import { get, type Fetcher, type HttpState } from './http.ts';
-import { collectors } from './collectors/index.ts';
+import { collectors, nextPage } from './collectors/index.ts';
 import { apply, setTrust, type Rejected } from './normalize.ts';
 import { archive, guard } from './lifecycle.ts';
 import { today } from '../src/lib/dates.ts';
@@ -56,7 +56,11 @@ export async function refresh(o: Options = {}): Promise<Run> {
         try {
           const r = await get(key, http, { fetcher: o.fetcher, delay: o.delay, conditional: !o.force });
           const items = r.status === 'ok' ? collect(r.body, s) : [];
+          let last = items.length; const full = s.access === 'careers' && r.status === 'ok';
+          for (let n = 1, u; (u = nextPage(s, n, last)); n++) { const p = collect((await get(u, {}, { fetcher: o.fetcher, delay: o.delay, conditional: false })).body, s); last = p.length; items.push(...p); }
           if (r.status === 'ok') take(s, items);
+          // A career site lists every open posting, so one that is missing has been filled or withdrawn.
+          if (full && items.length && last < 25) { const open = new Set(items.map((i) => i.record)); d.jobs = d.jobs.filter((j) => { const mine = j.sources.every((x) => x.sourceId === s.id), n = j.url.match(/\/(\d{6,})\/?$/)?.[1]; return !mine || !n || open.has(n); }); }
           http[key] = { ...http[key], checked: at.toISOString(), ok: at.toISOString(), error: undefined, errorAt: undefined };
           run.sources.push({ id: s.id, status: r.status, found: items.length });
         } catch (e) {

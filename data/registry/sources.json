@@ -12,7 +12,8 @@
   "attribution": "Facts and link only, credited to Province of Nova Scotia",
   "everyHours": 6,
   "parser": 1,
-  "enabled": true, "notes": "The old RSS address no longer returns a feed (checked December 23, 2026) and the news site links to none, so the page is read instead."
+  "enabled": true,
+  "notes": "The old RSS address no longer returns a feed (checked December 23, 2026) and the news site links to none, so the page is read instead."
  },
  {
   "id": "global-halifax",
@@ -583,11 +584,80 @@
   ],
   "geography": "Nova Scotia",
   "trust": 5,
-  "access": "assistant",
+  "access": "careers",
   "attribution": "Facts and link only, credited to Nova Scotia Government Jobs",
   "everyHours": 12,
   "parser": 1,
+  "enabled": true,
+  "feed": "https://jobs.novascotia.ca/go/All-Opportunities/502817/",
+  "employer": "Province of Nova Scotia"
+ },
+ {
+  "id": "ns-health-jobs",
+  "publisher": "Nova Scotia Health",
+  "url": "https://jobs.nshealth.ca/nsha/",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "careers",
+  "feed": "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/",
+  "attribution": "Facts and link only, credited to Nova Scotia Health",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true,
+  "employer": "Nova Scotia Health"
+ },
+ {
+  "id": "ns-school-jobs",
+  "publisher": "Nova Scotia public schools",
+  "url": "https://jobs.ednet.ns.ca/",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "careers",
+  "feed": "https://jobs.ednet.ns.ca/search/?q=&sortColumn=referencedate&sortDirection=desc",
+  "attribution": "Facts and link only, credited to Nova Scotia public schools",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": true,
+  "employer": "Nova Scotia public schools"
+ },
+ {
+  "id": "cbrm-jobs",
+  "publisher": "Cape Breton Regional Municipality",
+  "url": "https://cbrm.ns.ca/jobs",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "assistant",
+  "attribution": "Facts and link only, credited to Cape Breton Regional Municipality",
+  "everyHours": 24,
+  "parser": 1,
   "enabled": true
+ },
+ {
+  "id": "iwk-jobs",
+  "publisher": "IWK Health",
+  "url": "https://jobs.nshealth.ca/iwk/",
+  "content": [
+   "jobs"
+  ],
+  "geography": "Nova Scotia",
+  "trust": 5,
+  "access": "careers",
+  "feed": "https://jobs.nshealth.ca/iwk/go/All_Opportunities/2570317/",
+  "attribution": "Facts and link only, credited to IWK Health",
+  "everyHours": 24,
+  "parser": 1,
+  "enabled": false,
+  "employer": "IWK Health",
+  "notes": "Works the same way as Nova Scotia Health, but the IWK’s terms of use page could not be opened on December 23, 2026. Read it before turning this on."
  },
  {
   "id": "job-bank",

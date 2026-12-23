@@ -11,7 +11,7 @@ process.env.OP_DATA = tmp;
 const seed = () => { fs.rmSync(tmp, { recursive: true, force: true }); for (const d of ['registry', 'store', 'legacy']) fs.cpSync(path.join(real, d), path.join(tmp, d), { recursive: true }); };
 seed();
 const db = await import('../../pipeline/db.ts'), { refresh, lock } = await import('../../pipeline/refresh.ts'), { apply, setTrust } = await import('../../pipeline/normalize.ts'), { archive, guard } = await import('../../pipeline/lifecycle.ts');
-const { importLegacy, legacyFiles } = await import('../../pipeline/legacy.ts'), { rss, jsonld, ical, localParts } = await import('../../pipeline/collectors/index.ts'), { get, robotsAllows } = await import('../../pipeline/http.ts'), { buildIndexes } = await import('../../pipeline/indexes.ts');
+const { importLegacy, legacyFiles } = await import('../../pipeline/legacy.ts'), { rss, jsonld, ical, careers, localParts } = await import('../../pipeline/collectors/index.ts'), { get, robotsAllows } = await import('../../pipeline/http.ts'), { buildIndexes } = await import('../../pipeline/indexes.ts');
 beforeEach(() => { seed(); setTrust(db.sources()); });
 afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
 const blank = (): Data => ({ events: [], archive: [], news: [], jobs: [], places: [] }), g = db.geo(), src = (id: string) => db.sources().find((s) => s.id === id)!, any = () => db.sources().find((s) => s.enabled && s.content.includes('events'))!;
@@ -48,6 +48,16 @@ describe('candidates', () => {
 describe('archive', () => {
   it('moves ended events, keeps IDs and links, and is safe to repeat', () => { const d = blank(); apply(d, ev(), any(), g, '2026-12-23'); const { id, slug } = d.events[0]!; expect(archive(d, new Date('2027-02-06T03:59:00Z'))).toBe(0); expect(archive(d, new Date('2027-02-06T04:01:00Z'))).toBe(1); expect(d.archive[0]).toMatchObject({ id, slug, status: 'archived', archiveCause: 'ended' }); expect(archive(d, new Date('2027-02-07T00:00:00Z'))).toBe(0); });
   it('stops a publish when content collapses', () => { const b = db.load(), a = structuredClone(b); a.events = a.events.slice(0, 40); expect(guard(b, a, '2026-12-23').join()).toMatch(/events fell/); a.events = b.events; a.archive = []; expect(guard(b, a, '2026-12-23').join()).toMatch(/archive shrank/); });
+});
+describe('career sites', () => {
+  const at = new Date('2026-12-23T18:00:00Z'), row = (n: number, place = 'Truro', title = `Nurse ${n}`, closes = '12-Jan-27') => `<tr class="data-row"><td><span class="jobTitle hidden-phone"><a href="/nsha/job/${place}-Nurse/${n}/" class="jobTitle-link">${title}</a></span><div class="jobdetail-phone"><a class="jobTitle-link" href="/nsha/job/${place}-Nurse/${n}/">${title}</a><span class="jobLocation">${place}, NS, CA, B2N 5A1</span><span class="jobDate visible-phone">Dec 23, 2026</span></div></td><td><span class="jobFacility">${closes}</span></td></tr>`;
+  const src = db.sources().find((s) => s.id === 'ns-health-jobs')!, pages = (rows: string[]) => async (u: string) => { if (u.endsWith('/robots.txt')) return new Response('', { status: 404 }); const n = +(u.match(/2571417\/(\d+)\//)?.[1] ?? 0); return new Response(`<table>${rows.slice(n, n + 25).join('')}</table>`); };
+  it('reads a listing, with its closing date', () => { expect(careers(row(609225717), src)).toEqual([{ type: 'job', title: 'Nurse 609225717', url: 'https://jobs.nshealth.ca/nsha/job/Truro-Nurse/609225717/', record: '609225717', employer: 'Nova Scotia Health', posted: '2026-12-23', closes: '2027-01-12', community: 'Truro' }]); expect(() => careers('<p>Sorry</p>', src)).toThrow(/no job table/); });
+  it('follows every page, keeps unplaced postings, and drops filled ones', async () => {
+    const all = Array.from({ length: 30 }, (_, i) => row(600000000 + i, i ? 'Truro' : 'Multiple Locations')), o = { at, delay: 0, force: true, only: ['ns-health-jobs'] };
+    const a = await refresh({ ...o, fetcher: pages(all) }); expect(a).toMatchObject({ status: 'success', counts: { added: 30, rejected: 0 } }); const mine = () => db.load().jobs.filter((j) => j.employer === 'Nova Scotia Health'); expect(mine().find((j) => !j.communityId)!.locality).toBe('Multiple Locations');
+    const others = db.load().jobs.length - 30, id = mine().find((j) => j.url.endsWith('600000005/'))!.id; all[5] = row(600000005, 'Truro-new', 'Senior nurse'); await refresh({ ...o, fetcher: pages(all.slice(0, 29)) }); expect(mine()).toHaveLength(29); expect(mine().find((j) => j.id === id)!.title).toBe('Senior nurse'); expect(db.load().jobs.length - 29).toBe(others);
+  });
 });
 describe('refresh', () => {
   const at = new Date('2026-12-23T18:00:00Z'), feed = (t = 'New rink opens in Truro') => `<?xml version="1.0"?><rss><channel><item><title>${t}</title><link>https://news.novascotia.ca/a1</link><pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate></item></channel></rss>`;

@@ -4,7 +4,7 @@ Only the owner can do or approve these.
 
 - [ ] Look through the site: download `site` from the latest Checks run on the pull request, or run `npm run build && npm run preview`.
 - [ ] Confirm the hosting renewal date and that the plan stays active past launch. The brief says January 23, 2027.
-- [ ] Decide on job listings. Job Bank supplied most of the old ones and its terms prohibit automated collection, so it's switched off here. Imported postings drop out 45 days after they were posted. Options: ask Job Bank for permission or a data feed, find other sources, or run with fewer jobs.
+- [ ] Expect a different mix of jobs. Job Bank is off because its terms prohibit automated collection, and its imported postings drop out within 45 days. Public employers replace it, so private-sector jobs will be scarce. CareerBeacon would fill most of that gap if it agrees to supply a feed.
 - [ ] Say whether staging can go on a subdomain of the current plan.
 - [ ] Create the `production` environment in GitHub with a required reviewer.
 - [ ] Approve the switch-over date, the Plesk branch change and stopping the old jobs. Steps are in [the runbook](runbook.md#publish).

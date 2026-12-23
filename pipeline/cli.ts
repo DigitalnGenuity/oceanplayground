@@ -44,8 +44,8 @@ switch (cmd) {
     const h = readJson<HttpState>('state/http.json', {});
     console.log(JSON.stringify({ lastRun: readJson('state/last-run.json', null), sources: sources().map((s) => ({ id: s.id, enabled: s.enabled, ...(({ checked, ok, error }) => ({ checked, ok, error }))(h[s.feed ?? s.url] ?? {}) })), quarantined: readJson<unknown[]>('quarantine/candidates.json', []).length }, null, 1)); break;
   }
-  case 'check-sources': for (const s of sources().filter((x) => collectors[x.access])) {
-    try { const r = await get(s.feed ?? s.url, {}, { tries: 1 }); const items = collectors[s.access]!(r.body, s); console.log(`ok    ${s.id}: ${items.length} items, newest "${items[0]?.title ?? ''}"`); } catch (e) { console.log(`FAIL  ${s.id}: ${(e as Error).message}`); }
+  case 'check-sources': for (const s of sources().filter((x) => x.enabled && collectors[x.access])) {
+    try { const r = await get(s.feed ?? s.url, {}, { tries: 1 }); const items = collectors[s.access]!(r.body, s); console.log(`ok    ${s.id}: ${items.length} items, newest "${items[0]?.title ?? ''}"${items[0]?.type === 'job' ? ` (${items[0].community}, posted ${items[0].posted}, closes ${items[0].closes})` : ''}`); } catch (e) { console.log(`FAIL  ${s.id}: ${(e as Error).message}`); }
   } break;
   case 'import-legacy': {
     const d = load(), r = importLegacy(d, legacyFiles(), geo(), sources()); archive(d);

@@ -53,7 +53,7 @@ export const Job = z.object({
 }).strict();
 export const Source = z.object({
   id: z.string(), publisher: z.string(), url, content: z.array(z.enum(['events', 'news', 'jobs', 'places'])), geography: z.string(), trust: z.number().int().min(1).max(5),
-  access: z.enum(['rss', 'ical', 'jsonld', 'assistant', 'open-data']), feed: url.optional(), attribution: z.string(), everyHours: z.number().positive(), parser: z.number().int(), enabled: z.boolean(), notes: z.string().optional(),
+  access: z.enum(['rss', 'ical', 'jsonld', 'careers', 'assistant', 'open-data']), feed: url.optional(), attribution: z.string(), everyHours: z.number().positive(), parser: z.number().int(), enabled: z.boolean(), employer: text(200).optional(), notes: z.string().optional(),
 }).strict();
 export type Event = z.infer<typeof Event>; export type Place = z.infer<typeof Place>; export type News = z.infer<typeof News>; export type Job = z.infer<typeof Job>; export type Source = z.infer<typeof Source>;
 export type Kind = 'events' | 'news' | 'jobs' | 'places';

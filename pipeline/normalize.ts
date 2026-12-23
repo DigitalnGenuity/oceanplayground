@@ -62,7 +62,8 @@ export function apply(d: Data, raw: unknown, src: Source, g: Geo, now = today())
   const ref = opt({ sourceId: src.id, url, record: c.record, retrieved: now });
   if (c.type === 'news') return news(d, c, title, url, ref, src, g, now);
   const com = c.community ? resolveCommunity(c.community, g, c.county) : undefined;
-  if (c.community && !com) return { rejected: `community "${plain(c.community, 60)}" is unknown or ambiguous` };
+  // A posting for "Multiple locations" is still a posting, so career sites keep the place as text.
+  if (c.community && !com && src.access !== 'careers') return { rejected: `community "${plain(c.community, 60)}" is unknown or ambiguous` };
   const region = com?.regionId ?? g.regions.find((r) => norm(r.name) === norm(c.region ?? ''))?.id;
   if (c.type === 'job') return job(d, c, title, url, ref, src, com?.id, region, now);
   if (!com && !region && !c.provinceWide) return { rejected: 'no confirmed Nova Scotia location' };
@@ -145,11 +146,13 @@ function job(d: Data, c: Candidate, title: string, url: string, ref: Job['source
   if (!isDay(c.posted) || (c.closes && !isDay(c.closes))) return { rejected: 'posting or closing date is not valid' };
   if (!c.employer) return { rejected: 'no employer' };
   if (c.closes && c.closes < now) return { rejected: 'already closed' };
-  const found = d.jobs.find((j) => canonicalUrl(j.url) === canonicalUrl(url));
+  const found = d.jobs.find((j) => canonicalUrl(j.url) === canonicalUrl(url) || (posting(url) && posting(j.url) === posting(url)));
   const sector = (['Health & care', 'Trades & industry', 'Office & government', 'Food & retail', 'Professional'].includes(c.sector ?? '') ? c.sector : found?.sector ?? sectorOf(title)) as Job['sector'];
-  const rec: Job = opt({ id: found?.id ?? 'j' + hash(canonicalUrl(url)), title, employer: plain(c.employer, 200), communityId, regionId, posted: c.posted, closes: c.closes, pay: plain(c.pay, 80) || undefined, sector, url: found?.url ?? url, publisher: plain(c.publisher, 80) || src.publisher, sources: mergeRefs(found?.sources, ref), createdAt: found?.createdAt ?? now });
+  const rec: Job = opt({ id: found?.id ?? 'j' + hash(canonicalUrl(url)), title, employer: (src.access === 'careers' && found?.employer) || plain(c.employer, 200), communityId, regionId, locality: communityId ? undefined : plain(c.community, 80) || found?.locality, posted: c.posted, closes: c.closes, pay: plain(c.pay, 80) || undefined, sector, url: found?.url ?? url, publisher: plain(c.publisher, 80) || src.publisher, sources: mergeRefs(found?.sources, ref), createdAt: found?.createdAt ?? now });
   return put(d.jobs, found, rec, Job);
 }
+/** Career sites put the title in the address, so an edited title changes it. The number at the end stays. */
+const posting = (u: string) => { const x = new URL(u), n = x.pathname.match(/\/job\/.*\/(\d{6,})\/?$/)?.[1]; return n && `${x.host}/${n}`; };
 const sectorOf = (t: string) => (/nurse|care|health|medical|pharm|dent/i.test(t) ? 'Health & care' : /cook|server|cashier|retail|food|baker|barista|store/i.test(t) ? 'Food & retail' : /clerk|admin|coordinator|officer|policy|assistant/i.test(t) ? 'Office & government'
   : /engineer|analyst|manager|teacher|accountant|developer/i.test(t) ? 'Professional' : 'Trades & industry');
 function put<T extends { id: string; sources: { retrieved: string }[] }>(rows: T[], found: T | undefined, rec: T, schema: { safeParse(x: unknown): { success: boolean; error?: z.ZodError } }): { change: Change } | { rejected: string } {

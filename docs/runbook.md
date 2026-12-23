@@ -32,9 +32,14 @@ Behind a proxy (Claude's cloud environments use one), set `NODE_USE_ENV_PROXY=1`
 
 ## Add or stop a source
 
-Sources are in `data/registry/sources.json`. Before adding one, read its terms and robots.txt. Prefer an RSS feed, calendar file or structured data. Set `access` to `rss`, `ical`, `jsonld`, or `assistant` when a page has to be read by Claude. To stop one, set `"enabled": false` and say why in `notes`. Its existing records stay until they end.
+Sources are in `data/registry/sources.json`. Before adding one, read its terms and robots.txt. Prefer an RSS feed, calendar file or structured data. Set `access` to `rss`, `ical`, `jsonld`, `careers` (SAP SuccessFactors job sites), or `assistant` when a page has to be read by Claude. To stop one, set `"enabled": false` and say why in `notes`. Its existing records stay until they end.
 
-Job Bank is off because its terms of use prohibit robots and automated collection.
+Jobs come from employers' own career sites. A posting that leaves the employer's list leaves this site at the next refresh. Left out on purpose:
+
+- **Job Bank**: its terms of use prohibit robots and automated collection.
+- **IWK Health**: its terms page couldn't be opened. The entry is ready and switched off.
+- **CareerBeacon and Indeed**: commercial boards, and no terms were found that allow reuse. Halifax, NSCC and many towns post through CareerBeacon, so those jobs are missing.
+- **GoodWork**: its terms don't address collection, and most of its listings are remote or in other provinces.
 
 ## Stop everything
 

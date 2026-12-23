@@ -67,4 +67,33 @@ export const ical: Collector = (body) => {
     return [clean({ type: 'event' as const, title: un(f.SUMMARY.v), url: f.URL.v, record: f.UID?.v, start: s.day, startTime: s.time, end, endTime: e.time, venue: loc[0], community: loc.length > 1 ? loc.at(-1)!.replace(/\s+(NS|Nova Scotia).*$/, '') && loc.find((x, i) => i > 0 && /^[A-Z]/.test(x) && !/^(NS|Nova Scotia|Canada)|\d/.test(x)) : undefined, summary: un(f.DESCRIPTION?.v), cancelled: f.STATUS?.v === 'CANCELLED' })];
   });
 };
-export const collectors: Partial<Record<Source['access'], Collector>> = { rss, jsonld, ical };
+const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+/** "Dec 23, 2026" and "28-Dec-26", the two forms these sites print. */
+export function printedDay(s: string): string | undefined {
+  const a = s.match(/\b([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (\d{4})\b/), b = s.match(/\b(\d{1,2})-([A-Z][a-z]{2})-(\d{2}|\d{4})\b/);
+  const [y, m, d] = a ? [a[3]!, a[1]!, a[2]!] : b ? [b[3]!, b[2]!, b[1]!] : [], i = MON.indexOf((m ?? '').toLowerCase());
+  return i < 0 ? undefined : `${y!.length === 2 ? `20${y}` : y}-${String(i + 1).padStart(2, '0')}-${d!.padStart(2, '0')}`;
+}
+const PAGE = 25;
+/** The listing table of SAP SuccessFactors career sites, which the Province, its health authority and its schools all use. */
+export const careers: Collector = (body, src) => {
+  const rows = body.split(/<tr[^>]*class="[^"]*\bdata-row\b[^"]*"[^>]*>/i).slice(1).map((r) => r.split(/<\/tr>/i)[0]!);
+  if (!rows.length) throw new Error('no job table on the page');
+  const cell = (r: string, c: string) => plain(r.match(new RegExp(`<span[^>]*class="[^"]*\\b${c}\\b[^"]*"[^>]*>([\\s\\S]*?)</span>`, 'i'))?.[1], 200);
+  return rows.flatMap((r) => {
+    const a = [...r.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].find((m) => /jobTitle-link/.test(m[1]!)), href = a?.[1]!.match(/href="([^"]+)"/)?.[1], date = cell(r, 'jobDate');
+    const posted = printedDay(date); if (!a || !href || !posted) return [];
+    const url = new URL(decode(href), src.feed ?? src.url).href, place = cell(r, 'jobLocation').split(',')[0]!.trim();
+    // The closing date sits in a column whose name differs by employer. It is the only other date in the row.
+    const rest = plain(r.replace(/<span[^>]*class="[^"]*\bjobDate\b[\s\S]*?<\/span>/gi, ' '), 5000).replace(plain(a[2]), ' ');
+    return [clean({ type: 'job' as const, title: plain(a[2], 200), url, record: url.match(/\/(\d{6,})\/?$/)?.[1], employer: src.employer ?? src.publisher, posted, closes: printedDay(rest), community: place || undefined })];
+  });
+};
+/** Address of the page after `n` full ones, or nothing when the last page was not full. */
+export function nextPage(src: Source, n: number, lastCount: number): string | undefined {
+  if (src.access !== 'careers' || lastCount < PAGE || n >= 20) return;
+  const u = new URL(src.feed ?? src.url);
+  if (u.pathname.startsWith('/search')) u.searchParams.set('startrow', String(n * PAGE)); else u.pathname = `${u.pathname.replace(/\/$/, '')}/${n * PAGE}/`;
+  return u.href;
+}
+export const collectors: Partial<Record<Source['access'], Collector>> = { rss, jsonld, ical, careers };
