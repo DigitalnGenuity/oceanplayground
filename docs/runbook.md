@@ -70,13 +70,13 @@ The host copies whatever is on the branch it watches. Today that is `main`, hold
 
 First time (needs the owner):
 
-1. Write down the commit now live, tag it `pre-redesign-<date>`, and download a copy of `/httpdocs`.
-2. In GitHub, Settings > Environments, create `production` and add yourself as a required reviewer.
-3. Stop the old scheduled jobs that write to `main`. Rerun the import with their last output: copy the four JSON files to `data/legacy`, then `npm run data import-legacy`. Records already here are left alone.
-4. In Plesk, turn off automatic deployment for the repository, so the merge can't reach the live site.
-5. Merge to `main`, then run Actions > Release.
-6. In Plesk, change the deployed branch to `release`. If the plan allows a subdomain, do this for a password-protected staging address first and go through the list below.
-7. Deploy, then check the list below. Turn automatic deployment back on.
+1. Tag the commit now live as `pre-redesign-<date>`. If you can, download a copy of `/httpdocs` too.
+2. Build and put the finished files on `release`. The live site doesn't change, because the host still watches `main`.
+3. In Plesk, change the deployed branch from `main` to `release` and deploy.
+4. Go through the list below. If something is wrong, change the branch back to `main` and deploy: that restores the old site.
+5. Only now merge to `main`, which the host no longer watches. The Release workflow becomes available.
+6. Stop the old scheduled jobs that write to `main`.
+7. In GitHub, Settings > Environments > `production`, add a required reviewer if releases should wait for one.
 
 After that, each release is Actions > Release. Pushing `release` triggers the host.
 

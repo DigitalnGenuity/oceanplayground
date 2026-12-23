@@ -1,9 +1,5 @@
 Options -Indexes
 ErrorDocument 404 /404.html
-DirectorySlash On
-<FilesMatch "^\.">
-  Require all denied
-</FilesMatch>
 <IfModule mod_mime.c>
   AddType application/vnd.pmtiles .pmtiles
   AddType application/x-protobuf .pbf
@@ -17,6 +13,7 @@ DirectorySlash On
 # The map file is read in slices, which only works uncompressed.
 <IfModule mod_setenvif.c>
   SetEnvIf Request_URI "\.pmtiles$" no-gzip=1
+  SetEnvIf Request_URI "^/_astro/" HASHED=1
 </IfModule>
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
@@ -27,12 +24,6 @@ DirectorySlash On
   <FilesMatch "\.(webp|woff2|pmtiles|pbf)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
-</IfModule>
-# File names under _astro change whenever their content does.
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteRule ^_astro/ - [E=HASHED:1]
-</IfModule>
-<IfModule mod_headers.c>
+  # File names under _astro change whenever their content does.
   Header set Cache-Control "public, max-age=31536000, immutable" env=HASHED
 </IfModule>
