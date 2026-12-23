@@ -70,7 +70,7 @@ The host copies whatever is on the branch it watches. Today that is `main`, hold
 
 First time (needs the owner):
 
-1. Tag the commit now live as `pre-redesign-<date>`. If you can, download a copy of `/httpdocs` too.
+1. Keep the commit now live on a branch called `pre-redesign-<date>`. If you can, download a copy of `/httpdocs` too.
 2. Build and put the finished files on `release`. The live site doesn't change, because the host still watches `main`.
 3. In Plesk, change the deployed branch from `main` to `release` and deploy.
 4. Go through the list below. If something is wrong, change the branch back to `main` and deploy: that restores the old site.
@@ -88,7 +88,7 @@ If the live site looks old: compare the last commit on `release` with the deploy
 
 - **Bad release**: on `release`, `git revert <commit>` and push. The host redeploys the earlier files. Then fix `main`.
 - **Bad data**: `git revert` the refresh commit on `main`, run `npm run data validate`, then Release. Later records aren't touched.
-- **Back to the old site**: point Plesk at the `pre-redesign-<date>` tag's commit on its own branch. Visitors' old picks are still in their browsers.
+- **Back to the old site**: set the Plesk branch to `pre-redesign-2026-12-23`. Visitors' old picks are still in their browsers.
 
 Never force-push `main`.
 
