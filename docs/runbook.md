@@ -6,7 +6,7 @@ All commands run from the repository folder after `npm ci`.
 |---|---|
 | Refresh every source that's due | `npm run refresh` |
 | See what a refresh would do, saving nothing | `npm run refresh -- --dry-run` |
-| Refresh one source now | `npm run refresh -- --force --source ns-government-news` |
+| Refresh one source now | `npm run refresh -- --force --source global-halifax` |
 | Refresh one kind | `npm run refresh -- --type news` |
 | Add records Claude collected | `npm run data ingest <file.json>` |
 | Archive ended events only | `npm run data archive` |

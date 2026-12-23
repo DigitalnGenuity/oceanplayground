@@ -8,12 +8,11 @@
   ],
   "geography": "Nova Scotia",
   "trust": 5,
-  "access": "rss",
-  "feed": "https://novascotia.ca/news/rss/rss.asp",
+  "access": "assistant",
   "attribution": "Facts and link only, credited to Province of Nova Scotia",
   "everyHours": 6,
   "parser": 1,
-  "enabled": true
+  "enabled": true, "notes": "The old RSS address no longer returns a feed (checked December 23, 2026) and the news site links to none, so the page is read instead."
  },
  {
   "id": "global-halifax",
