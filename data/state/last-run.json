@@ -1,0 +1,14 @@
+{
+ "id": "20261223T203456",
+ "started": "2026-12-23T20:34:56.276Z",
+ "finished": "2026-12-23T20:34:56.623Z",
+ "status": "success",
+ "counts": {
+  "added": 70,
+  "updated": 19,
+  "unchanged": 0,
+  "rejected": 0,
+  "archived": 0
+ },
+ "failed": []
+}
