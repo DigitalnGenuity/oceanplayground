@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Communities from '../components/Communities.tsx';
+import { counts, geo } from '../server/data.ts';
+---
+<Base title="Communities" description={`Browse and follow ${geo.communities.length} communities in ${geo.regions.length} regions of Nova Scotia.`}><PageHead title="Communities" lead="Tick the places you want in My Communities. Your choices are saved in this browser." /><Communities client:load counts={counts} /></Base>

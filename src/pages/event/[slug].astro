@@ -1,0 +1,6 @@
+---
+import Detail from '../../components/Detail.astro';
+import { events } from '../../server/data.ts';
+export const getStaticPaths = () => events.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+---
+<Detail r={Astro.props.r} />

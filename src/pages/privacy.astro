@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { ResetData } from '../components/Small.tsx';
+import { DataTools } from '../components/Saved.tsx';
+---
+<Base title="Privacy" description="What Ocean Playground stores in your browser, and what it doesn’t collect."><article class="prose"><h1>Privacy</h1>
+<p>There are no accounts, cookies, analytics, ads or trackers on this site.</p>
+<h2>What’s saved, and where</h2><p>Communities you follow, favourites, itineraries (including your notes), and your colour and mode choices are saved in this browser’s local storage. They aren’t sent to us. Another device or browser won’t have them, and clearing your browser data erases them, so save a backup if they matter to you.</p><p>If you used the earlier version of this site, your picks from it are copied into the new format once. The old copy stays in your browser until you erase it.</p>
+<DataTools client:load /><ResetData client:load />
+<h2>Location</h2><p>The site asks for your location only if you press “Use my location”. It’s used in the page to measure distance and isn’t saved. It does go into the page address so you can reload or go back, so take care if you share that link.</p>
+<h2>The map</h2><p>Map files are served from this site. No map company sees what you look at.</p>
+<h2>Other sites</h2><p>Links to organizers, publishers, employers and Google Maps open their sites, which have their own policies. Like any web host, ours may keep standard server logs, such as IP addresses.</p></article></Base>

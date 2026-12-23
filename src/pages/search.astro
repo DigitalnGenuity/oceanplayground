@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Search from '../components/Search.tsx';
+import { builtAt } from '../server/data.ts';
+---
+<Base title="Search" noindex><PageHead title="Search" /><Search client:load builtAt={builtAt} /></Base>

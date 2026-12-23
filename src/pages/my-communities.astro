@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MyCommunities from '../components/MyCommunities.tsx';
+import { builtAt, counts } from '../server/data.ts';
+---
+<Base title="My Communities" description="Events, news and jobs for the Nova Scotia communities you follow. No account needed." mode="communities"><PageHead title="My Communities" /><MyCommunities client:load builtAt={builtAt} counts={counts} /></Base>

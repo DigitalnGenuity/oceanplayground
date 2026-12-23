@@ -1,0 +1,11 @@
+[
+{"id": "halifax", "name": "Halifax Region", "slug": "halifax", "counties": ["Halifax"]},
+{"id": "annapolis-valley", "name": "Annapolis Valley", "slug": "annapolis-valley", "counties": ["Kings", "Annapolis", "Hants"]},
+{"id": "south-shore", "name": "South Shore", "slug": "south-shore", "counties": ["Lunenburg", "Queens", "Shelburne"]},
+{"id": "cape-breton", "name": "Cape Breton", "slug": "cape-breton", "counties": ["Cape Breton", "Inverness", "Victoria", "Richmond"]},
+{"id": "northumberland-shore", "name": "Northumberland Shore", "slug": "northumberland-shore", "counties": ["Pictou", "Antigonish"]},
+{"id": "eastern-shore", "name": "Eastern Shore", "slug": "eastern-shore", "counties": ["Guysborough"]},
+{"id": "central", "name": "Central Nova Scotia", "slug": "central", "counties": ["Colchester"]},
+{"id": "yarmouth-acadian-shores", "name": "Yarmouth & Acadian Shores", "slug": "yarmouth-acadian-shores", "counties": ["Yarmouth", "Digby"]},
+{"id": "fundy-shore", "name": "Fundy Shore", "slug": "fundy-shore", "counties": ["Cumberland"]}
+]

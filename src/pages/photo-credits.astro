@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import { Photo } from '../components/ui.tsx';
+import { assets } from '../server/data.ts';
+---
+<Base title="Photo credits" description="Photographers and licences for the images on Ocean Playground."><article class="prose"><h1>Photo credits</h1><p>Every photo shows the Nova Scotia place it is labelled with. They are resized and compressed, and otherwise unchanged.</p><ul class="credits">{assets.map((a) => <li><Photo id={a.id} sizes="180px" /><div><strong>{a.subject}</strong><p><a href={a.source} rel="noopener external">{a.title}</a> by {a.creator}. <a href={a.licenseUrl} rel="license noopener external">{a.license}</a>.</p></div></li>)}</ul></article></Base>

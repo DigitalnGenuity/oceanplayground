@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Browser from '../components/Browser.tsx';
+import { builtAt, first } from '../server/data.ts';
+const f = first(['stay']);
+---
+<Base title="Stays" description="Hotels, inns, B&Bs, cottages and campgrounds across Nova Scotia.">
+  <PageHead title="Stays" lead="Hotels, inns, cottages and campgrounds. Listings don’t show availability, so check with the property." />
+  <Browser client:load builtAt={builtAt} initial={f.items} total={f.total} types={['stay']} what="places to stay" />
+</Base>

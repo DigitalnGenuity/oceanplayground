@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Browser from './Browser.tsx';
+import { FollowButton, Photo } from './ui.tsx';
+import { JobRow, NewsRow, RowList } from './rows.tsx';
+import { assets, builtAt, community, day, geo, inside, json, region, REGION_PHOTO, worthIndexing } from '../server/data.ts';
+import { sortItems } from '../lib/filters.ts';
+import { nearby } from '../lib/geo.ts';
+import { plural } from '../lib/text.ts';
+interface Props { c?: string; r?: string }
+const c = community(Astro.props.c), r = region(Astro.props.r ?? c?.regionId)!, here = c ?? r, kind = c ? 'community' : 'region';
+const ids: [string[], string[]] = c ? [[c.id], []] : [[], [r.id]], x = inside(...ids), scope = c ? { communities: [c.id] } : { regions: [r.id] };
+const ev = sortItems(x.events, { sort: 'date', archived: false }, day), by = (t: string) => sortItems(x.places.filter((p) => p.type === t), { sort: 'date', archived: false }, day);
+const q = c ? `communities=${c.id}` : `regions=${r.id}`, w = c ? `c:${c.id}` : `r:${r.id}`;
+const secs = [{ t: 'attraction', n: 'Attractions', h: '/attractions/' }, { t: 'dining', n: 'Dining', h: '/dining/' }, { t: 'stay', n: 'Stays', h: '/stays/' }].map((s) => ({ ...s, l: by(s.t) })).filter((s) => s.l.length);
+const photo = c ? assets.find((a) => a.communityId === c.id && (a.id === 'hero' || a.id.startsWith('region-'))) ?? assets.find((a) => a.communityId === c.id) : assets.find((a) => a.id === REGION_PHOTO[r.id]);
+const near = c ? nearby(c, geo.communities, 6, 40) : [], towns = c ? [] : geo.communities.filter((o) => o.regionId === r.id);
+const desc = `${here.name}, Nova Scotia: ${[x.events.length && plural(x.events.length, 'upcoming event'), secs[0]?.t === 'attraction' && plural(secs[0].l.length, 'attraction'), x.news.length && 'local news', x.jobs.length && plural(x.jobs.length, 'job')].filter(Boolean).join(', ') || 'local listings'}.`;
+const ld = json({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Communities', item: 'https://oceanplayground.ca/communities/' }, { '@type': 'ListItem', position: 2, name: r.name, item: `https://oceanplayground.ca/region/${r.slug}/` }, ...(c ? [{ '@type': 'ListItem', position: 3, name: c.name }] : [])] });
+const nav = [['events', 'Events', true], ['attraction', 'Attractions', secs.some((s) => s.t === 'attraction')], ['dining', 'Dining', secs.some((s) => s.t === 'dining')], ['stay', 'Stays', secs.some((s) => s.t === 'stay')], ['news', 'News', x.news.length], ['jobs', 'Jobs', x.jobs.length]].filter(([, , on]) => on) as [string, string, unknown][];
+---
+<Base title={`${here.name}: events, news and things to do`} description={desc} noindex={c && !worthIndexing(c.id)} image={photo?.id} ld={ld}>
+  <header class="place-head">
+    <div><p class="crumb"><a href="/communities/">Communities</a>{c && <a href={`/region/${r.slug}/`}>{r.name}</a>}</p><h1>{here.name}</h1><p class="meta">{c ? <><span>{c.county} County</span></> : <span>{plural(towns.length, 'community', 'communities')} in {r.counties.join(', ')} {r.counties.length > 1 ? 'counties' : 'County'}</span>}</p>
+      <div class="actions-wide"><FollowButton client:load id={here.id} kind={c ? 'communities' : 'regions'} name={c ? c.name : `all of ${r.name}`} /><a class="btn" href={`/map/?${q}`}>On the map</a></div>
+      <nav class="jump" aria-label="On this page">{nav.map(([h, t]) => <a href={`#${h}`}>{t}</a>)}</nav></div>
+    {photo && <figure><Photo id={photo.id} eager wide sizes="(max-width: 800px) 100vw, 480px" /><figcaption>{photo.subject}. <a href="/photo-credits/">{photo.creator}</a></figcaption></figure>}
+  </header>
+  {towns.length > 0 && <section><h2>Communities</h2><ul class="towns">{towns.map((t) => <li><a href={`/community/${t.slug}/`}>{t.name}</a></li>)}</ul></section>}
+  <section id="events" class="place-sec"><h2>Events</h2><Browser client:load builtAt={builtAt} initial={ev.slice(0, 30)} total={ev.length} types={['event']} base={scope} fixedPlace compact what="events" /></section>
+  {secs.map((s) => <section id={s.t} class="place-sec"><div class="sec-head"><h2>{s.n} <span class="n">{s.l.length}</span></h2>{s.l.length > 8 && <a href={`${s.h}?${q}`}>All {s.l.length}</a>}</div><RowList client:visible items={s.l.slice(0, 8)} now={day} wide /></section>)}
+  <div class="pair">
+    {x.news.length > 0 && <section id="news"><div class="sec-head"><h2>News</h2>{x.news.length > 6 && <a href={`/news/?where=${w}`}>All {x.news.length}</a>}</div><ul class="rows">{x.news.slice(0, 6).map((n) => <NewsRow n={n} now={day} />)}</ul></section>}
+    {x.jobs.length > 0 && <section id="jobs"><div class="sec-head"><h2>Jobs</h2>{x.jobs.length > 6 && <a href={`/jobs/?where=${w}`}>All {x.jobs.length}</a>}</div><ul class="rows">{x.jobs.slice(0, 6).map((j) => <JobRow j={j} now={day} />)}</ul></section>}
+  </div>
+  {near.length > 0 && <section><h2>Nearby communities</h2><ul class="towns">{near.map((n) => <li><a href={`/community/${n.community.slug}/`}>{n.community.name}</a> <small>{Math.round(n.km)} km</small></li>)}</ul><p class="note">Straight-line distance, not driving distance.</p></section>}
+</Base>

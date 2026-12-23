@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { TripList } from '../components/Trips.tsx';
+---
+<Base title="Itineraries" noindex><PageHead title="Itineraries" lead="Plan a day or a week, and see what it might cost." /><TripList client:load /></Base>

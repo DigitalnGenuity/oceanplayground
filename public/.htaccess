@@ -1,0 +1,38 @@
+Options -Indexes
+ErrorDocument 404 /404.html
+DirectorySlash On
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<IfModule mod_mime.c>
+  AddType application/vnd.pmtiles .pmtiles
+  AddType application/x-protobuf .pbf
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType text/javascript .js .mjs
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml image/svg+xml application/x-protobuf
+</IfModule>
+# The map file is read in slices, which only works uncompressed.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "\.pmtiles$" no-gzip=1
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header set Cache-Control "no-cache"
+  <FilesMatch "\.(webp|woff2|pmtiles|pbf)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+# File names under _astro change whenever their content does.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^_astro/ - [E=HASHED:1]
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=HASHED
+</IfModule>

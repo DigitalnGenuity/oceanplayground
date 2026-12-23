@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { NewsList } from '../components/NewsJobs.tsx';
+import { builtAt, news } from '../server/data.ts';
+---
+<Base title="News" description="Local headlines from Nova Scotia publishers, by community, linked to the original story."><PageHead title="News" lead="Headlines from local publishers. Each one opens the original story." /><NewsList client:load builtAt={builtAt} initial={news.slice(0, 30)} total={news.length} /></Base>
