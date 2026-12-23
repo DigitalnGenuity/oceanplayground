@@ -1,6 +1,6 @@
 # Ocean Playground
 
-What's on in Nova Scotia: events, attractions, places to eat and stay, local news and jobs, by community, with a map, favourites and trip budgets.
+What's on in Nova Scotia: events, attractions, places to eat and stay, local news and jobs, by community, with a map, favourites and itineraries.
 
 The site is built from files in this repository into plain HTML, CSS and JavaScript. There is no server program, no database to run, no account and no tracker.
 

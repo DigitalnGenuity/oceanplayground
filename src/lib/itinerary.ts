@@ -7,16 +7,9 @@ export interface Snapshot {
 }
 export interface Stop {
   key: string; itemId: string; snapshot: Snapshot; day?: string; time?: string; note?: string;
-  /** Meals for dining, nights for stays, tickets per person for everything else. */
-  qty?: number;
-  /** Visitor's own total for this stop. The sourced price is kept beside it. */
-  override?: number;
 }
-export type ExtraCategory = 'transport' | 'food' | 'lodging' | 'other';
-export interface Extra { id: string; label: string; category: ExtraCategory; amount: number }
 export interface Itinerary {
-  id: string; name: string; createdAt: string; updatedAt: string; people: number; rooms: number; nights: number;
-  target?: number; stops: Stop[]; extras: Extra[];
+  id: string; name: string; createdAt: string; updatedAt: string; stops: Stop[];
 }
 export const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 export const snapshot = (i: Item): Snapshot => ({
@@ -24,7 +17,7 @@ export const snapshot = (i: Item): Snapshot => ({
   communityId: i.communityId, venue: i.venue, lat: i.lat, lon: i.lon, price: i.price, url: i.url,
 });
 export const newItinerary = (name: string, now = new Date().toISOString()): Itinerary => ({
-  id: uid(), name: name.trim().slice(0, 80) || 'Untitled trip', createdAt: now, updatedAt: now, people: 2, rooms: 1, nights: 1, stops: [], extras: [],
+  id: uid(), name: name.trim().slice(0, 80) || 'Untitled trip', createdAt: now, updatedAt: now, stops: [],
 });
 
 export type AddResult = { list: Itinerary; added: boolean; reason?: 'duplicate' | 'over' | 'cancelled' };
@@ -41,42 +34,6 @@ export function moveStop(list: Itinerary, key: string, delta: number): Itinerary
   const stops = [...list.stops];
   stops.splice(j, 0, stops.splice(i, 1)[0]!);
   return { ...list, stops };
-}
-
-export type BudgetCategory = 'admissions' | 'dining' | 'lodging' | 'transport' | 'other';
-export const BUDGET_LABEL: Record<BudgetCategory, string> = {
-  admissions: 'Events and admissions', dining: 'Dining', lodging: 'Places to stay', transport: 'Transport', other: 'Other',
-};
-export interface StopCost { low: number; high: number; known: boolean; estimated: boolean; yours: boolean; openEnded: boolean; how: string }
-const clamp = (x: number | undefined, d: number) => (Number.isFinite(x) && x! >= 0 ? x! : d);
-
-export function stopCost(s: Stop, l: Pick<Itinerary, 'people' | 'rooms' | 'nights'>): StopCost {
-  const base = { low: 0, high: 0, known: true, estimated: false, yours: false, openEnded: false, how: '' };
-  if (s.override != null) return { ...base, low: s.override, high: s.override, yours: true, estimated: true, how: 'Your estimate' };
-  const p = s.snapshot.price;
-  if (p.state === 'free') return { ...base, how: 'Free' };
-  if (p.low == null || !['fixed', 'range', 'starting'].includes(p.state)) return { ...base, known: false, how: 'Price unknown' };
-  const night = p.unit === 'room-night' || p.unit === 'site-night';
-  const qty = clamp(s.qty, night ? l.nights : 1);
-  const each = night ? l.rooms : p.unit === 'group' || p.unit === 'vehicle' ? 1 : l.people;
-  const who = night ? `${l.rooms} ${p.unit === 'site-night' ? 'site' : 'room'}${l.rooms === 1 ? '' : 's'} × ${qty} night${qty === 1 ? '' : 's'}`
-    : p.unit === 'group' || p.unit === 'vehicle' ? `${qty} per ${p.unit}` : `${l.people} ${l.people === 1 ? 'person' : 'people'}${qty === 1 ? '' : ` × ${qty}`}`;
-  return { ...base, low: p.low * qty * each, high: (p.high ?? p.low) * qty * each, estimated: p.basis === 'estimated', openEnded: p.state === 'starting', how: who };
-}
-export function budget(l: Itinerary) {
-  const by = new Map<BudgetCategory, { low: number; high: number }>();
-  const add = (c: BudgetCategory, low: number, high: number) => { const x = by.get(c) ?? { low: 0, high: 0 }; by.set(c, { low: x.low + low, high: x.high + high }); };
-  let unknown = 0, estimated = false, openEnded = false;
-  for (const s of l.stops) {
-    const c = stopCost(s, l);
-    if (!c.known) { unknown++; continue; }
-    estimated ||= c.estimated; openEnded ||= c.openEnded;
-    add(s.snapshot.type === 'dining' ? 'dining' : s.snapshot.type === 'stay' ? 'lodging' : 'admissions', c.low, c.high);
-  }
-  for (const e of l.extras) { add(e.category === 'food' ? 'dining' : e.category, e.amount, e.amount); estimated = true; }
-  let low = 0, high = 0;
-  for (const v of by.values()) { low += v.low; high += v.high; }
-  return { low, high, by, unknown, estimated, openEnded, complete: unknown === 0 && !openEnded };
 }
 
 export type StopStatus = 'ok' | 'over' | 'cancelled' | 'rescheduled' | 'changed' | 'missing';

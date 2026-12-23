@@ -55,17 +55,14 @@ export function cleanList(l: any): Itinerary | undefined {
   return {
     id: /^[a-z0-9]{4,24}$/.test(l.id) ? l.id : uid(), name: l.name.slice(0, 80) || 'Untitled trip',
     createdAt: str(l.createdAt, 40) ?? now, updatedAt: str(l.updatedAt, 40) ?? now,
-    people: num(l.people, 2, 1, 99), rooms: num(l.rooms, 1, 0, 50), nights: num(l.nights, 1, 0, 90), target: l.target == null ? undefined : num(l.target, 0, 0, 1e6),
     stops: (Array.isArray(l.stops) ? l.stops : []).slice(0, 200).flatMap((s: any) => {
       const snap = cleanSnapshot(s?.snapshot);
       if (!snap || typeof s.itemId !== 'string') return [];
       return [{
         key: /^[a-z0-9]{4,24}$/.test(s.key) ? s.key : uid(), itemId: s.itemId.slice(0, 80), snapshot: snap, day: /^\d{4}-\d{2}-\d{2}$/.test(s.day) ? s.day : undefined,
-        time: /^\d{2}:\d{2}$/.test(s.time) ? s.time : undefined, note: str(s.note, 1000), qty: s.qty == null ? undefined : num(s.qty, 1, 0, 99), override: s.override == null ? undefined : num(s.override, 0, 0, 1e6),
+        time: /^\d{2}:\d{2}$/.test(s.time) ? s.time : undefined, note: str(s.note, 1000),
       }];
     }),
-    extras: (Array.isArray(l.extras) ? l.extras : []).slice(0, 60).flatMap((e: any) => (typeof e?.label === 'string'
-      ? [{ id: /^[a-z0-9]{4,24}$/.test(e.id) ? e.id : uid(), label: e.label.slice(0, 80), category: ['transport', 'food', 'lodging', 'other'].includes(e.category) ? e.category : 'other', amount: num(e.amount, 0, 0, 1e6) }] : [])),
   };
 }
 export function parseState(raw: string | null): State {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addStop, budget, moveStop, newItinerary, reconcile, snapshot, toIcs, type Itinerary } from '../../src/lib/itinerary.ts';
+import { addStop, moveStop, newItinerary, reconcile, snapshot, toIcs, type Itinerary } from '../../src/lib/itinerary.ts';
 import { fromQuery, matches, NO_FILTERS, sortItems, toQuery } from '../../src/lib/filters.ts';
 import { cleanList, KEY, LEGACY_KEY, migrateLegacy, parseState, Store, empty } from '../../src/lib/store.ts';
 import { priceLabel } from '../../src/lib/price.ts';
@@ -12,22 +12,8 @@ import regions from '../../data/registry/regions.json' with { type: 'json' };
 const geo = { communities, regions } as Geo;
 const item = (id: string, x: Partial<Item> = {}): Item => ({ id, type: 'attraction', kind: 'museum', title: id, slug: id, price: { state: 'unknown' }, ...x });
 const pr = (low: number, high: number | undefined, unit: Price['unit'], state: Price['state'] = high ? 'range' : 'fixed'): Price => ({ state, low, high, unit, currency: 'CAD', basis: 'published' });
-const trip = (items: Item[], x: Partial<Itinerary> = {}) => items.reduce((l, i) => addStop(l, i).list, { ...newItinerary('T'), people: 2, rooms: 1, nights: 1, ...x });
+const trip = (items: Item[], x: Partial<Itinerary> = {}) => items.reduce((l, i) => addStop(l, i).list, { ...newItinerary('T'), ...x });
 
-describe('trip budget', () => {
-  it('gives the CA$250 to 360 example for two people and one night', () => {
-    const b = budget(trip([item('a', { price: pr(15, 20, 'adult') }), item('d', { type: 'dining', price: pr(20, 35, 'meal') }), item('s', { type: 'stay', price: pr(180, 250, 'room-night') })]));
-    expect([b.low, b.high]).toEqual([250, 360]); expect(b.complete).toBe(true);
-  });
-  it('multiplies by people, meals, rooms and nights', () => {
-    const l = trip([item('d', { type: 'dining', price: pr(20, undefined, 'meal') }), item('s', { type: 'stay', price: pr(100, undefined, 'room-night') })], { people: 3, rooms: 2, nights: 2 });
-    l.stops[0]!.qty = 2; const b = budget(l); expect(b.by.get('dining')!.low).toBe(120); expect(b.by.get('lodging')!.low).toBe(400);
-  });
-  it('counts unknown prices apart and never as zero', () => { const b = budget(trip([item('a'), item('b', { price: pr(10, undefined, 'adult') })])); expect(b.unknown).toBe(1); expect(b.low).toBe(20); expect(b.complete).toBe(false); });
-  it('charges a vehicle or group price once', () => expect(budget(trip([item('a', { price: pr(9, undefined, 'vehicle') })], { people: 4 })).low).toBe(9));
-  it('marks "from" prices as open ended and free as zero', () => { const b = budget(trip([item('a', { price: pr(30, undefined, 'adult', 'starting') }), item('b', { price: { state: 'free' } })])); expect(b.openEnded).toBe(true); expect(b.low).toBe(60); expect(b.unknown).toBe(0); });
-  it('uses the visitor’s own total and extras', () => { const l = trip([item('a')]); l.stops[0]!.override = 42; l.extras.push({ id: 'x', label: 'Gas', category: 'transport', amount: 60 }); const b = budget(l); expect(b.low).toBe(102); expect(b.unknown).toBe(0); expect(b.estimated).toBe(true); });
-});
 describe('stops', () => {
   it('refuses duplicates, ended and cancelled events', () => {
     const l = trip([item('a')]); expect(addStop(l, item('a')).reason).toBe('duplicate');
@@ -71,8 +57,8 @@ describe('saved data', () => {
   it('keeps changes made in another tab', () => { const m = mem(), a = new Store(m), b = new Store(m); a.toggle('communities', 'truro'); b.toggle('communities', 'halifax'); expect(JSON.parse(m.o[KEY]!).communities).toEqual(['truro', 'halifax']); });
   it('reports a full or blocked store and keeps working', () => { const s = new Store({ read: () => null, write: () => { throw new Error('quota'); } }); s.toggle('communities', 'truro'); expect(s.failed).toBe(true); s.toggle('communities', 'halifax'); expect(s.get().communities).toEqual(['truro', 'halifax']); });
   it('cleans imported itineraries', () => {
-    const l = cleanList({ name: 'x'.repeat(200), people: -4, stops: [{ itemId: 'a', snapshot: { type: 'attraction', title: 'T', url: 'javascript:alert(1)', price: { state: 'fixed', low: 'x' } }, override: 'free' }, { itemId: 'b' }], extras: [{ label: 'Gas', amount: 1e12, category: 'zzz' }] })!;
-    expect(l.name).toHaveLength(80); expect(l.people).toBe(1); expect(l.stops).toHaveLength(1); expect(l.stops[0]!.snapshot.url).toBeUndefined(); expect(l.extras[0]).toMatchObject({ category: 'other', amount: 1e6 }); expect(cleanList(null)).toBeUndefined();
+    const l = cleanList({ name: 'x'.repeat(200), people: 4, extras: [{ label: 'Gas', amount: 60 }], stops: [{ itemId: 'a', snapshot: { type: 'attraction', title: 'T', url: 'javascript:alert(1)', price: { state: 'fixed', low: 'x' } } , override: 42 }, { itemId: 'b' }] })!;
+    expect(l.name).toHaveLength(80); expect(Object.keys(l).sort()).toEqual(['createdAt', 'id', 'name', 'stops', 'updatedAt']); expect(l.stops[0]).not.toHaveProperty('override'); expect(l.stops).toHaveLength(1); expect(l.stops[0]!.snapshot.url).toBeUndefined(); expect(cleanList(null)).toBeUndefined();
   });
 });
 describe('places and links', () => {
