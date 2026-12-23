@@ -97,7 +97,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; } i
 .no-photo { display: grid; place-items: center; background: var(--wash); aspect-ratio: 3 / 2; border-radius: 4px; margin-bottom: 6px; color: var(--sea); }
 .is-compact .filter-toggle { display: inline-flex; } .is-compact .filters:not(.open) { display: none; } .browser-top { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; } .browser:not(.is-compact) .browser-top { display: contents; }
 .browser:has(> .filters.flat), .is-compact { grid-template-columns: minmax(0, 1fr); } .filters.flat, .is-compact .filters { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items: end; gap: 12px 20px; }
-.is-compact .f-kinds { grid-column: 1 / -1; } .is-compact .f-kinds .checks { display: flex; flex-wrap: wrap; gap: 0 18px; } .is-compact { gap: 12px; } .is-compact 
+.is-compact .f-kinds { grid-column: 1 / -1; } .is-compact .f-kinds .checks { display: flex; flex-wrap: wrap; gap: 0 18px; } .is-compact { gap: 12px; }
 
 /* Map */
 .map-wrap { position: relative; height: min(70dvh, 640px); border: 1px solid var(--rule); border-radius: var(--r); overflow: clip; background: var(--wash); } .map-wrap > astro-island { display: contents; }
