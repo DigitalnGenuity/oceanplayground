@@ -38,8 +38,8 @@ export function importLegacy(d: Data, f: LegacyFiles, g: Geo, sources: Source[],
     return clean({
       id: r.id, type: 'event', kind: LEGACY_CATEGORY[r.category] ?? 'festivals', title, slug: `${slugify(title)}-${slugify(r.id)}`, seriesId: seriesId(title, venue, c?.id), scope: c ? 'community' : 'province',
       communityId: c?.id, regionId: c?.regionId, ...locate(d, g, venue, c?.id, now), start: r.start, end: r.end || r.start, venue,
-      // The old records had no times or prices, so these stay unknown until a source gives them.
-      price: { state: 'unknown' }, url, lifecycle: archived ? 'ended' : 'scheduled', status: archived ? 'archived' : 'active', archivedAt: archived ? f.archive.archived ?? now : undefined, archiveCause: archived ? 'legacy-import' : undefined,
+      // The old records had no times, so these stay unknown until a source gives them.
+      url, lifecycle: archived ? 'ended' : 'scheduled', status: archived ? 'archived' : 'active', archivedAt: archived ? f.archive.archived ?? now : undefined, archiveCause: archived ? 'legacy-import' : undefined,
       sources: [{ sourceId: sid(url), url, record: r.id, retrieved: (archived ? f.archive.archived : f.events.updated) ?? now }], createdAt: now, updatedAt: now, verifiedAt: (archived ? f.archive.archived : f.events.updated) ?? now,
     });
   };

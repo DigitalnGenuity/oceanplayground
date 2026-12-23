@@ -2,16 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { addStop, moveStop, newItinerary, reconcile, snapshot, toIcs, type Itinerary } from '../../src/lib/itinerary.ts';
 import { fromQuery, matches, NO_FILTERS, sortItems, toQuery } from '../../src/lib/filters.ts';
 import { cleanList, KEY, LEGACY_KEY, migrateLegacy, parseState, Store, empty } from '../../src/lib/store.ts';
-import { priceLabel } from '../../src/lib/price.ts';
 import { resolveCommunity, km } from '../../src/lib/geo.ts';
 import { safeUrl } from '../../src/lib/text.ts';
-import type { Geo, Item, Price } from '../../src/lib/types.ts';
+import type { Geo, Item } from '../../src/lib/types.ts';
 import communities from '../../data/registry/communities.json' with { type: 'json' };
 import regions from '../../data/registry/regions.json' with { type: 'json' };
 
 const geo = { communities, regions } as Geo;
-const item = (id: string, x: Partial<Item> = {}): Item => ({ id, type: 'attraction', kind: 'museum', title: id, slug: id, price: { state: 'unknown' }, ...x });
-const pr = (low: number, high: number | undefined, unit: Price['unit'], state: Price['state'] = high ? 'range' : 'fixed'): Price => ({ state, low, high, unit, currency: 'CAD', basis: 'published' });
+const item = (id: string, x: Partial<Item> = {}): Item => ({ id, type: 'attraction', kind: 'museum', title: id, slug: id, ...x });
 const trip = (items: Item[], x: Partial<Itinerary> = {}) => items.reduce((l, i) => addStop(l, i).list, { ...newItinerary('T'), ...x });
 
 describe('stops', () => {
@@ -32,17 +30,13 @@ describe('stops', () => {
 describe('filters', () => {
   const now = new Date('2026-12-23T16:00:00Z'), m = (i: Item, f: object) => matches(i, { ...NO_FILTERS, ...f }, () => 'Chéticamp Cape Breton', now);
   it('hides ended events unless asked', () => { const e = item('e', { type: 'event', start: '2026-12-01', end: '2026-12-01', archived: true }); expect(m(e, {})).toBe(false); expect(m(e, { archived: true })).toBe(true); expect(m(e, { archived: true, when: 'custom', from: '2026-11-01', to: '2026-11-30' })).toBe(false); });
-  it('keeps unknown prices out of Free but in Paid unless hidden', () => { const u = item('u'); expect(m(u, { cost: 'free' })).toBe(false); expect(m(u, { max: 10 })).toBe(true); expect(m(u, { hideUnknown: true })).toBe(false); expect(m(item('f', { price: { state: 'free' } }), { cost: 'free' })).toBe(true); });
   it('finds accented names without accents', () => expect(m(item('x'), { q: 'cheticamp' })).toBe(true));
   it('matches a multi-day event on any of its days', () => expect(m(item('e', { type: 'event', start: '2026-12-01', end: '2026-12-30' }), { when: 'today' })).toBe(true));
   it('takes two far-apart communities and a region together', () => { const f = { communities: ['yarmouth', 'sydney'], regions: ['halifax'] }; expect(m(item('a', { communityId: 'sydney', regionId: 'cape-breton' }), f)).toBe(true); expect(m(item('a', { communityId: 'dartmouth', regionId: 'halifax' }), f)).toBe(true); expect(m(item('a', { communityId: 'truro', regionId: 'central' }), f)).toBe(false); });
   it('lets one type’s interest leave other types alone', () => { const f = { types: ['event', 'attraction'], kinds: ['music'] }; expect(m(item('a'), f)).toBe(true); expect(m(item('e', { type: 'event', kind: 'arts', start: '2026-12-25' }), f)).toBe(false); });
   it('leaves items without a position out of a distance search', () => { const near = { lat: 44.6, lon: -63.6, km: 10, label: 'x' }; expect(m(item('a'), { near })).toBe(false); expect(m(item('a', { lat: 44.61, lon: -63.6 }), { near })).toBe(true); });
-  it('round-trips through the address and ignores junk', () => { const f = fromQuery('regions=halifax&when=weekend&cost=free&q=jazz&near=44.6,-63.5,25,Halifax'); expect(fromQuery(toQuery(f))).toEqual(f); const bad = fromQuery('when=never&regions=<script>&max=-4&near=a,b,c&types=nope'); expect(bad).toEqual(NO_FILTERS); });
+  it('round-trips through the address and ignores junk', () => { const f = fromQuery('regions=halifax&when=weekend&q=jazz&near=44.6,-63.5,25,Halifax'); expect(fromQuery(toQuery(f))).toEqual(f); const bad = fromQuery('when=never&regions=<script>&cost=free&sort=price&near=a,b,c&types=nope'); expect(bad).toEqual(NO_FILTERS); });
   it('sorts by date then name, always the same way', () => { const l = [item('b', { type: 'event', start: '2026-12-25' }), item('a', { type: 'event', start: '2026-12-25' }), item('c', { type: 'event', start: '2026-12-24' })]; expect(sortItems(l, { sort: 'date', archived: false }, '2026-12-23').map((i) => i.id)).toEqual(['c', 'a', 'b']); });
-});
-describe('price labels', () => {
-  it('covers every state', () => { expect(priceLabel({ state: 'unknown' })).toBe('Price unknown'); expect(priceLabel(pr(15, 20, 'adult'))).toBe('CA$15–20/adult'); expect(priceLabel(pr(180, undefined, 'room-night', 'starting'))).toBe('From CA$180/room/night'); expect(priceLabel({ ...pr(20, 35, 'meal'), basis: 'estimated' })).toBe('Est. CA$20–35/person'); expect(priceLabel({ state: 'donation' })).toBe('By donation'); });
 });
 describe('saved data', () => {
   const mem = (o: Record<string, string> = {}) => ({ o, read: (k: string) => o[k] ?? null, write: (k: string, v: string) => { o[k] = v; } });

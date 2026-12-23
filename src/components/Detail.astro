@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { DetailActions, When } from './Small.tsx';
-import { Photo, PriceTag } from './ui.tsx';
+import { Photo } from './ui.tsx';
 import { Status, ItemRow } from './rows.tsx';
 import { assets, builtAt, community, day, json, live, placeItems, region, source } from '../server/data.ts';
 import { eventItem, placeItem } from '../../pipeline/indexes.ts';
@@ -13,17 +13,17 @@ import { km } from '../lib/geo.ts';
 interface Props { r: Event | Place }
 const { r } = Astro.props, ev = r.type === 'event' ? r : undefined, pl = r.type === 'event' ? undefined : r;
 const item = ev ? eventItem(ev) : placeItem(pl!), c = community(r.communityId), g = region(r.regionId), photo = assets.find((a) => a.id === r.image);
-const where = c?.name ?? g?.name ?? 'Nova Scotia', kind = kindLabel(r.type, r.kind, pl?.cuisine), p = r.price;
+const where = c?.name ?? g?.name ?? 'Nova Scotia', kind = kindLabel(r.type, r.kind, pl?.cuisine);
 const dir = { event: '/events/', attraction: '/attractions/', dining: '/dining/', stay: '/stays/' }[r.type];
 const around = r.lat == null ? [] : [...live, ...placeItems.filter((x) => x.type === 'attraction' || (x.type !== r.type && x.type !== 'event'))].filter((x) => x.id !== r.id && x.lat != null).map((x) => ({ x, d: km(r as { lat: number; lon: number }, x as { lat: number; lon: number }) })).filter((o) => o.d <= 40).sort((a, b) => Number(b.x.type === 'event') - Number(a.x.type === 'event') || a.d - b.d);
 const near = [...around.filter((o) => o.x.type === 'event').slice(0, 4), ...around.filter((o) => o.x.type === 'attraction').slice(0, 4)];
 const series = ev ? live.filter((x) => x.id !== ev.id && x.title === ev.title && x.communityId === ev.communityId).slice(0, 8) : [];
-const amount = p.state === 'free' ? 0 : p.low, archived = ev?.status === 'archived';
+const archived = ev?.status === 'archived';
 const iso = (d: string, t?: string) => { if (!t) return d; const o = (toUtc(d, '12:00').getTime() - Date.parse(`${d}T12:00:00Z`)) / 36e5; return `${d}T${t}:00-0${o}:00`; };
 const pos = r.lat != null && !item.approx ? { geo: { '@type': 'GeoCoordinates', latitude: r.lat, longitude: r.lon } } : {};
 const address = { '@type': 'PostalAddress', ...(pl?.address ? { streetAddress: pl.address.split(',')[0] } : {}), ...(c ? { addressLocality: c.name } : {}), addressRegion: 'NS', addressCountry: 'CA' };
-const ld = ev ? (archived || !(ev.venue || c) ? undefined : json({ '@context': 'https://schema.org', '@type': 'Event', name: ev.title, startDate: iso(ev.start, ev.startTime), endDate: iso(ev.end, ev.endTime), eventStatus: `https://schema.org/Event${{ cancelled: 'Cancelled', rescheduled: 'Rescheduled', scheduled: 'Scheduled', ended: 'Scheduled' }[ev.lifecycle]}`, location: { '@type': 'Place', name: ev.venue ?? where, address, ...pos }, url: ev.url, ...(p.state === 'free' ? { isAccessibleForFree: true } : {}) }))
-  : pl!.curated ? json({ '@context': 'https://schema.org', '@type': r.type === 'stay' ? 'LodgingBusiness' : r.type === 'dining' ? 'Restaurant' : 'TouristAttraction', name: r.title, address, ...pos, ...(r.url ? { url: r.url } : {}), ...(p.state === 'free' ? { isAccessibleForFree: true } : {}) }) : undefined;
+const ld = ev ? (archived || !(ev.venue || c) ? undefined : json({ '@context': 'https://schema.org', '@type': 'Event', name: ev.title, startDate: iso(ev.start, ev.startTime), endDate: iso(ev.end, ev.endTime), eventStatus: `https://schema.org/Event${{ cancelled: 'Cancelled', rescheduled: 'Rescheduled', scheduled: 'Scheduled', ended: 'Scheduled' }[ev.lifecycle]}`, location: { '@type': 'Place', name: ev.venue ?? where, address, ...pos }, url: ev.url }))
+  : pl!.curated ? json({ '@context': 'https://schema.org', '@type': r.type === 'stay' ? 'LodgingBusiness' : r.type === 'dining' ? 'Restaurant' : 'TouristAttraction', name: r.title, address, ...pos, ...(r.url ? { url: r.url } : {}) }) : undefined;
 const desc = ev ? `${ev.title}, ${fmtLong(ev.start)}${ev.end !== ev.start ? ` to ${fmtLong(ev.end)}` : ''}${ev.venue ? ` at ${ev.venue}` : ''}, ${where}, Nova Scotia.` : `${r.summary ?? `${kind} in ${where}, Nova Scotia.`}`;
 ---
 <Base title={ev ? `${r.title}, ${where}` : r.title} description={desc} noindex={archived || (pl && !pl.curated)} image={r.image} ld={ld}>
@@ -40,7 +40,6 @@ const desc = ev ? `${ev.title}, ${fmtLong(ev.start)}${ev.end !== ev.start ? ` to
           {ev?.revisions?.length && <div><dt>Date change</dt><dd>{ev.revisions.map((x) => `Was ${fmtLong(x.start)}`).join('. ')}</dd></div>}
           <div><dt>Where</dt><dd>{ev?.venue && <>{ev.venue}, </>}{pl?.address && <>{pl.address}<br /></>}{c ? <a href={`/community/${c.slug}/`}>{c.name}</a> : where}{g && c && <>, <a href={`/region/${g.slug}/`}>{g.name}</a></>}{pl?.nearKm != null && pl.nearKm > 3 && <span class="note">About {Math.round(pl.nearKm)} km from {where} in a straight line.</span>}{r.lat != null ? <span><a href={`/map/?item=${r.id}`}>Show on the map</a>{item.approx && ' (town only, exact spot not confirmed)'}</span> : <span class="note">No confirmed map location.</span>}</dd></div>
           <div><dt>Type</dt><dd>{kind}</dd></div>
-          <div><dt>Cost</dt><dd><PriceTag price={p} always />{p.wording && <span>{p.wording}</span>}{p.assumptions && <span class="note">{p.assumptions}{p.taxes ? `. ${p.taxes}` : ''}</span>}{p.asOf && <span class="note">{p.basis === 'estimated' ? 'Estimated' : 'Published'} price, checked {fmtLong(p.asOf)}{p.evidence?.[0] && <> at <a href={p.evidence[0]} rel="noopener external">{host(p.evidence[0])}</a></>}.</span>}{p.state === 'unknown' && <span class="note">We haven’t found a published price.</span>}</dd></div>
           {pl?.hours ? <div><dt>Hours</dt><dd>{pl.hours}</dd></div> : pl && <div><dt>Hours</dt><dd><span class="note">Not listed here. Check before you go.</span></dd></div>}
           {pl?.season && <div><dt>Season</dt><dd>{pl.season}</dd></div>}{r.accessibility && <div><dt>Accessibility</dt><dd>{r.accessibility}</dd></div>}{ev?.ages && <div><dt>Ages</dt><dd>{ev.ages}</dd></div>}{ev?.organizer && <div><dt>Organizer</dt><dd>{ev.organizer}</dd></div>}
         </dl>

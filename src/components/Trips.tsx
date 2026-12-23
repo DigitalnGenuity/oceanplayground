@@ -9,7 +9,7 @@ import { fmtDay, fmtShort, fmtTime, fmtWhen, isDay, isOver, today } from '../lib
 import { itemUrl, kindLabel } from '../lib/taxonomy.ts';
 import { plural, slugify } from '../lib/text.ts';
 import { DataTools, STATUS_TEXT, asItem, download, useLive } from './Saved.tsx';
-import { Icon, PriceTag } from './ui.tsx';
+import { Icon } from './ui.tsx';
 
 const MapView = lazy(() => import('./MapView.tsx'));
 const dates = (l: Itinerary) => { const d = l.stops.map((s) => s.day).filter((x): x is string => !!x).sort(); return d.length ? (d[0] === d.at(-1) ? fmtDay(d[0]!) : `${fmtShort(d[0]!)} to ${fmtShort(d.at(-1)!)}`) : ''; };
@@ -111,7 +111,6 @@ function TripEditor({ l, others, now }: { l: Itinerary; others: Itinerary[]; now
                     {it.type === 'attraction' && <p class="note wide">A planned time doesn’t mean it’s open then. Check hours with the operator.</p>}
                   </Fields>
                 </div>
-                <div class="stop-cost"><PriceTag price={it.price} /></div>
                 <div class="stop-tools"><button type="button" class="icon-btn grip" title="Drag to reorder" tabIndex={-1} aria-hidden="true" onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDrag({ key: s.key }); }} onPointerMove={(e) => { if (drag) setDrag({ key: drag.key, over: over(e) }); }} onPointerUp={drop} onPointerCancel={() => setDrag(null)}><Icon name="drag" /></button>
                   <button type="button" class="icon-btn" disabled={i === 0} title="Move up" onClick={() => step(s, g, -1)}><Icon name="up" /><span class="sr">Move {it.title} up</span></button><button type="button" class="icon-btn" disabled={i === g.length - 1} title="Move down" onClick={() => step(s, g, 1)}><Icon name="down" /><span class="sr">Move {it.title} down</span></button>
                   {it.lat != null && <a class="icon-btn" title={it.approx ? 'Town on Google Maps' : 'Directions on Google Maps'} rel="noopener external" href={`https://www.google.com/maps/${it.approx ? 'search' : 'dir'}/?api=1&${it.approx ? 'query' : 'destination'}=${it.lat},${it.lon}`}><Icon name="pin" /><span class="sr">{it.approx ? 'Approximate location of' : 'Directions to'} {it.title} on Google Maps</span></a>}

@@ -5,7 +5,7 @@ import Browser from '../components/Browser.tsx';
 import { builtAt, first } from '../server/data.ts';
 const f = first(['attraction']);
 ---
-<Base title="Attractions" description="Museums, beaches, lighthouses, parks and historic sites in Nova Scotia, with prices where they are published.">
+<Base title="Attractions" description="Museums, beaches, lighthouses, parks and historic sites in Nova Scotia.">
   <PageHead title="Attractions" lead="Museums, parks, beaches, trails and historic sites. Most listings come from open map data, so check hours before you go." />
   <Browser client:load builtAt={builtAt} initial={f.items} total={f.total} types={['attraction']} what="attractions" />
 </Base>

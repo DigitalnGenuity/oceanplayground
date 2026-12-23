@@ -10,6 +10,8 @@ const arr = <T,>(x: T | T[] | undefined): T[] => (x == null ? [] : Array.isArray
 const txt = (x: unknown): string => (x == null ? '' : typeof x === 'object' ? String((x as Record<string, unknown>)['#text'] ?? '') : String(x));
 const clean = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== '')) as T;
 
+/** Advertising that publishers run beside their news. */
+const PAID = /\/(paid|sponsored|partner|branded)(-content|-post)?s?\//i;
 export const rss: Collector = (body) => {
   const x = new XMLParser({ ignoreAttributes: false, processEntities: false, trimValues: true, parseTagValue: false }).parse(body);
   const items = x.rss ? arr<any>(x.rss.channel?.item) : x.feed ? arr<any>(x.feed.entry) : x['rdf:RDF'] ? arr<any>(x['rdf:RDF'].item) : undefined;
@@ -17,7 +19,7 @@ export const rss: Collector = (body) => {
   return items.flatMap((i) => {
     const link = txt(i.link) || arr<any>(i.link).find((l) => !l['@_rel'] || l['@_rel'] === 'alternate')?.['@_href'] || txt(i.guid);
     const when = new Date(txt(i.pubDate) || txt(i.published) || txt(i.updated) || txt(i['dc:date']));
-    if (!link || Number.isNaN(when.getTime())) return [];
+    if (!link || Number.isNaN(when.getTime()) || PAID.test(link)) return [];
     // A CDATA body is already markup. Decoding it again would turn the entities inside its attributes into stray tags and quotes.
     const body = txt(i.description) || txt(i.summary), summary = plain(/<[a-z]/i.test(body) ? body : decode(body), 280);
     return [clean({ type: 'news' as const, title: plain(decode(txt(i.title)), 300), url: decode(link), record: txt(i.guid) || txt(i.id) || undefined, date: today(when), summary })];
@@ -42,12 +44,10 @@ export const jsonld: Collector = (body, src) => {
   blocks.forEach(walk);
   return all.filter((e) => arr<string>(e['@type']).some((t) => /Event$|^Festival$/.test(t)) && e.startDate && e.name).map((e) => {
     const s = localParts(String(e.startDate)), f = e.endDate ? localParts(String(e.endDate)) : {}, loc = arr<any>(e.location)[0] ?? {}, a = typeof loc.address === 'object' ? loc.address : {};
-    const offers = arr<any>(e.offers).filter((o) => o && (!o.priceCurrency || o.priceCurrency === 'CAD')), nums = offers.flatMap((o) => [o.price, o.lowPrice, o.highPrice]).filter((n) => n != null && n !== '').map(Number).filter(Number.isFinite);
-    const lo = Math.min(...nums), hi = Math.max(...nums), url = String(e.url || src.url);
-    const price = !nums.length ? undefined : { state: hi === 0 ? 'free' : lo === hi ? 'fixed' : 'range', ...(hi === 0 ? {} : { low: lo, ...(lo === hi ? {} : { high: hi }) }), currency: 'CAD', unit: 'ticket', basis: 'published', evidence: [url], asOf: today() };
+    const url = String(e.url || src.url);
     return clean({
       type: 'event' as const, title: plain(e.name, 220), url, record: e['@id'] ? String(e['@id']) : undefined, start: s.day, startTime: s.time === '00:00' ? undefined : s.time, end: f.day, endTime: f.time === '00:00' || f.time === '23:59' ? undefined : f.time,
-      venue: plain(loc.name, 200), community: plain(a.addressLocality, 80), organizer: plain(arr<any>(e.organizer)[0]?.name, 200), cancelled: /Cancelled/i.test(String(e.eventStatus ?? '')), price,
+      venue: plain(loc.name, 200), community: plain(a.addressLocality, 80), organizer: plain(arr<any>(e.organizer)[0]?.name, 200), cancelled: /Cancelled/i.test(String(e.eventStatus ?? '')),
     });
   });
 };

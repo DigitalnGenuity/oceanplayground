@@ -88,8 +88,7 @@ def rec(r, typ, kind, title, extra=None):
     if cu: o["cuisine"] = cu
     for f in ("summary", "hours", "season", "accessibility", "image"):
         if e.get(f): o[f] = e[f]
-    o["price"] = {**e["price"], "currency": "CAD", "asOf": "2026-12-23"} if e.get("price") else {"state": "unknown"}
-    o["curated"] = bool(e.get("summary") or e.get("price"))
+    o["curated"] = bool(e.get("summary"))
     o["sources"] = ([dict(sourceId="official-site", url=e["url"], retrieved="2026-12-23")] if e.get("url") else []) + ([dict(sourceId="overture-places", url="https://overturemaps.org/", record=r["id"], retrieved=NOW, release=REL)] if r else [])
     o["createdAt"] = prev.get("createdAt", NOW)
     return o

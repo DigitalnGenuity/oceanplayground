@@ -5,7 +5,7 @@ import Browser from '../components/Browser.tsx';
 import { builtAt, first } from '../server/data.ts';
 const f = first(['event']);
 ---
-<Base title="Events" description="Concerts, markets, festivals and family events across Nova Scotia, by date, community and cost.">
+<Base title="Events" description="Concerts, markets, festivals and family events across Nova Scotia, by date and community.">
   <PageHead title="Events" />
   <Browser client:load builtAt={builtAt} initial={f.items} total={f.total} types={['event']} what="events" />
 </Base>

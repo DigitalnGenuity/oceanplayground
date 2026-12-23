@@ -32,7 +32,6 @@ const str = (x: unknown, max = 200) => (typeof x === 'string' ? x.slice(0, max) 
 const TYPES = ['event', 'attraction', 'dining', 'stay'];
 function cleanSnapshot(s: any): Snapshot | undefined {
   if (!s || typeof s !== 'object' || !TYPES.includes(s.type) || typeof s.title !== 'string') return undefined;
-  const p = s.price && typeof s.price === 'object' ? s.price : {};
   const day = (d: unknown) => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined);
   const time = (d: unknown) => (typeof d === 'string' && /^\d{2}:\d{2}$/.test(d) ? d : undefined);
   const n = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? x : undefined);
@@ -41,12 +40,6 @@ function cleanSnapshot(s: any): Snapshot | undefined {
     type: s.type, kind: str(s.kind, 40) ?? '', title: s.title.slice(0, 200), slug: /^[a-z0-9-]+$/.test(s.slug) ? s.slug : '',
     start: day(s.start), end: day(s.end), startTime: time(s.startTime), endTime: time(s.endTime), communityId: str(s.communityId, 60), venue: str(s.venue),
     lat: n(s.lat), lon: n(s.lon), url: url && /^https?:\/\//.test(url) ? url : undefined,
-    price: {
-      state: ['free', 'fixed', 'range', 'starting', 'donation', 'variable'].includes(p.state) ? p.state : 'unknown', low: n(p.low), high: n(p.high),
-      currency: /^[A-Z]{3}$/.test(p.currency) ? p.currency : 'CAD',
-      unit: ['adult', 'child', 'person', 'ticket', 'meal', 'room-night', 'site-night', 'group', 'vehicle'].includes(p.unit) ? p.unit : undefined,
-      basis: p.basis === 'published' || p.basis === 'estimated' ? p.basis : undefined, asOf: day(p.asOf), assumptions: str(p.assumptions, 300), taxes: str(p.taxes, 80),
-    },
   };
 }
 export function cleanList(l: any): Itinerary | undefined {

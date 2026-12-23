@@ -5,8 +5,7 @@ import type { Item } from '../lib/types.ts';
 import { where } from '../lib/client.ts';
 import { fmtWhen, today } from '../lib/dates.ts';
 import { itemUrl, kindLabel, TYPE_MANY } from '../lib/taxonomy.ts';
-import { priceLabel } from '../lib/price.ts';
-import { AddButton, Icon, Photo, PriceTag, SaveButton } from './ui.tsx';
+import { AddButton, Icon, Photo, SaveButton } from './ui.tsx';
 import { Status } from './rows.tsx';
 
 export type { Bounds } from './mapbase.ts';
@@ -137,7 +136,6 @@ export default function MapView({ items, selected, onSelect, onArea, fit = 0, ro
         {sel.image && <Photo id={sel.image} sizes="360px" wide />}
         <p class="meta"><Status i={sel} />{sel.start && <span class="when">{fmtWhen(sel, now)}</span>}{sel.venue && <span>{sel.venue}</span>}<span>{where(sel)}</span><span>{kindLabel(sel.type, sel.kind, sel.cuisine)}</span></p>
         {sel.archived && <p class="note">This event has ended.</p>}{sel.approx && <p class="note">Pin shows {where(sel)}, not the exact address.</p>}
-        <PriceTag price={sel.price} />
         <div class="actions-wide"><AddButton item={sel} label /><SaveButton item={sel} label /><a class="btn" href={itemUrl(sel)}>Details</a></div>
       </div>}
     </div>
@@ -145,4 +143,4 @@ export default function MapView({ items, selected, onSelect, onArea, fit = 0, ro
 }
 const line = (items: Item[]) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'LineString' as const, coordinates: items.filter((i) => i.lat != null).map((i) => [i.lon!, i.lat!]) } });
 const SheetHead = ({ title, href, close }: { title: string; href?: string; close: () => void }) => <div class="sheet-head"><h2>{href ? <a href={href}>{title}</a> : title}</h2><button type="button" class="icon-btn" onClick={close}><Icon name="close" /><span class="sr">Close</span></button></div>;
-const TipOne = ({ i, now }: { i: Item; now: string }) => <><strong>{i.title}</strong><span>{i.type === 'event' ? fmtWhen(i, now) : kindLabel(i.type, i.kind, i.cuisine)}, {where(i)}</span>{i.price.state !== 'unknown' && <span>{priceLabel(i.price)}</span>}</>;
+const TipOne = ({ i, now }: { i: Item; now: string }) => <><strong>{i.title}</strong><span>{i.type === 'event' ? fmtWhen(i, now) : kindLabel(i.type, i.kind, i.cuisine)}, {where(i)}</span></>;

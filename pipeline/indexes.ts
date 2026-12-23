@@ -11,10 +11,10 @@ import type { Item, JobItem, NewsItem } from '../src/lib/types.ts';
 const clean = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== false && v !== '')) as T;
 export const eventItem = (e: Event): Item => clean({
   id: e.id, type: 'event' as const, kind: e.kind, title: e.title, slug: e.slug, communityId: e.communityId, regionId: e.regionId, lat: e.lat, lon: e.lon, approx: e.geo?.precision === 'community',
-  start: e.start, end: e.end, startTime: e.startTime, endTime: e.endTime, venue: e.venue, price: e.price, url: e.url, image: e.image, lifecycle: e.lifecycle === 'scheduled' ? undefined : e.lifecycle, archived: e.status === 'archived',
+  start: e.start, end: e.end, startTime: e.startTime, endTime: e.endTime, venue: e.venue, url: e.url, image: e.image, lifecycle: e.lifecycle === 'scheduled' ? undefined : e.lifecycle, archived: e.status === 'archived',
 });
 export const placeItem = (p: Place): Item => clean({
-  id: p.id, type: p.type, kind: p.kind, title: p.title, slug: p.slug, communityId: p.communityId, regionId: p.regionId, lat: p.lat, lon: p.lon, approx: p.geo?.precision === 'community', cuisine: p.cuisine, price: p.price, url: p.url, image: p.image, curated: p.curated,
+  id: p.id, type: p.type, kind: p.kind, title: p.title, slug: p.slug, communityId: p.communityId, regionId: p.regionId, lat: p.lat, lon: p.lon, approx: p.geo?.precision === 'community', cuisine: p.cuisine, url: p.url, image: p.image, curated: p.curated,
 });
 export const sortEvents = (a: Item, b: Item) => a.start!.localeCompare(b.start!) || a.title.localeCompare(b.title);
 
