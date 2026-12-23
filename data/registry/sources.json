@@ -592,8 +592,8 @@
   "attribution": "Facts and link only, credited to Nova Scotia Government Jobs",
   "everyHours": 12,
   "parser": 1,
-  "enabled": true,
-  "notes": "Answers HTTP 403 to the site's own collector (December 23, 2026), so Claude reads it during the scheduled refresh. If it refuses that too, leave it."
+  "enabled": false,
+  "notes": "Answers HTTP 403 to the site's own collector (December 23, 2026). Ask the Province before turning this on."
  },
  {
   "id": "ns-health-jobs",

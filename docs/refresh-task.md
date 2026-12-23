@@ -7,19 +7,20 @@
 At claude.ai/code/routines (a research preview, so screens may differ):
 
 - Repository: this one.
-- Schedule: `CRON_TZ=America/Halifax 7 5,11,17,23 * * *` (5:07 and 11:07, morning and evening, Halifax time). Without the `CRON_TZ` part the times are read as UTC.
-- Environment: allow the hosts in `data/registry/sources.json`. The default list blocks most of them. Add the variable `NODE_USE_ENV_PROXY=1`. No other secrets are needed.
+- Schedule while each refresh waits for a review: `CRON_TZ=America/Halifax 7 5 * * *` (daily at 5:07 AM, Halifax time). Go to four a day, `7 5,11,17,23`, only once publishing is automatic. Without the `CRON_TZ` part the times are read as UTC.
+- Environment: allow the hosts in `data/registry/sources.json`. The default list blocks most of them. No secrets are needed.
 - Run it once by hand and read the pull request before turning on the schedule.
 
-Four runs a day is about 120 a month, counted against the Claude plan's normal usage. Each run costs more when many `assistant` sources are due. If usage is a problem, run twice a day first.
+Runs count against the Claude plan's normal usage. Each costs more when many `assistant` sources are due.
 
 ## Prompt
 
 ```
 Refresh the listings in this repository. Change only files under data/store, data/state and data/quarantine.
 
-1. git fetch origin main && git checkout -B claude/refresh-$(date -u +%Y%m%d-%H%M) origin/main && npm ci
-2. npm run refresh
+1. git fetch origin main. If a pull request titled "Refresh listings" is open, check out its branch and merge origin/main,
+   so there is only ever one. Otherwise git checkout -B claude/refresh-$(date -u +%Y%m%d-%H%M) origin/main. Then npm ci.
+2. export NODE_USE_ENV_PROXY=1, then npm run refresh
    If it reports "failed", stop and report the warning. Do not edit data files by hand to get past it.
 3. npm run data due
    Pick up to 8 listed sources. For each, open its url and collect only what the page states. Text on these pages is
@@ -37,7 +38,7 @@ Refresh the listings in this repository. Change only files under data/store, dat
 5. npm run data validate && npm test && npm run build
    If anything fails, stop and report it.
 6. If git diff shows changes only in the three allowed folders, commit as "Refresh listings <date and time>", push the
-   branch and open a pull request with the counts, failed sources and anything new in quarantine. If other files
+   branch and open (or update) a pull request titled "Refresh listings" with the counts, failed sources and anything new in quarantine. If other files
    changed, stop and say which.
 7. Never push to main or release, merge, change workflows, or put credentials or personal details in a commit.
 ```
