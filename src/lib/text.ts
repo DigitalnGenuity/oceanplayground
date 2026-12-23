@@ -29,9 +29,9 @@ export const decode = (s: string) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(Math.min(parseInt(h, 16), 0x10ffff)))
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Math.min(+n, 0x10ffff)))
   .replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
-/** Plain text from untrusted markup. The result is still escaped wherever it is rendered. */
+/** Plain text from untrusted markup. The result is still escaped wherever it is rendered. A quoted attribute may hold a ">", so whole tags go first. */
 export const plain = (s: unknown, max = 400) => {
-  const t = decode(String(s ?? '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' '))
+  const t = decode(String(s ?? '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[/!]?[a-z](?:[^>"']|"[^"]*"|'[^']*')*>/gi, ' ').replace(/<[^>]*>/g, ' '))
     .replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
   return t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : t;
 };
