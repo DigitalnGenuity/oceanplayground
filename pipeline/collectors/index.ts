@@ -18,7 +18,8 @@ export const rss: Collector = (body) => {
     const link = txt(i.link) || arr<any>(i.link).find((l) => !l['@_rel'] || l['@_rel'] === 'alternate')?.['@_href'] || txt(i.guid);
     const when = new Date(txt(i.pubDate) || txt(i.published) || txt(i.updated) || txt(i['dc:date']));
     if (!link || Number.isNaN(when.getTime())) return [];
-    const summary = plain(decode(txt(i.description) || txt(i.summary)), 280);
+    // A CDATA body is already markup. Decoding it again would turn the entities inside its attributes into stray tags and quotes.
+    const body = txt(i.description) || txt(i.summary), summary = plain(/<[a-z]/i.test(body) ? body : decode(body), 280);
     return [clean({ type: 'news' as const, title: plain(decode(txt(i.title)), 300), url: decode(link), record: txt(i.guid) || txt(i.id) || undefined, date: today(when), summary })];
   });
 };
