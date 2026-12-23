@@ -66,9 +66,9 @@ Hand-checked facts are in `data/curated/places.json` and always win. Recheck pri
 
 ## Publish
 
-The host copies whatever is on the branch it watches. Today that is `main`, holding the old site's files. `main` must not receive this code until the host watches `release` instead, or visitors would get source files.
+The host copies whatever is on the branch it watches. Since December 23, 2026 that is `release`. Never point it at `main`, which holds source code.
 
-First time (needs the owner):
+How the first switch was done:
 
 1. Keep the commit now live on a branch called `pre-redesign-<date>`. If you can, download a copy of `/httpdocs` too.
 2. Build and put the finished files on `release`. The live site doesn't change, because the host still watches `main`.

@@ -20,7 +20,8 @@ export function Photo({ id, sizes = '(max-width: 700px) 100vw, 33vw', eager, wid
   const a = A.get(id);
   return a ? <img class={wide ? 'photo photo-wide' : 'photo'} src={`/photos/${id}-480.webp`} srcset={`/photos/${id}-480.webp 480w, /photos/${id}-960.webp 960w`} sizes={sizes} width="960" height="640" alt={a.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" /> : null;
 }
-export const PriceTag = ({ price }: { price: Price }) => <span class={`price price-${price.state}`}>{priceLabel(price)}</span>;
+/** Lists leave an unknown price blank. A listing's own page says so (`always`). */
+export const PriceTag = ({ price, always }: { price: Price; always?: boolean }) => (price.state === 'unknown' && !always ? null : <span class={`price price-${price.state}`}>{priceLabel(price)}</span>);
 
 export function SaveButton({ item, label }: { item: Item; label?: boolean }) {
   const on = useStore().favourites.some((f) => f.id === item.id);

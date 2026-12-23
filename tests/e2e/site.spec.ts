@@ -67,7 +67,7 @@ test.describe('itineraries', () => {
   });
   test('shows each listed price and no trip total', async ({ page }) => {
     await seed(page, { lists: [{ id: 'trip1', name: 'Weekend', stops: [stop('aaaa', 'Museum', { state: 'fixed', low: 15, unit: 'adult', currency: 'CAD', basis: 'published' }), stop('bbbb', 'Mystery', { state: 'unknown' })] }] });
-    await page.goto('/itinerary/?id=trip1'); await expect(page.locator('.stop-cost')).toHaveText(['CA$15/adult', 'Price unknown']); await expect(page.getByText(/budget|total/i)).toHaveCount(0);
+    await page.goto('/itinerary/?id=trip1'); await expect(page.locator('.stop-cost')).toHaveText(['CA$15/adult', '']); await expect(page.getByText(/budget|total/i)).toHaveCount(0);
   });
   test('keeps saved stops that changed or vanished, with a warning', async ({ page }) => {
     const e = events.find((x) => x.start > '2027-01-10' && x.start === x.end)!; await seed(page, { lists: [{ id: 'trip1', name: 'W', stops: [{ key: 'aaaa', itemId: e.id, snapshot: { type: 'event', kind: 'music', title: e.title, slug: e.slug, start: '2027-01-02', end: '2027-01-02', price: { state: 'unknown' } } }, { key: 'bbbb', itemId: 'e-gone', snapshot: { type: 'event', kind: 'music', title: 'Vanished', slug: 'vanished', start: '2099-01-02', end: '2099-01-02', price: { state: 'unknown' }, url: 'https://example.ca/' } }] }] });

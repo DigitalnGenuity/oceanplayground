@@ -1,6 +1,6 @@
 # Scheduled refresh
 
-**Not running yet.** Set it up only after the new site is on `main` and the old jobs have stopped.
+**Not running yet.** Stop the old jobs first, since they also write to `main`.
 
 ## Settings
 

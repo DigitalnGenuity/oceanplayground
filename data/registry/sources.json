@@ -496,7 +496,8 @@
   "attribution": "Facts and link only, credited to Eventbrite",
   "everyHours": 24,
   "parser": 1,
-  "enabled": true
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
  },
  {
   "id": "songkick",
@@ -511,7 +512,8 @@
   "attribution": "Facts and link only, credited to Songkick",
   "everyHours": 24,
   "parser": 1,
-  "enabled": true
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
  },
  {
   "id": "axs",
@@ -526,7 +528,8 @@
   "attribution": "Facts and link only, credited to AXS",
   "everyHours": 24,
   "parser": 1,
-  "enabled": true
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
  },
  {
   "id": "livenation",
@@ -541,7 +544,8 @@
   "attribution": "Facts and link only, credited to Live Nation",
   "everyHours": 24,
   "parser": 1,
-  "enabled": true
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
  },
  {
   "id": "allevents",
@@ -556,8 +560,8 @@
   "attribution": "Facts and link only, credited to AllEvents",
   "everyHours": 24,
   "parser": 1,
-  "enabled": true,
-  "notes": "Secondary aggregator. Confirm against the organizer where possible."
+  "enabled": false,
+  "notes": "A commercial listing site whose terms have not been checked for automated collection. Read them before turning this on."
  },
  {
   "id": "facebook",
