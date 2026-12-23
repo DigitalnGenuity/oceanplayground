@@ -62,7 +62,7 @@ python3 pipeline/geo/build_basemap.py /tmp/geo
 npm run data validate
 ```
 
-Hand-checked facts are in `data/curated/places.json` and always win. Recheck prices there at least once a season.
+Hand-checked facts are in `data/curated/places.json` and always win. Recheck hours there at least once a season.
 
 ## Publish
 

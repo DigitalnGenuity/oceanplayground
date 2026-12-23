@@ -13,7 +13,7 @@ npm ci
 npm run dev        # http://localhost:4321, reloads as you edit
 npm run build      # writes dist/
 npm run preview    # serves dist/ the way the host does
-npm test           # data, dates, prices, storage, refresh
+npm test           # data, dates, storage, refresh
 npm run e2e        # browser journeys, screen sizes, accessibility (build first)
 ```
 
@@ -23,11 +23,11 @@ npm run e2e        # browser journeys, screen sizes, accessibility (build first)
 |---|---|
 | `src/pages`, `src/layouts` | One file per route |
 | `src/components` | Interactive parts (Preact) and shared page layouts |
-| `src/lib` | Dates, prices, filters, itineraries, browser storage. No page code |
+| `src/lib` | Dates, filters, itineraries, browser storage. No page code |
 | `src/styles/site.css` | Colours and spacing as tokens, then every style |
 | `data/store` | The records: one JSON object per line. Ended events are in `data/store/archive` by month |
 | `data/registry` | Communities, regions, sources, venues, photo credits |
-| `data/curated` | Hand-checked facts and prices, each with its source |
+| `data/curated` | Hand-checked facts, each with its source |
 | `pipeline` | Collecting, checking, archiving and indexing |
 | `public/map` | The map file and its lettering |
 

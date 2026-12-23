@@ -1,9 +1,9 @@
-import type { Item, ItemType, Price } from './types.ts';
+import type { Item, ItemType } from './types.ts';
 import { toUtc, addDays } from './dates.ts';
 
 export interface Snapshot {
   type: ItemType; kind: string; title: string; slug: string; start?: string; end?: string; startTime?: string; endTime?: string;
-  communityId?: string; venue?: string; lat?: number; lon?: number; price: Price; url?: string;
+  communityId?: string; venue?: string; lat?: number; lon?: number; url?: string;
 }
 export interface Stop {
   key: string; itemId: string; snapshot: Snapshot; day?: string; time?: string; note?: string;
@@ -14,7 +14,7 @@ export interface Itinerary {
 export const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 export const snapshot = (i: Item): Snapshot => ({
   type: i.type, kind: i.kind, title: i.title, slug: i.slug, start: i.start, end: i.end, startTime: i.startTime, endTime: i.endTime,
-  communityId: i.communityId, venue: i.venue, lat: i.lat, lon: i.lon, price: i.price, url: i.url,
+  communityId: i.communityId, venue: i.venue, lat: i.lat, lon: i.lon, url: i.url,
 });
 export const newItinerary = (name: string, now = new Date().toISOString()): Itinerary => ({
   id: uid(), name: name.trim().slice(0, 80) || 'Untitled trip', createdAt: now, updatedAt: now, stops: [],

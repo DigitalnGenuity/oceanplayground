@@ -6,6 +6,6 @@ import { builtAt, first } from '../server/data.ts';
 const f = first(['dining']);
 ---
 <Base title="Dining" description="Restaurants and cafés across Nova Scotia, on a list and a map.">
-  <PageHead title="Dining" lead="Restaurants and cafés from open map data. We show a price only when we have a source for it." />
+  <PageHead title="Dining" lead="Restaurants and cafés from open map data." />
   <Browser client:load builtAt={builtAt} initial={f.items} total={f.total} types={['dining']} what="places to eat" />
 </Base>

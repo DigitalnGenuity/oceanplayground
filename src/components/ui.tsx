@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
-import type { Item, Price } from '../lib/types.ts';
+import type { Item } from '../lib/types.ts';
 import assets from '../../data/registry/assets.json';
 import { community, store, toast, useStore, type ToastMsg } from '../lib/client.ts';
-import { priceLabel } from '../lib/price.ts';
 import { addStop, newItinerary, type Itinerary } from '../lib/itinerary.ts';
 
 const PATHS = {
@@ -20,8 +19,6 @@ export function Photo({ id, sizes = '(max-width: 700px) 100vw, 33vw', eager, wid
   const a = A.get(id);
   return a ? <img class={wide ? 'photo photo-wide' : 'photo'} src={`/photos/${id}-480.webp`} srcset={`/photos/${id}-480.webp 480w, /photos/${id}-960.webp 960w`} sizes={sizes} width="960" height="640" alt={a.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" /> : null;
 }
-/** Lists leave an unknown price blank. A listing's own page says so (`always`). */
-export const PriceTag = ({ price, always }: { price: Price; always?: boolean }) => (price.state === 'unknown' && !always ? null : <span class={`price price-${price.state}`}>{priceLabel(price)}</span>);
 
 export function SaveButton({ item, label }: { item: Item; label?: boolean }) {
   const on = useStore().favourites.some((f) => f.id === item.id);

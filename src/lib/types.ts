@@ -1,25 +1,5 @@
 export type ItemType = 'event' | 'attraction' | 'dining' | 'stay';
 
-export type PriceState = 'free' | 'fixed' | 'range' | 'starting' | 'donation' | 'variable' | 'unknown';
-export type PriceUnit =
-  | 'adult' | 'child' | 'person' | 'ticket' | 'meal'
-  | 'room-night' | 'site-night' | 'group' | 'vehicle';
-
-export interface Price {
-  state: PriceState;
-  low?: number;
-  high?: number;
-  currency?: string;
-  unit?: PriceUnit;
-  /** published: stated by the organizer. estimated: worked out from cited evidence. */
-  basis?: 'published' | 'estimated';
-  evidence?: string[];
-  wording?: string;
-  assumptions?: string;
-  taxes?: string;
-  asOf?: string;
-}
-
 export type Lifecycle = 'scheduled' | 'cancelled' | 'rescheduled' | 'ended';
 
 /** The one shape every list, map, search and itinerary works with. */
@@ -42,7 +22,6 @@ export interface Item {
   endTime?: string;
   venue?: string;
   cuisine?: string;
-  price: Price;
   url?: string;
   image?: string;
   lifecycle?: Lifecycle;

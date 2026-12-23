@@ -22,7 +22,7 @@ describe('import from the previous site', () => {
   it('brings over every record from the four files with its ID, and can run again', () => {
     const f = legacyFiles(), d = blank(), r = importLegacy(d, f, g, db.sources(), '2026-12-23');
     expect(r.quarantine).toEqual([]); expect(r.count).toMatchObject({ events: f.events.events.length, archive: f.archive.events.length, news: f.news.items.length, jobs: f.jobs.items.length });
-    expect(d.events.map((e) => e.id).sort()).toEqual(f.events.events.map((e: { id: string }) => e.id).sort()); expect(d.events.find((e) => e.id === 'e2')).toMatchObject({ start: '2026-11-12', end: '2027-01-17', price: { state: 'unknown' } });
+    expect(d.events.map((e) => e.id).sort()).toEqual(f.events.events.map((e: { id: string }) => e.id).sort()); expect(d.events.find((e) => e.id === 'e2')).toMatchObject({ start: '2026-11-12', end: '2027-01-17' });
     expect(importLegacy(d, f, g, db.sources(), '2026-12-23').count).toMatchObject({ events: 0, archive: 0, news: 0, jobs: 0 });
   });
   it('queues unknown towns and copes with missing files', () => {
@@ -41,7 +41,8 @@ describe('candidates', () => {
     const d = blank(); go(d, ev({ record: 'r1' })); archive(d, new Date('2027-02-07T12:00:00Z')); expect(go(d, ev({ record: 'r1', start: '2028-02-04' }), any(), '2027-12-01')).toEqual({ change: 'added' }); expect(d.archive).toHaveLength(1); expect(d.events[0]!.id).not.toBe(d.archive[0]!.id);
     expect(go(d, ev({ record: 'r1', start: '2028-02-04' }), any(), '2027-12-02')).toEqual({ change: 'unchanged' });
   });
-  it('rejects bad records with a reason', () => { const d = blank(); for (const [x, r] of [[{ community: 'Falmo' }, /unknown/], [{ url: 'javascript:1' }, /web address/], [{ start: '2027-02-31' }, /start date/], [{ end: '2026-01-01' }, /before/], [{ community: undefined }, /location/], [{ extra: 1 }, /extra|nrecognized/], [{ price: { state: 'fixed', low: 5 } }, /price/]] as const) { const y = go(d, ev(x)); expect('rejected' in y && y.rejected).toMatch(r); } expect(d.events).toHaveLength(0); });
+  it('rejects bad records with a reason', () => { const d = blank(); for (const [x, r] of [[{ community: 'Falmo' }, /unknown/], [{ url: 'javascript:1' }, /web address/], [{ start: '2027-02-31' }, /start date/], [{ end: '2026-01-01' }, /before/], [{ community: undefined }, /location/], [{ extra: 1 }, /extra|nrecognized/]] as const) { const y = go(d, ev(x)); expect('rejected' in y && y.rejected).toMatch(r); } expect(d.events).toHaveLength(0); });
+  it('keeps no prices, even when a source sends one', () => { const d = blank(); go(d, ev({ price: { state: 'fixed', low: 5 } })); expect(d.events).toHaveLength(1); expect(JSON.stringify(d.events)).not.toContain('price'); });
   it('strips markup from titles', () => { const d = blank(); go(d, ev({ title: '<img src=x onerror=alert(1)>Jazz &amp; <b>Blues</b>' })); expect(d.events[0]!.title).toBe('Jazz & Blues'); });
   it('labels a town-level position as approximate', () => { const d = blank(); go(d, ev({ venue: 'Somewhere New' })); expect(d.events[0]!.geo!.precision).toBe('community'); });
 });
@@ -79,9 +80,10 @@ describe('refresh', () => {
 describe('collectors', () => {
   const s = { url: 'https://x.ca/', id: 'x' } as Source;
   it('reads times with offsets as Atlantic time', () => { expect(localParts('2027-01-06T01:00:00Z')).toEqual({ day: '2027-01-05', time: '21:00' }); expect(localParts('2027-07-05T19:30:00-03:00')).toEqual({ day: '2027-07-05', time: '19:30' }); expect(localParts('2027-07-05')).toEqual({ day: '2027-07-05' }); });
-  it('reads JSON-LD events and throws on pages without any', () => { const c = jsonld(`<script type="application/ld+json">{"@type":"MusicEvent","name":"Gig","startDate":"2027-02-05T20:00:00-04:00","url":"https://x.ca/g","location":{"name":"Hall","address":{"addressLocality":"Truro"}},"offers":{"price":"25","priceCurrency":"CAD"},"eventStatus":"https://schema.org/EventCancelled"}</script>`, s)[0]!; expect(c).toMatchObject({ start: '2027-02-05', startTime: '20:00', community: 'Truro', cancelled: true, price: { state: 'fixed', low: 25 } }); expect(() => jsonld('<html></html>', s)).toThrow(); });
+  it('reads JSON-LD events and throws on pages without any', () => { const c = jsonld(`<script type="application/ld+json">{"@type":"MusicEvent","name":"Gig","startDate":"2027-02-05T20:00:00-04:00","url":"https://x.ca/g","location":{"name":"Hall","address":{"addressLocality":"Truro"}},"offers":{"price":"25","priceCurrency":"CAD"},"eventStatus":"https://schema.org/EventCancelled"}</script>`, s)[0]!; expect(c).toMatchObject({ start: '2027-02-05', startTime: '20:00', community: 'Truro', cancelled: true }); expect(c).not.toHaveProperty('price'); expect(() => jsonld('<html></html>', s)).toThrow(); });
   it('reads calendars: all-day ends, and no guessing at repeats', () => { const e = (x: string) => `BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:Fair\r\nURL:https://x.ca/f\r\n${x}\r\nEND:VEVENT\r\nEND:VCALENDAR`; expect(ical(e('DTSTART;VALUE=DATE:20270205\r\nDTEND;VALUE=DATE:20270207'), s)[0]).toMatchObject({ start: '2027-02-05', end: '2027-02-06' }); expect(ical(e('DTSTART:20270205T200000\r\nRRULE:FREQ=WEEKLY'), s)).toEqual([]); });
   it('decodes feed text and rejects non-feeds', () => { expect(rss('<rss><channel><item><title>A &amp; B</title><link>https://x.ca/1</link><pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate></item></channel></rss>', s)[0]!.title).toBe('A & B'); expect(() => rss('<html/>', s)).toThrow(); });
+  it('leaves out paid content', () => expect(rss('<rss><channel><item><title>A</title><link>https://x.ca/paid-content/a/</link><pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate></item></channel></rss>', s)).toEqual([]));
   it('leaves no image markup in a feed summary', () => {
     const sum = (d: string) => rss(`<rss><channel><item><title>A</title><link>https://x.ca/1</link><pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate><description>${d}</description></item></channel></rss>`, s)[0]!.summary;
     const img = '<figure><img src="https://x.ca/a.jpg" data-image-caption="&lt;p&gt;The &quot;big&quot; list.&lt;/p&gt;&#10;" data-large-file="https://x.ca/b.jpg?fit=1&#038;ssl=1" /></figure>';
@@ -97,6 +99,5 @@ describe('polite fetching', () => {
 describe('stored data and public files', () => {
   it('is valid', () => expect(db.validate(db.load(), g)).toEqual([]));
   it('publishes trimmed files with no source records, and the same version for the same data', () => { const out = path.join(tmp, 'pub'), a = buildIndexes(out), t = fs.readFileSync(path.join(out, 'events.json'), 'utf8'); expect(t).not.toMatch(/sourceId|verifiedAt/); expect(JSON.parse(t).some((e: { archived?: boolean }) => e.archived)).toBe(false); expect(buildIndexes(out).version).toBe(a.version); });
-  it('has evidence for every price', () => { for (const p of db.load().places) if (p.price.state !== 'unknown') expect(p.price.evidence?.length && p.price.asOf).toBeTruthy(); });
   it('takes no records from Job Bank', () => expect(src('job-bank')?.enabled ?? false).toBe(false));
 });

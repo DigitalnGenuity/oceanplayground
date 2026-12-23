@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { readJson, type Data } from './db.ts';
-import { Event, Job, News, Price, type Source } from './schema.ts';
+import { Event, Job, News, type Source } from './schema.ts';
 import { canonicalUrl, norm, plain, safeUrl, slugify } from '../src/lib/text.ts';
 import { communityIndex, resolveCommunity } from '../src/lib/geo.ts';
 import { today, toUtc, isDay, daysBetween } from '../src/lib/dates.ts';
@@ -12,7 +12,7 @@ export const Candidate = z.object({
   type: z.enum(['event', 'news', 'job']), title: z.string(), url: z.string(), record: z.string().optional(),
   community: z.string().optional(), county: z.string().optional(), region: z.string().optional(), places: z.array(z.string()).optional(), provinceWide: z.boolean().optional(),
   start: z.string().optional(), end: z.string().optional(), startTime: z.string().optional(), endTime: z.string().optional(), venue: z.string().optional(), organizer: z.string().optional(),
-  kind: z.string().optional(), cancelled: z.boolean().optional(), price: z.unknown().optional(), summary: z.string().optional(), accessibility: z.string().optional(), ages: z.string().optional(),
+  kind: z.string().optional(), cancelled: z.boolean().optional(), /* The site shows no prices: accepted, then dropped. */ price: z.unknown().optional(), summary: z.string().optional(), accessibility: z.string().optional(), ages: z.string().optional(),
   publisher: z.string().optional(), date: z.string().optional(), topic: z.string().optional(),
   employer: z.string().optional(), posted: z.string().optional(), closes: z.string().optional(), pay: z.string().optional(), sector: z.string().optional(),
 }).strict();
@@ -85,8 +85,6 @@ export function apply(d: Data, raw: unknown, src: Source, g: Geo, now = today())
   const id = found?.id ?? 'e' + hash(src.id, c.record ?? key, edition ? '' : c.start, edition ? '' : c.startTime, norm(title));
   const trusted = !found || src.trust >= Math.max(...found.sources.map((s) => TRUST.get(s.sourceId) ?? 1));
   const pick = <T,>(mine: T | undefined, theirs: T | undefined) => (trusted ? mine ?? theirs : theirs ?? mine);
-  const price = c.price === undefined ? undefined : Price.safeParse(c.price);
-  if (price && !price.success) return { rejected: `price: ${price.error.issues.map((i) => i.message).join('; ')}` };
   const start = trusted ? c.start : found!.start, stop = trusted ? (c.end ?? (found && found.start === c.start ? found.end : c.start)) : found!.end;
   const moved = !!found && (found.start !== start || (!!found.startTime && !!c.startTime && trusted && found.startTime !== c.startTime));
   const place = found && !moved && found.communityId === (com?.id ?? found.communityId) ? opt({ lat: found.lat, lon: found.lon, geo: found.geo }) : locate(d, g, venue, com?.id, now);
@@ -97,7 +95,7 @@ export function apply(d: Data, raw: unknown, src: Source, g: Geo, now = today())
     ...place, start, end: stop, startTime, endTime: pick(c.endTime, found?.endTime), startUtc: startTime ? toUtc(start, startTime).toISOString() : undefined,
     venue: pick(venue, found?.venue), organizer: pick(plain(c.organizer, 200) || undefined, found?.organizer), summary: pick(plain(c.summary) || undefined, found?.summary),
     accessibility: pick(plain(c.accessibility, 300) || undefined, found?.accessibility), ages: pick(plain(c.ages, 100) || undefined, found?.ages),
-    price: price?.data && (trusted || found?.price.state === 'unknown') ? price.data : found?.price ?? { state: 'unknown' as const }, url: trusted ? url : found!.url, image: found?.image,
+    url: trusted ? url : found!.url, image: found?.image,
     lifecycle: c.cancelled ? 'cancelled' as const : moved ? 'rescheduled' as const : found?.lifecycle === 'ended' ? 'ended' as const : found?.lifecycle ?? 'scheduled' as const, status: found?.status ?? 'active' as const,
     archivedAt: found?.archivedAt, archiveCause: found?.archiveCause,
     revisions: moved ? [...(found!.revisions ?? []), opt({ at: now, start: found!.start, end: found!.end, startTime: found!.startTime, note: `Date changed by ${src.publisher}` })] : found?.revisions,

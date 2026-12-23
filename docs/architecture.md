@@ -20,7 +20,7 @@ Claude, source pages ──┘       │            │
 ## Data rules
 
 - **IDs never change.** An event keeps its ID when its date, title or venue changes. The old site's IDs were kept, so saved favourites still match.
-- **An unknown is stored as unknown.** A price needs an amount, a unit, a source link and the date it was checked, or validation fails.
+- **No prices.** Too few sources publish them to make them useful, so the site neither collects nor shows any. A price that a source sends is dropped.
 - **Position says how good it is.** `exact` and `venue` are real spots. `community` means the town's centre, and the site labels it approximate. No match means no pin.
 - **Towns are matched by exact name or alias.** Unknown or ambiguous names go to quarantine.
 - **Dates are Atlantic calendar dates.** An event with no end time lasts until midnight in Halifax.

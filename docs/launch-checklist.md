@@ -6,13 +6,13 @@ The host has served this site from `release` since December 23, 2026. What is le
 - [ ] Say whether staging can go on a subdomain of the current plan.
 - [x] Switch the Plesk branch to `release`.
 - [ ] Stop the old scheduled jobs that write to `main`.
-- [ ] Set up the scheduled refresh from [refresh-task.md](refresh-task.md) and check its first run.
+- [x] Set up the scheduled refresh from [refresh-task.md](refresh-task.md) and check its first run.
 - [x] Decide whether refreshes may publish without a review: yes, when only listings change and every check passes.
 
 ## Not yet proven
 
-- The Nova Scotia Health job list and the Global News and The Coast feeds answer (the `sources` job in Checks tries them on every pull request). Every other source, including the Province's news, has to be read by Claude in the scheduled refresh, and that hasn't been run yet.
+- The Nova Scotia Health job list and the Global News and The Coast feeds answer (the `sources` job in Checks tries them on every pull request). Claude reads the others in the scheduled refresh, a few each run. The first run covered eight.
 - `www.oceanplayground.ca` hasn't been checked. Clean addresses, the 404 page and map range requests were checked on the live host.
 - Photo licences came from the old site's credits and weren't rechecked at the source.
-- About 25 places have a checked price. Imported events have no prices or start times, because the old data had none.
+- Imported events have no start times, because the old data had none.
 - Listings from open map data (most places to eat and stay) may include closed businesses.

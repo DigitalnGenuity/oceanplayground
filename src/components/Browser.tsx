@@ -86,7 +86,7 @@ export default function Browser({ builtAt, initial, total, types, base = {}, lay
     <div class="results" ref={top}>
       <div class="results-bar">
         <p role="status" aria-live="polite"><strong>{count === 1 ? `1 ${noun}` : `${count.toLocaleString('en-CA')} ${noun === 'place to eat' ? 'places to eat' : noun === 'place to stay' ? 'places to stay' : noun + 's'}`}</strong>{area ? ' in this area' : ''}{load.loading && ready ? ', updating' : ''}</p>
-        <label class="sort">Sort<select value={f.sort} onChange={(e) => put({ sort: e.currentTarget.value as Filters['sort'] })}><option value="date">{only && only !== 'event' ? 'Best described first' : 'Soonest first'}</option><option value="name">Name</option><option value="price">Lowest price</option>{f.near && <option value="distance">Nearest first</option>}</select></label>
+        <label class="sort">Sort<select value={f.sort} onChange={(e) => put({ sort: e.currentTarget.value as Filters['sort'] })}><option value="date">{only && only !== 'event' ? 'Best described first' : 'Soonest first'}</option><option value="name">Name</option>{f.near && <option value="distance">Nearest first</option>}</select></label>
         <div class="seg" role="group" aria-label="View"><button type="button" aria-pressed={view === 'list'} onClick={() => swap('list')}><Icon name="list" />List</button><button type="button" aria-pressed={view === 'map'} onClick={() => swap('map')}><Icon name="map" />Map</button></div>
       </div>
       {active.length > 0 && <ul class="chips" aria-label="Filters in use">{active.map((c) => <li key={c.label}><button type="button" onClick={c.off}>{c.label}<Icon name="close" /><span class="sr">Remove filter</span></button></li>)}<li><button type="button" class="link" onClick={clear}>Clear all</button></li></ul>}
@@ -119,9 +119,6 @@ export default function Browser({ builtAt, initial, total, types, base = {}, lay
         {wantEvents && <When f={f} put={put} day={day} />}
         {pickTypes && <fieldset><legend>Show</legend><div class="checks">{(['event', 'attraction', 'dining', 'stay'] as ItemType[]).map((t) => <label key={t}><input type="checkbox" checked={f.types.includes(t)} onChange={(e) => { const n = e.currentTarget.checked ? [...f.types, t] : f.types.filter((x) => x !== t); if (n.length) put({ types: (['event', 'attraction', 'dining', 'stay'] as ItemType[]).filter((x) => n.includes(x)), kinds: [] }); else e.currentTarget.checked = true; }} />{TYPE_MANY[t]}</label>)}</div></fieldset>}
         {f.types.filter((t) => Object.keys(kindsFor(t)).length && (only || t === 'event' || t === 'attraction')).map((t) => <fieldset key={t} class="f-kinds"><legend>{t === 'event' ? 'Interests' : t === 'attraction' ? 'Kind of place' : 'Kind of stay'}</legend><div class="checks">{Object.entries(kindsFor(t)).map(([k, n]) => <label key={k}><input type="checkbox" checked={f.kinds.includes(k)} onChange={(e) => put({ kinds: e.currentTarget.checked ? [...f.kinds, k] : f.kinds.filter((x) => x !== k) })} />{n}</label>)}</div></fieldset>)}
-        <fieldset><legend>Cost</legend><div class="f-cost"><select aria-label="Cost" value={f.cost} onChange={(e) => put({ cost: e.currentTarget.value as Filters['cost'] })}><option value="any">Any cost</option><option value="free">Free</option><option value="paid">Paid</option></select>
-          {only && <label class="money">Up to CA$<input type="number" min="0" step="5" inputMode="numeric" value={f.max ?? ''} onChange={(e) => put({ max: e.currentTarget.value === '' ? undefined : Math.max(0, +e.currentTarget.value) })} />{only === 'stay' ? 'a night' : 'a person'}</label>}</div>
-          <label class="check"><input type="checkbox" checked={f.hideUnknown} onChange={(e) => put({ hideUnknown: e.currentTarget.checked })} />Hide unknown prices</label></fieldset>
         {!compact && wantEvents && <label class="check switch"><input type="checkbox" checked={f.archived} onChange={(e) => put({ archived: e.currentTarget.checked })} />Show archived events</label>}
       </form>
       {view === 'map' ? <div class="split"><div class="map-wrap"><Suspense fallback={<p class="map-msg">Loading map…</p>}>{ready && <MapView items={mapItems} selected={sel} onSelect={pickRow} fit={focus.current ? 0 : fit} onArea={(b) => setArea(b)} label={`Map of ${what}. The same listings are in the list beside it.`} view={layout === 'map' && !focus.current ? 'op.map' : undefined} />}</Suspense></div>{results}</div> : results}
@@ -170,9 +167,6 @@ function chips(f: Filters, d: Filters, put: (x: Partial<Filters>) => void, fixed
   if (f.near) out.push({ label: `Within ${f.near.km} km of ${f.near.label}`, off: () => put({ near: undefined, sort: 'date' }) });
   if (f.when !== d.when) out.push({ label: f.when === 'custom' ? `${f.from ?? '…'} to ${f.to ?? 'any date'}` : RANGES.find(([k]) => k === f.when)![1], off: () => put({ when: d.when, from: undefined, to: undefined }) });
   for (const k of f.kinds) out.push({ label: kindsFor('event')[k] ?? kindsFor('attraction')[k] ?? kindsFor('stay')[k] ?? k, off: () => put({ kinds: f.kinds.filter((y) => y !== k) }) });
-  if (f.cost !== 'any') out.push({ label: f.cost === 'free' ? 'Free' : 'Paid', off: () => put({ cost: 'any' }) });
-  if (f.max != null) out.push({ label: `Up to CA$${f.max}`, off: () => put({ max: undefined }) });
-  if (f.hideUnknown) out.push({ label: 'Known prices only', off: () => put({ hideUnknown: false }) });
   if (f.archived && !d.archived) out.push({ label: 'Archived shown', off: () => put({ archived: false }) });
   return out;
 }
