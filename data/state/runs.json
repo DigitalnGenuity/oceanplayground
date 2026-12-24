@@ -268,5 +268,286 @@
   },
   "warnings": [],
   "finished": "2026-12-23T20:34:56.623Z"
+ },
+ {
+  "id": "20261224T030916",
+  "started": "2026-12-24T03:09:16.694Z",
+  "status": "success",
+  "dryRun": false,
+  "sources": [
+   {
+    "id": "ns-government-news",
+    "status": "needs-claude"
+   },
+   {
+    "id": "ctv-atlantic",
+    "status": "needs-claude"
+   },
+   {
+    "id": "go-rock",
+    "status": "not-due"
+   },
+   {
+    "id": "xfm-antigonish",
+    "status": "not-due"
+   },
+   {
+    "id": "quad-counties",
+    "status": "needs-claude"
+   },
+   {
+    "id": "ns-health",
+    "status": "not-due"
+   },
+   {
+    "id": "cbrm",
+    "status": "not-due"
+   },
+   {
+    "id": "port-hawkesbury-reporter",
+    "status": "needs-claude"
+   },
+   {
+    "id": "halifax-herald",
+    "status": "needs-claude"
+   },
+   {
+    "id": "neptune",
+    "status": "not-due"
+   },
+   {
+    "id": "symphony-ns",
+    "status": "needs-claude"
+   },
+   {
+    "id": "decoste",
+    "status": "not-due"
+   },
+   {
+    "id": "centrestage",
+    "status": "needs-claude"
+   },
+   {
+    "id": "halifax-libraries",
+    "status": "needs-claude"
+   },
+   {
+    "id": "chester-playhouse",
+    "status": "needs-claude"
+   },
+   {
+    "id": "debut-atlantic",
+    "status": "not-due"
+   },
+   {
+    "id": "annapolis-royal",
+    "status": "needs-claude"
+   },
+   {
+    "id": "victoria-county",
+    "status": "needs-claude"
+   },
+   {
+    "id": "astor",
+    "status": "needs-claude"
+   },
+   {
+    "id": "acadia-pas",
+    "status": "needs-claude"
+   },
+   {
+    "id": "the-carleton",
+    "status": "needs-claude"
+   },
+   {
+    "id": "st-peters",
+    "status": "needs-claude"
+   },
+   {
+    "id": "cb-library",
+    "status": "needs-claude"
+   },
+   {
+    "id": "kings-theatre",
+    "status": "needs-claude"
+   },
+   {
+    "id": "scotiabank-centre",
+    "status": "needs-claude"
+   },
+   {
+    "id": "gaelic-college",
+    "status": "needs-claude"
+   },
+   {
+    "id": "novascotia-tourism",
+    "status": "needs-claude"
+   },
+   {
+    "id": "cape-breton-tourism",
+    "status": "needs-claude"
+   },
+   {
+    "id": "discover-halifax",
+    "status": "needs-claude"
+   },
+   {
+    "id": "coastal-ns",
+    "status": "needs-claude"
+   },
+   {
+    "id": "eventbrite",
+    "status": "disabled"
+   },
+   {
+    "id": "songkick",
+    "status": "disabled"
+   },
+   {
+    "id": "axs",
+    "status": "disabled"
+   },
+   {
+    "id": "livenation",
+    "status": "disabled"
+   },
+   {
+    "id": "allevents",
+    "status": "disabled"
+   },
+   {
+    "id": "facebook",
+    "status": "disabled"
+   },
+   {
+    "id": "ns-government-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "ns-health-jobs",
+    "status": "not-due"
+   },
+   {
+    "id": "ns-school-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "cbrm-jobs",
+    "status": "needs-claude"
+   },
+   {
+    "id": "iwk-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "job-bank",
+    "status": "disabled"
+   },
+   {
+    "id": "previous-site",
+    "status": "disabled"
+   },
+   {
+    "id": "official-site",
+    "status": "needs-claude"
+   },
+   {
+    "id": "overture-places",
+    "status": "not-due"
+   },
+   {
+    "id": "global-halifax",
+    "status": "ok",
+    "found": 10
+   },
+   {
+    "id": "the-coast",
+    "status": "unchanged",
+    "found": 0
+   }
+  ],
+  "counts": {
+   "added": 1,
+   "updated": 0,
+   "unchanged": 9,
+   "rejected": 0,
+   "archived": 0
+  },
+  "warnings": [],
+  "finished": "2026-12-24T03:09:18.465Z"
+ },
+ {
+  "id": "20261224T031234",
+  "started": "2026-12-24T03:12:34.191Z",
+  "status": "success",
+  "dryRun": false,
+  "sources": [
+   {
+    "id": "the-carleton",
+    "status": "ok",
+    "found": 46
+   },
+   {
+    "id": "symphony-ns",
+    "status": "ok",
+    "found": 17
+   },
+   {
+    "id": "acadia-pas",
+    "status": "ok",
+    "found": 4
+   },
+   {
+    "id": "scotiabank-centre",
+    "status": "ok",
+    "found": 47
+   },
+   {
+    "id": "kings-theatre",
+    "status": "ok",
+    "found": 69
+   },
+   {
+    "id": "port-hawkesbury-reporter",
+    "status": "ok",
+    "found": 6
+   },
+   {
+    "id": "ns-government-news",
+    "status": "ok",
+    "found": 1
+   }
+  ],
+  "counts": {
+   "added": 169,
+   "updated": 21,
+   "unchanged": 0,
+   "rejected": 0,
+   "archived": 0
+  },
+  "warnings": [],
+  "finished": "2026-12-24T03:12:34.503Z"
+ },
+ {
+  "id": "20261224T031246",
+  "started": "2026-12-24T03:12:46.123Z",
+  "status": "success",
+  "dryRun": false,
+  "sources": [
+   {
+    "id": "kings-theatre",
+    "status": "ok",
+    "found": 69
+   }
+  ],
+  "counts": {
+   "added": 0,
+   "updated": 19,
+   "unchanged": 50,
+   "rejected": 0,
+   "archived": 0
+  },
+  "warnings": [],
+  "finished": "2026-12-24T03:12:46.361Z"
  }
 ]
