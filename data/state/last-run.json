@@ -1,12 +1,12 @@
 {
- "id": "20261224T031246",
- "started": "2026-12-24T03:12:46.123Z",
- "finished": "2026-12-24T03:12:46.361Z",
+ "id": "20261224T092008",
+ "started": "2026-12-24T09:20:08.953Z",
+ "finished": "2026-12-24T09:20:09.245Z",
  "status": "success",
  "counts": {
-  "added": 0,
-  "updated": 19,
-  "unchanged": 50,
+  "added": 114,
+  "updated": 24,
+  "unchanged": 0,
   "rejected": 0,
   "archived": 0
  },

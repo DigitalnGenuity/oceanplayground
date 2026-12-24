@@ -60,7 +60,8 @@
   "attribution": "Facts and link only, credited to CTV Atlantic",
   "everyHours": 6,
   "parser": 1,
-  "enabled": true
+  "enabled": false,
+  "notes": "Its robots.txt names Claude crawlers among those it disallows (checked December 23, 2026), and Claude reads this page, so it stays off. Stories already stored stay up."
  },
  {
   "id": "go-rock",
@@ -165,7 +166,8 @@
   "attribution": "Facts and link only, credited to Halifax Herald",
   "everyHours": 24,
   "parser": 1,
-  "enabled": true
+  "enabled": false,
+  "notes": "Its robots.txt names Claude crawlers among those it disallows (checked December 23, 2026), and Claude reads this page, so it stays off. Stories already stored stay up."
  },
  {
   "id": "neptune",
