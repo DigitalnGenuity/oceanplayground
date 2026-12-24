@@ -1,15 +1,15 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"533f0958be29bab20cf704b30c7e1ec2\"",
-  "lastModified": "Thu, 24 Dec 2026 09:00:33 GMT",
-  "checked": "2026-12-24T09:09:17.388Z",
-  "ok": "2026-12-24T09:09:17.388Z"
+  "etag": "W/\"0bb397aa81483f4b3914bd1dbfc1aaf2\"",
+  "lastModified": "Thu, 24 Dec 2026 14:48:04 GMT",
+  "checked": "2026-12-24T15:09:08.932Z",
+  "ok": "2026-12-24T15:09:08.932Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"abf5f732651de5cab0f068e204d29749\"",
   "lastModified": "Wed, 23 Dec 2026 06:00:00 GMT",
-  "checked": "2026-12-24T09:09:17.388Z",
-  "ok": "2026-12-24T09:09:17.388Z"
+  "checked": "2026-12-24T15:09:08.932Z",
+  "ok": "2026-12-24T15:09:08.932Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-23T20:28:24.805Z",
@@ -25,7 +25,7 @@
   "checked": "2026-12-23T20:34:56.276Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-24T09:20:08.953Z"
+  "checked": "2026-12-24T15:15:30.780Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2026-12-23T20:34:56.276Z"
@@ -37,7 +37,7 @@
   "checked": "2026-12-23T20:34:56.276Z"
  },
  "https://www.gorock.ca/": {
-  "checked": "2026-12-23T20:34:56.276Z"
+  "checked": "2026-12-24T15:15:30.780Z"
  },
  "https://www.thecarleton.ca/": {
   "checked": "2026-12-24T03:12:34.191Z"
@@ -65,5 +65,11 @@
  },
  "https://gaeliccollege.edu/": {
   "checked": "2026-12-24T09:20:08.953Z"
+ },
+ "https://halifax.bibliocommons.com/": {
+  "checked": "2026-12-24T15:15:30.780Z"
+ },
+ "https://yourquadcounties.ca/": {
+  "checked": "2026-12-24T15:15:30.780Z"
  }
 }

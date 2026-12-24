@@ -793,5 +793,249 @@
   },
   "warnings": [],
   "finished": "2026-12-24T09:20:09.245Z"
+ },
+ {
+  "id": "20261224T150908",
+  "started": "2026-12-24T15:09:08.932Z",
+  "status": "success",
+  "dryRun": false,
+  "sources": [
+   {
+    "id": "ns-government-news",
+    "status": "needs-claude"
+   },
+   {
+    "id": "ctv-atlantic",
+    "status": "disabled"
+   },
+   {
+    "id": "go-rock",
+    "status": "needs-claude"
+   },
+   {
+    "id": "xfm-antigonish",
+    "status": "needs-claude"
+   },
+   {
+    "id": "quad-counties",
+    "status": "needs-claude"
+   },
+   {
+    "id": "ns-health",
+    "status": "not-due"
+   },
+   {
+    "id": "cbrm",
+    "status": "not-due"
+   },
+   {
+    "id": "port-hawkesbury-reporter",
+    "status": "not-due"
+   },
+   {
+    "id": "halifax-herald",
+    "status": "disabled"
+   },
+   {
+    "id": "neptune",
+    "status": "not-due"
+   },
+   {
+    "id": "symphony-ns",
+    "status": "not-due"
+   },
+   {
+    "id": "decoste",
+    "status": "not-due"
+   },
+   {
+    "id": "centrestage",
+    "status": "disabled"
+   },
+   {
+    "id": "halifax-libraries",
+    "status": "needs-claude"
+   },
+   {
+    "id": "chester-playhouse",
+    "status": "needs-claude"
+   },
+   {
+    "id": "debut-atlantic",
+    "status": "not-due"
+   },
+   {
+    "id": "annapolis-royal",
+    "status": "needs-claude"
+   },
+   {
+    "id": "victoria-county",
+    "status": "needs-claude"
+   },
+   {
+    "id": "astor",
+    "status": "needs-claude"
+   },
+   {
+    "id": "acadia-pas",
+    "status": "not-due"
+   },
+   {
+    "id": "the-carleton",
+    "status": "not-due"
+   },
+   {
+    "id": "st-peters",
+    "status": "needs-claude"
+   },
+   {
+    "id": "cb-library",
+    "status": "not-due"
+   },
+   {
+    "id": "kings-theatre",
+    "status": "not-due"
+   },
+   {
+    "id": "scotiabank-centre",
+    "status": "not-due"
+   },
+   {
+    "id": "gaelic-college",
+    "status": "not-due"
+   },
+   {
+    "id": "novascotia-tourism",
+    "status": "needs-claude"
+   },
+   {
+    "id": "cape-breton-tourism",
+    "status": "not-due"
+   },
+   {
+    "id": "discover-halifax",
+    "status": "needs-claude"
+   },
+   {
+    "id": "coastal-ns",
+    "status": "needs-claude"
+   },
+   {
+    "id": "eventbrite",
+    "status": "disabled"
+   },
+   {
+    "id": "songkick",
+    "status": "disabled"
+   },
+   {
+    "id": "axs",
+    "status": "disabled"
+   },
+   {
+    "id": "livenation",
+    "status": "disabled"
+   },
+   {
+    "id": "allevents",
+    "status": "disabled"
+   },
+   {
+    "id": "facebook",
+    "status": "disabled"
+   },
+   {
+    "id": "ns-government-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "ns-health-jobs",
+    "status": "not-due"
+   },
+   {
+    "id": "ns-school-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "cbrm-jobs",
+    "status": "needs-claude"
+   },
+   {
+    "id": "iwk-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "job-bank",
+    "status": "disabled"
+   },
+   {
+    "id": "previous-site",
+    "status": "disabled"
+   },
+   {
+    "id": "official-site",
+    "status": "needs-claude"
+   },
+   {
+    "id": "overture-places",
+    "status": "not-due"
+   },
+   {
+    "id": "global-halifax",
+    "status": "ok",
+    "found": 10
+   },
+   {
+    "id": "the-coast",
+    "status": "unchanged",
+    "found": 0
+   }
+  ],
+  "counts": {
+   "added": 0,
+   "updated": 0,
+   "unchanged": 10,
+   "rejected": 0,
+   "archived": 0
+  },
+  "warnings": [],
+  "finished": "2026-12-24T15:09:10.768Z"
+ },
+ {
+  "id": "20261224T151530",
+  "started": "2026-12-24T15:15:30.780Z",
+  "status": "success",
+  "dryRun": false,
+  "sources": [
+   {
+    "id": "halifax-libraries",
+    "status": "ok",
+    "found": 8
+   },
+   {
+    "id": "quad-counties",
+    "status": "ok",
+    "found": 5
+   },
+   {
+    "id": "go-rock",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "ns-government-news",
+    "status": "ok",
+    "found": 0
+   }
+  ],
+  "counts": {
+   "added": 12,
+   "updated": 1,
+   "unchanged": 0,
+   "rejected": 0,
+   "archived": 0
+  },
+  "warnings": [],
+  "finished": "2026-12-24T15:15:31.032Z"
  }
 ]
