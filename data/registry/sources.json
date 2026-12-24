@@ -227,7 +227,8 @@
   "attribution": "Facts and link only, credited to CentreStage Theatre",
   "everyHours": 24,
   "parser": 1,
-  "enabled": true
+  "enabled": false,
+  "notes": "Off: centrestage.org is Centre Stage in Greenville, South Carolina, not CentreStage Theatre in Kentville. Needs the right address first."
  },
  {
   "id": "halifax-libraries",
