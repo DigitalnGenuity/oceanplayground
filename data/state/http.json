@@ -1,15 +1,15 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"b56bdbe18c4c3b3360da555b0951b74c\"",
-  "lastModified": "Thu, 24 Dec 2026 21:01:42 GMT",
-  "checked": "2026-12-24T21:09:18.425Z",
-  "ok": "2026-12-24T21:09:18.425Z"
+  "etag": "W/\"7aa70df5a325f3443dfb39798f726c42\"",
+  "lastModified": "Fri, 25 Dec 2026 01:59:39 GMT",
+  "checked": "2026-12-25T03:09:12.721Z",
+  "ok": "2026-12-25T03:09:12.721Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"abf5f732651de5cab0f068e204d29749\"",
   "lastModified": "Wed, 23 Dec 2026 06:00:00 GMT",
-  "checked": "2026-12-24T21:09:18.425Z",
-  "ok": "2026-12-24T21:09:18.425Z"
+  "checked": "2026-12-25T03:09:12.721Z",
+  "ok": "2026-12-25T03:09:12.721Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-24T21:09:18.425Z",
@@ -70,6 +70,6 @@
   "checked": "2026-12-24T15:15:30.780Z"
  },
  "https://yourquadcounties.ca/": {
-  "checked": "2026-12-24T15:15:30.780Z"
+  "checked": "2026-12-25T03:10:53.120Z"
  }
 }
