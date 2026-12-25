@@ -1,15 +1,15 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"7aa70df5a325f3443dfb39798f726c42\"",
-  "lastModified": "Fri, 25 Dec 2026 01:59:39 GMT",
-  "checked": "2026-12-25T03:09:12.721Z",
-  "ok": "2026-12-25T03:09:12.721Z"
+  "etag": "W/\"ec07bfe4e81e76c09e06258a69882a5f\"",
+  "lastModified": "Fri, 25 Dec 2026 03:27:40 GMT",
+  "checked": "2026-12-25T09:09:17.962Z",
+  "ok": "2026-12-25T09:09:17.962Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"abf5f732651de5cab0f068e204d29749\"",
   "lastModified": "Wed, 23 Dec 2026 06:00:00 GMT",
-  "checked": "2026-12-25T03:09:12.721Z",
-  "ok": "2026-12-25T03:09:12.721Z"
+  "checked": "2026-12-25T09:09:17.962Z",
+  "ok": "2026-12-25T09:09:17.962Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-24T21:09:18.425Z",
@@ -58,7 +58,7 @@
   "checked": "2026-12-24T03:12:34.191Z"
  },
  "https://www.cbisland.com/": {
-  "checked": "2026-12-24T09:20:08.953Z"
+  "checked": "2026-12-25T09:10:45.317Z"
  },
  "https://cbrl.ca/": {
   "checked": "2026-12-24T09:20:08.953Z"
