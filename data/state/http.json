@@ -1,15 +1,15 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"ec07bfe4e81e76c09e06258a69882a5f\"",
-  "lastModified": "Fri, 25 Dec 2026 03:27:40 GMT",
-  "checked": "2026-12-25T09:09:17.962Z",
-  "ok": "2026-12-25T09:09:17.962Z"
+  "etag": "W/\"731f6f77d25cf194d959cfa3ea11810a\"",
+  "lastModified": "Fri, 25 Dec 2026 15:00:11 GMT",
+  "checked": "2026-12-25T15:09:12.340Z",
+  "ok": "2026-12-25T15:09:12.340Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"abf5f732651de5cab0f068e204d29749\"",
   "lastModified": "Wed, 23 Dec 2026 06:00:00 GMT",
-  "checked": "2026-12-25T09:09:17.962Z",
-  "ok": "2026-12-25T09:09:17.962Z"
+  "checked": "2026-12-25T15:09:12.340Z",
+  "ok": "2026-12-25T15:09:12.340Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-24T21:09:18.425Z",
@@ -25,7 +25,7 @@
   "checked": "2026-12-24T21:11:59.868Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-24T21:11:59.868Z"
+  "checked": "2026-12-25T15:16:42.725Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2026-12-23T20:34:56.276Z"
@@ -37,10 +37,10 @@
   "checked": "2026-12-24T21:11:59.868Z"
  },
  "https://www.gorock.ca/": {
-  "checked": "2026-12-24T15:15:30.780Z"
+  "checked": "2026-12-25T15:16:42.725Z"
  },
  "https://www.thecarleton.ca/": {
-  "checked": "2026-12-24T03:12:34.191Z"
+  "checked": "2026-12-25T15:16:42.725Z"
  },
  "https://symphonynovascotia.ca/": {
   "checked": "2026-12-24T03:12:34.191Z"
@@ -49,13 +49,13 @@
   "checked": "2026-12-24T03:12:34.191Z"
  },
  "https://www.scotiabank-centre.com/": {
-  "checked": "2026-12-24T03:12:34.191Z"
+  "checked": "2026-12-25T15:16:42.725Z"
  },
  "https://www.kingstheatre.ca/": {
-  "checked": "2026-12-24T03:12:46.123Z"
+  "checked": "2026-12-25T15:16:42.725Z"
  },
  "https://porthawkesburyreporter.com/": {
-  "checked": "2026-12-24T03:12:34.191Z"
+  "checked": "2026-12-25T15:16:42.725Z"
  },
  "https://www.cbisland.com/": {
   "checked": "2026-12-25T09:10:45.317Z"
@@ -67,9 +67,9 @@
   "checked": "2026-12-24T09:20:08.953Z"
  },
  "https://halifax.bibliocommons.com/": {
-  "checked": "2026-12-24T15:15:30.780Z"
+  "checked": "2026-12-25T15:16:42.725Z"
  },
  "https://yourquadcounties.ca/": {
-  "checked": "2026-12-25T03:10:53.120Z"
+  "checked": "2026-12-25T15:16:42.725Z"
  }
 }
