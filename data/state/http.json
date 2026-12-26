@@ -1,43 +1,43 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"c52c7bb8326ecb3e7f2dba86776de005\"",
-  "lastModified": "Fri, 25 Dec 2026 20:08:23 GMT",
-  "checked": "2026-12-25T21:09:08.980Z",
-  "ok": "2026-12-25T21:09:08.980Z"
+  "etag": "W/\"b467b72f902c9c2977f5668edcafed67\"",
+  "lastModified": "Sat, 26 Dec 2026 01:59:40 GMT",
+  "checked": "2026-12-26T03:09:06.239Z",
+  "ok": "2026-12-26T03:09:06.239Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"abf5f732651de5cab0f068e204d29749\"",
   "lastModified": "Wed, 23 Dec 2026 06:00:00 GMT",
-  "checked": "2026-12-25T21:09:08.980Z",
-  "ok": "2026-12-25T21:09:08.980Z"
+  "checked": "2026-12-26T03:09:06.239Z",
+  "ok": "2026-12-26T03:09:06.239Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-25T21:09:08.980Z",
   "ok": "2026-12-25T21:09:08.980Z"
  },
  "https://decostecentre.ca/": {
-  "checked": "2026-12-24T21:11:59.868Z"
+  "checked": "2026-12-26T03:10:24.412Z"
  },
  "https://www.neptunetheatre.com/": {
-  "checked": "2026-12-24T21:11:59.868Z"
+  "checked": "2026-12-26T03:10:24.412Z"
  },
  "https://www.debutatlantic.ca/": {
   "checked": "2026-12-24T21:11:59.868Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-25T15:16:42.725Z"
+  "checked": "2026-12-26T03:10:24.412Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2026-12-23T20:34:56.276Z"
  },
  "https://www.nshealth.ca/": {
-  "checked": "2026-12-24T21:11:59.868Z"
+  "checked": "2026-12-26T03:10:24.412Z"
  },
  "https://www.cbrm.ns.ca/": {
-  "checked": "2026-12-24T21:11:59.868Z"
+  "checked": "2026-12-26T03:10:24.412Z"
  },
  "https://www.gorock.ca/": {
-  "checked": "2026-12-25T15:16:42.725Z"
+  "checked": "2026-12-26T03:10:24.412Z"
  },
  "https://www.thecarleton.ca/": {
   "checked": "2026-12-25T15:16:42.725Z"
@@ -61,7 +61,7 @@
   "checked": "2026-12-25T09:10:45.317Z"
  },
  "https://cbrl.ca/": {
-  "checked": "2026-12-24T09:20:08.953Z"
+  "checked": "2026-12-26T03:10:24.412Z"
  },
  "https://gaeliccollege.edu/": {
   "checked": "2026-12-24T09:20:08.953Z"
@@ -70,6 +70,6 @@
   "checked": "2026-12-25T21:15:49.591Z"
  },
  "https://yourquadcounties.ca/": {
-  "checked": "2026-12-25T15:16:42.725Z"
+  "checked": "2026-12-26T03:10:24.412Z"
  }
 }
