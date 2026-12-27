@@ -1,22 +1,22 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"d02b279dd908f347c315471989ae2994\"",
-  "lastModified": "Sat, 26 Dec 2026 20:19:22 GMT",
-  "checked": "2026-12-26T21:09:11.598Z",
-  "ok": "2026-12-26T21:09:11.598Z"
+  "etag": "W/\"440b9846eb8ab32004ee94d05da9e7a6\"",
+  "lastModified": "Sun, 27 Dec 2026 02:27:13 GMT",
+  "checked": "2026-12-27T03:09:08.733Z",
+  "ok": "2026-12-27T03:09:08.733Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"abf5f732651de5cab0f068e204d29749\"",
   "lastModified": "Wed, 23 Dec 2026 06:00:00 GMT",
-  "checked": "2026-12-26T21:09:11.598Z",
-  "ok": "2026-12-26T21:09:11.598Z"
+  "checked": "2026-12-27T03:09:08.733Z",
+  "ok": "2026-12-27T03:09:08.733Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-26T21:09:11.598Z",
   "ok": "2026-12-26T21:09:11.598Z"
  },
  "https://decostecentre.ca/": {
-  "checked": "2026-12-26T03:10:24.412Z"
+  "checked": "2026-12-27T03:10:12.321Z"
  },
  "https://www.neptunetheatre.com/": {
   "checked": "2026-12-26T03:10:24.412Z"
@@ -25,19 +25,19 @@
   "checked": "2026-12-26T15:10:37.266Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-26T21:16:16.560Z"
+  "checked": "2026-12-27T03:10:12.321Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2026-12-23T20:34:56.276Z"
  },
  "https://www.nshealth.ca/": {
-  "checked": "2026-12-26T03:10:24.412Z"
+  "checked": "2026-12-27T03:10:12.321Z"
  },
  "https://www.cbrm.ns.ca/": {
-  "checked": "2026-12-26T03:10:24.412Z"
+  "checked": "2026-12-27T03:10:12.321Z"
  },
  "https://www.gorock.ca/": {
-  "checked": "2026-12-26T15:10:37.266Z"
+  "checked": "2026-12-27T03:10:12.321Z"
  },
  "https://www.thecarleton.ca/": {
   "checked": "2026-12-26T15:10:37.266Z"
@@ -55,13 +55,13 @@
   "checked": "2026-12-26T21:16:16.560Z"
  },
  "https://porthawkesburyreporter.com/": {
-  "checked": "2026-12-25T15:16:42.725Z"
+  "checked": "2026-12-27T03:10:12.321Z"
  },
  "https://www.cbisland.com/": {
   "checked": "2026-12-26T09:13:41.163Z"
  },
  "https://cbrl.ca/": {
-  "checked": "2026-12-26T03:10:24.412Z"
+  "checked": "2026-12-27T03:10:12.321Z"
  },
  "https://gaeliccollege.edu/": {
   "checked": "2026-12-26T15:10:37.266Z"
@@ -70,7 +70,7 @@
   "checked": "2026-12-26T21:16:16.560Z"
  },
  "https://yourquadcounties.ca/": {
-  "checked": "2026-12-26T15:10:37.266Z"
+  "checked": "2026-12-27T03:10:12.321Z"
  },
  "https://community.victoriacounty.com/": {
   "checked": "2026-12-26T09:13:41.163Z"
