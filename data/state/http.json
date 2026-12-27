@@ -1,19 +1,19 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"7965f74b71f2df14f7eddf1e3de5caa0\"",
-  "lastModified": "Sun, 27 Dec 2026 14:42:02 GMT",
-  "checked": "2026-12-27T15:09:14.216Z",
-  "ok": "2026-12-27T15:09:14.216Z"
+  "etag": "W/\"c3d49c61b095bfb63073bb26a7b8f968\"",
+  "lastModified": "Sun, 27 Dec 2026 20:51:34 GMT",
+  "checked": "2026-12-27T21:09:09.971Z",
+  "ok": "2026-12-27T21:09:09.971Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"abf5f732651de5cab0f068e204d29749\"",
   "lastModified": "Wed, 23 Dec 2026 06:00:00 GMT",
-  "checked": "2026-12-27T15:09:14.216Z",
-  "ok": "2026-12-27T15:09:14.216Z"
+  "checked": "2026-12-27T21:09:09.971Z",
+  "ok": "2026-12-27T21:09:09.971Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
-  "checked": "2026-12-26T21:09:11.598Z",
-  "ok": "2026-12-26T21:09:11.598Z"
+  "checked": "2026-12-27T21:09:09.971Z",
+  "ok": "2026-12-27T21:09:09.971Z"
  },
  "https://decostecentre.ca/": {
   "checked": "2026-12-27T03:10:12.321Z"
@@ -25,7 +25,7 @@
   "checked": "2026-12-27T15:10:16.297Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-27T15:10:16.297Z"
+  "checked": "2026-12-27T21:15:58.064Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2026-12-23T20:34:56.276Z"
@@ -52,7 +52,7 @@
   "checked": "2026-12-27T15:10:16.297Z"
  },
  "https://www.kingstheatre.ca/": {
-  "checked": "2026-12-26T21:16:16.560Z"
+  "checked": "2026-12-27T21:15:58.064Z"
  },
  "https://porthawkesburyreporter.com/": {
   "checked": "2026-12-27T03:10:12.321Z"
@@ -67,7 +67,7 @@
   "checked": "2026-12-27T15:10:16.297Z"
  },
  "https://halifax.bibliocommons.com/": {
-  "checked": "2026-12-26T21:16:16.560Z"
+  "checked": "2026-12-27T21:15:58.064Z"
  },
  "https://yourquadcounties.ca/": {
   "checked": "2026-12-27T15:10:16.297Z"
