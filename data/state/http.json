@@ -1,19 +1,19 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"0d52d8928f188cf567cc3301ed50b8b7\"",
-  "lastModified": "Tue, 29 Dec 2026 14:21:56 GMT",
-  "checked": "2026-12-29T15:09:16.454Z",
-  "ok": "2026-12-29T15:09:16.454Z"
+  "etag": "W/\"a205833d464496bdc9d698d9cba40c35\"",
+  "lastModified": "Tue, 29 Dec 2026 21:01:51 GMT",
+  "checked": "2026-12-29T21:09:08.618Z",
+  "ok": "2026-12-29T21:09:08.618Z"
  },
  "https://www.thecoast.ca/feed/": {
-  "etag": "W/\"abf5f732651de5cab0f068e204d29749\"",
-  "lastModified": "Wed, 23 Dec 2026 06:00:00 GMT",
-  "checked": "2026-12-29T15:09:16.454Z",
-  "ok": "2026-12-29T15:09:16.454Z"
+  "etag": "W/\"2ccdec5dab2fabe2541578576b45fe50\"",
+  "lastModified": "Tue, 29 Dec 2026 19:27:46 GMT",
+  "checked": "2026-12-29T21:09:08.618Z",
+  "ok": "2026-12-29T21:09:08.618Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
-  "checked": "2026-12-28T21:09:28.169Z",
-  "ok": "2026-12-28T21:09:28.169Z"
+  "checked": "2026-12-29T21:09:08.618Z",
+  "ok": "2026-12-29T21:09:08.618Z"
  },
  "https://decostecentre.ca/": {
   "checked": "2026-12-29T03:10:26.756Z"
@@ -25,7 +25,7 @@
   "checked": "2026-12-29T15:10:33.668Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-29T15:10:33.668Z"
+  "checked": "2026-12-29T21:16:06.812Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2026-12-23T20:34:56.276Z"
@@ -52,7 +52,7 @@
   "checked": "2026-12-29T15:10:33.668Z"
  },
  "https://www.kingstheatre.ca/": {
-  "checked": "2026-12-28T21:16:18.457Z"
+  "checked": "2026-12-29T21:16:06.812Z"
  },
  "https://porthawkesburyreporter.com/": {
   "checked": "2026-12-29T03:10:26.756Z"
@@ -64,10 +64,10 @@
   "checked": "2026-12-29T03:10:26.756Z"
  },
  "https://gaeliccollege.edu/": {
-  "checked": "2026-12-28T21:16:18.457Z"
+  "checked": "2026-12-29T21:16:06.812Z"
  },
  "https://halifax.bibliocommons.com/": {
-  "checked": "2026-12-28T21:16:18.457Z"
+  "checked": "2026-12-29T21:16:06.812Z"
  },
  "https://yourquadcounties.ca/": {
   "checked": "2026-12-29T15:10:33.668Z"
