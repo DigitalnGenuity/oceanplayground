@@ -1,11 +1,11 @@
 {
- "id": "20261230T151026",
- "started": "2026-12-30T15:10:26.997Z",
- "finished": "2026-12-30T15:10:27.172Z",
+ "id": "20261230T211348",
+ "started": "2026-12-30T21:13:48.096Z",
+ "finished": "2026-12-30T21:13:48.354Z",
  "status": "success",
  "counts": {
-  "added": 3,
-  "updated": 0,
+  "added": 58,
+  "updated": 9,
   "unchanged": 0,
   "rejected": 0,
   "archived": 0
