@@ -1,15 +1,15 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"fa609c4c8d55b27f8d1f99fcf057ae54\"",
-  "lastModified": "Wed, 30 Dec 2026 02:40:11 GMT",
-  "checked": "2026-12-30T03:09:21.713Z",
-  "ok": "2026-12-30T03:09:21.713Z"
+  "etag": "W/\"c046e6c6722c99d5dd25db95e4f659ff\"",
+  "lastModified": "Wed, 30 Dec 2026 05:51:50 GMT",
+  "checked": "2026-12-30T09:09:09.896Z",
+  "ok": "2026-12-30T09:09:09.896Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"2ccdec5dab2fabe2541578576b45fe50\"",
   "lastModified": "Tue, 29 Dec 2026 19:27:46 GMT",
-  "checked": "2026-12-30T03:09:21.713Z",
-  "ok": "2026-12-30T03:09:21.713Z"
+  "checked": "2026-12-30T09:09:09.896Z",
+  "ok": "2026-12-30T09:09:09.896Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-29T21:09:08.618Z",
@@ -19,13 +19,13 @@
   "checked": "2026-12-30T03:10:34.362Z"
  },
  "https://www.neptunetheatre.com/": {
-  "checked": "2026-12-29T09:10:44.415Z"
+  "checked": "2026-12-30T09:09:34.970Z"
  },
  "https://www.debutatlantic.ca/": {
   "checked": "2026-12-29T15:10:33.668Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-30T03:10:34.362Z"
+  "checked": "2026-12-30T09:09:34.970Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2026-12-23T20:34:56.276Z"
@@ -58,7 +58,7 @@
   "checked": "2026-12-30T03:10:34.362Z"
  },
  "https://www.cbisland.com/": {
-  "checked": "2026-12-29T09:10:44.415Z"
+  "checked": "2026-12-30T09:09:34.970Z"
  },
  "https://cbrl.ca/": {
   "checked": "2026-12-30T03:10:34.362Z"
@@ -73,6 +73,6 @@
   "checked": "2026-12-30T03:10:34.362Z"
  },
  "https://community.victoriacounty.com/": {
-  "checked": "2026-12-29T09:10:44.415Z"
+  "checked": "2026-12-30T09:09:34.970Z"
  }
 }
