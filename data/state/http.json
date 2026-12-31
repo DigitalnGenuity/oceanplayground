@@ -1,19 +1,19 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"c1138fdb50a344a865dc8843c7f336d0\"",
-  "lastModified": "Thu, 31 Dec 2026 14:49:14 GMT",
-  "checked": "2026-12-31T15:09:11.737Z",
-  "ok": "2026-12-31T15:09:11.737Z"
+  "etag": "W/\"9752b79275be8d3e88607626513ad42d\"",
+  "lastModified": "Thu, 31 Dec 2026 20:53:16 GMT",
+  "checked": "2026-12-31T21:09:23.560Z",
+  "ok": "2026-12-31T21:09:23.560Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"2ccdec5dab2fabe2541578576b45fe50\"",
   "lastModified": "Tue, 29 Dec 2026 19:27:46 GMT",
-  "checked": "2026-12-31T15:09:11.737Z",
-  "ok": "2026-12-31T15:09:11.737Z"
+  "checked": "2026-12-31T21:09:23.560Z",
+  "ok": "2026-12-31T21:09:23.560Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
-  "checked": "2026-12-30T21:09:04.870Z",
-  "ok": "2026-12-30T21:09:04.870Z"
+  "checked": "2026-12-31T21:09:23.560Z",
+  "ok": "2026-12-31T21:09:23.560Z"
  },
  "https://decostecentre.ca/": {
   "checked": "2026-12-31T03:11:11.183Z"
@@ -22,10 +22,10 @@
   "checked": "2026-12-31T09:11:45.395Z"
  },
  "https://www.debutatlantic.ca/": {
-  "checked": "2026-12-30T15:10:26.997Z"
+  "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-31T15:10:51.795Z"
+  "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2026-12-31T15:10:51.795Z"
@@ -52,7 +52,7 @@
   "checked": "2026-12-31T15:10:51.795Z"
  },
  "https://www.kingstheatre.ca/": {
-  "checked": "2026-12-30T21:13:48.096Z"
+  "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://porthawkesburyreporter.com/": {
   "checked": "2026-12-31T03:11:11.183Z"
@@ -67,7 +67,7 @@
   "checked": "2026-12-30T21:13:48.096Z"
  },
  "https://halifax.bibliocommons.com/": {
-  "checked": "2026-12-30T21:13:48.096Z"
+  "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://yourquadcounties.ca/": {
   "checked": "2026-12-31T15:10:51.795Z"
@@ -76,16 +76,16 @@
   "checked": "2026-12-31T09:11:45.395Z"
  },
  "https://chesterplayhouse.ca/": {
-  "checked": "2026-12-30T21:13:48.096Z"
+  "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://astortheatre.ca/": {
-  "checked": "2026-12-30T21:13:48.096Z"
+  "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://annapolisroyal.com/": {
-  "checked": "2026-12-30T21:13:48.096Z"
+  "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://www.visitstpeters.com/": {
-  "checked": "2026-12-30T21:13:48.096Z"
+  "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://coastalnovascotia.ca/": {
   "checked": "2026-12-31T09:11:45.395Z"

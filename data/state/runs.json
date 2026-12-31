@@ -1,249 +1,5 @@
 [
  {
-  "id": "20261226T211616",
-  "started": "2026-12-26T21:16:16.560Z",
-  "status": "success",
-  "dryRun": false,
-  "sources": [
-   {
-    "id": "halifax-libraries",
-    "status": "ok",
-    "found": 7
-   },
-   {
-    "id": "ns-government-news",
-    "status": "ok",
-    "found": 0
-   },
-   {
-    "id": "kings-theatre",
-    "status": "ok",
-    "found": 0
-   },
-   {
-    "id": "symphony-ns",
-    "status": "ok",
-    "found": 0
-   }
-  ],
-  "counts": {
-   "added": 7,
-   "updated": 0,
-   "unchanged": 0,
-   "rejected": 0,
-   "archived": 0
-  },
-  "warnings": [],
-  "finished": "2026-12-26T21:16:16.768Z"
- },
- {
-  "id": "20261227T030908",
-  "started": "2026-12-27T03:09:08.733Z",
-  "status": "success",
-  "dryRun": false,
-  "sources": [
-   {
-    "id": "ns-government-news",
-    "status": "needs-claude"
-   },
-   {
-    "id": "ctv-atlantic",
-    "status": "disabled"
-   },
-   {
-    "id": "go-rock",
-    "status": "needs-claude"
-   },
-   {
-    "id": "xfm-antigonish",
-    "status": "needs-claude"
-   },
-   {
-    "id": "quad-counties",
-    "status": "needs-claude"
-   },
-   {
-    "id": "ns-health",
-    "status": "needs-claude"
-   },
-   {
-    "id": "cbrm",
-    "status": "needs-claude"
-   },
-   {
-    "id": "port-hawkesbury-reporter",
-    "status": "needs-claude"
-   },
-   {
-    "id": "halifax-herald",
-    "status": "disabled"
-   },
-   {
-    "id": "neptune",
-    "status": "needs-claude"
-   },
-   {
-    "id": "symphony-ns",
-    "status": "not-due"
-   },
-   {
-    "id": "decoste",
-    "status": "needs-claude"
-   },
-   {
-    "id": "centrestage",
-    "status": "disabled"
-   },
-   {
-    "id": "halifax-libraries",
-    "status": "not-due"
-   },
-   {
-    "id": "chester-playhouse",
-    "status": "needs-claude"
-   },
-   {
-    "id": "debut-atlantic",
-    "status": "not-due"
-   },
-   {
-    "id": "annapolis-royal",
-    "status": "needs-claude"
-   },
-   {
-    "id": "victoria-county",
-    "status": "not-due"
-   },
-   {
-    "id": "astor",
-    "status": "needs-claude"
-   },
-   {
-    "id": "acadia-pas",
-    "status": "not-due"
-   },
-   {
-    "id": "the-carleton",
-    "status": "not-due"
-   },
-   {
-    "id": "st-peters",
-    "status": "needs-claude"
-   },
-   {
-    "id": "cb-library",
-    "status": "needs-claude"
-   },
-   {
-    "id": "kings-theatre",
-    "status": "not-due"
-   },
-   {
-    "id": "scotiabank-centre",
-    "status": "not-due"
-   },
-   {
-    "id": "gaelic-college",
-    "status": "not-due"
-   },
-   {
-    "id": "novascotia-tourism",
-    "status": "needs-claude"
-   },
-   {
-    "id": "cape-breton-tourism",
-    "status": "not-due"
-   },
-   {
-    "id": "discover-halifax",
-    "status": "needs-claude"
-   },
-   {
-    "id": "coastal-ns",
-    "status": "needs-claude"
-   },
-   {
-    "id": "eventbrite",
-    "status": "disabled"
-   },
-   {
-    "id": "songkick",
-    "status": "disabled"
-   },
-   {
-    "id": "axs",
-    "status": "disabled"
-   },
-   {
-    "id": "livenation",
-    "status": "disabled"
-   },
-   {
-    "id": "allevents",
-    "status": "disabled"
-   },
-   {
-    "id": "facebook",
-    "status": "disabled"
-   },
-   {
-    "id": "ns-government-jobs",
-    "status": "disabled"
-   },
-   {
-    "id": "ns-health-jobs",
-    "status": "not-due"
-   },
-   {
-    "id": "ns-school-jobs",
-    "status": "disabled"
-   },
-   {
-    "id": "cbrm-jobs",
-    "status": "needs-claude"
-   },
-   {
-    "id": "iwk-jobs",
-    "status": "disabled"
-   },
-   {
-    "id": "job-bank",
-    "status": "disabled"
-   },
-   {
-    "id": "previous-site",
-    "status": "disabled"
-   },
-   {
-    "id": "official-site",
-    "status": "needs-claude"
-   },
-   {
-    "id": "overture-places",
-    "status": "not-due"
-   },
-   {
-    "id": "global-halifax",
-    "status": "ok",
-    "found": 10
-   },
-   {
-    "id": "the-coast",
-    "status": "unchanged",
-    "found": 0
-   }
-  ],
-  "counts": {
-   "added": 0,
-   "updated": 0,
-   "unchanged": 10,
-   "rejected": 0,
-   "archived": 2
-  },
-  "warnings": [],
-  "finished": "2026-12-27T03:09:10.508Z"
- },
- {
   "id": "20261227T031012",
   "started": "2026-12-27T03:10:12.321Z",
   "status": "success",
@@ -4957,5 +4713,270 @@
   },
   "warnings": [],
   "finished": "2026-12-31T15:10:52.011Z"
+ },
+ {
+  "id": "20261231T210923",
+  "started": "2026-12-31T21:09:23.560Z",
+  "status": "success",
+  "dryRun": false,
+  "sources": [
+   {
+    "id": "ns-government-news",
+    "status": "needs-claude"
+   },
+   {
+    "id": "ctv-atlantic",
+    "status": "disabled"
+   },
+   {
+    "id": "go-rock",
+    "status": "not-due"
+   },
+   {
+    "id": "xfm-antigonish",
+    "status": "not-due"
+   },
+   {
+    "id": "quad-counties",
+    "status": "not-due"
+   },
+   {
+    "id": "ns-health",
+    "status": "not-due"
+   },
+   {
+    "id": "cbrm",
+    "status": "not-due"
+   },
+   {
+    "id": "port-hawkesbury-reporter",
+    "status": "not-due"
+   },
+   {
+    "id": "halifax-herald",
+    "status": "disabled"
+   },
+   {
+    "id": "neptune",
+    "status": "not-due"
+   },
+   {
+    "id": "symphony-ns",
+    "status": "not-due"
+   },
+   {
+    "id": "decoste",
+    "status": "not-due"
+   },
+   {
+    "id": "centrestage",
+    "status": "disabled"
+   },
+   {
+    "id": "halifax-libraries",
+    "status": "needs-claude"
+   },
+   {
+    "id": "chester-playhouse",
+    "status": "needs-claude"
+   },
+   {
+    "id": "debut-atlantic",
+    "status": "needs-claude"
+   },
+   {
+    "id": "annapolis-royal",
+    "status": "needs-claude"
+   },
+   {
+    "id": "victoria-county",
+    "status": "not-due"
+   },
+   {
+    "id": "astor",
+    "status": "needs-claude"
+   },
+   {
+    "id": "acadia-pas",
+    "status": "not-due"
+   },
+   {
+    "id": "the-carleton",
+    "status": "not-due"
+   },
+   {
+    "id": "st-peters",
+    "status": "needs-claude"
+   },
+   {
+    "id": "cb-library",
+    "status": "not-due"
+   },
+   {
+    "id": "kings-theatre",
+    "status": "needs-claude"
+   },
+   {
+    "id": "scotiabank-centre",
+    "status": "not-due"
+   },
+   {
+    "id": "gaelic-college",
+    "status": "needs-claude"
+   },
+   {
+    "id": "novascotia-tourism",
+    "status": "needs-claude"
+   },
+   {
+    "id": "cape-breton-tourism",
+    "status": "not-due"
+   },
+   {
+    "id": "discover-halifax",
+    "status": "needs-claude"
+   },
+   {
+    "id": "coastal-ns",
+    "status": "not-due"
+   },
+   {
+    "id": "eventbrite",
+    "status": "disabled"
+   },
+   {
+    "id": "songkick",
+    "status": "disabled"
+   },
+   {
+    "id": "axs",
+    "status": "disabled"
+   },
+   {
+    "id": "livenation",
+    "status": "disabled"
+   },
+   {
+    "id": "allevents",
+    "status": "disabled"
+   },
+   {
+    "id": "facebook",
+    "status": "disabled"
+   },
+   {
+    "id": "ns-government-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "ns-school-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "cbrm-jobs",
+    "status": "needs-claude"
+   },
+   {
+    "id": "iwk-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "job-bank",
+    "status": "disabled"
+   },
+   {
+    "id": "previous-site",
+    "status": "disabled"
+   },
+   {
+    "id": "official-site",
+    "status": "needs-claude"
+   },
+   {
+    "id": "overture-places",
+    "status": "not-due"
+   },
+   {
+    "id": "global-halifax",
+    "status": "ok",
+    "found": 10
+   },
+   {
+    "id": "the-coast",
+    "status": "unchanged",
+    "found": 0
+   },
+   {
+    "id": "ns-health-jobs",
+    "status": "ok",
+    "found": 166
+   }
+  ],
+  "counts": {
+   "added": 12,
+   "updated": 3,
+   "unchanged": 161,
+   "rejected": 0,
+   "archived": 2
+  },
+  "warnings": [],
+  "finished": "2026-12-31T21:09:34.558Z"
+ },
+ {
+  "id": "20261231T211649",
+  "started": "2026-12-31T21:16:49.979Z",
+  "status": "success",
+  "dryRun": false,
+  "sources": [
+   {
+    "id": "halifax-libraries",
+    "status": "ok",
+    "found": 5
+   },
+   {
+    "id": "kings-theatre",
+    "status": "ok",
+    "found": 1
+   },
+   {
+    "id": "ns-government-news",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "chester-playhouse",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "debut-atlantic",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "annapolis-royal",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "astor",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "st-peters",
+    "status": "ok",
+    "found": 0
+   }
+  ],
+  "counts": {
+   "added": 6,
+   "updated": 0,
+   "unchanged": 0,
+   "rejected": 0,
+   "archived": 0
+  },
+  "warnings": [],
+  "finished": "2026-12-31T21:16:50.213Z"
  }
 ]
