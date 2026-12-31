@@ -1,15 +1,15 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"c2c09d6ebca825f4cb029965581cd661\"",
-  "lastModified": "Thu, 31 Dec 2026 04:04:51 GMT",
-  "checked": "2026-12-31T09:09:16.835Z",
-  "ok": "2026-12-31T09:09:16.835Z"
+  "etag": "W/\"c1138fdb50a344a865dc8843c7f336d0\"",
+  "lastModified": "Thu, 31 Dec 2026 14:49:14 GMT",
+  "checked": "2026-12-31T15:09:11.737Z",
+  "ok": "2026-12-31T15:09:11.737Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"2ccdec5dab2fabe2541578576b45fe50\"",
   "lastModified": "Tue, 29 Dec 2026 19:27:46 GMT",
-  "checked": "2026-12-31T09:09:16.835Z",
-  "ok": "2026-12-31T09:09:16.835Z"
+  "checked": "2026-12-31T15:09:11.737Z",
+  "ok": "2026-12-31T15:09:11.737Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-30T21:09:04.870Z",
@@ -25,10 +25,10 @@
   "checked": "2026-12-30T15:10:26.997Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-31T09:11:45.395Z"
+  "checked": "2026-12-31T15:10:51.795Z"
  },
  "https://www.989xfm.ca/": {
-  "checked": "2026-12-31T03:11:11.183Z"
+  "checked": "2026-12-31T15:10:51.795Z"
  },
  "https://www.nshealth.ca/": {
   "checked": "2026-12-31T03:11:11.183Z"
@@ -37,19 +37,19 @@
   "checked": "2026-12-31T03:11:11.183Z"
  },
  "https://www.gorock.ca/": {
-  "checked": "2026-12-31T03:11:11.183Z"
+  "checked": "2026-12-31T15:10:51.795Z"
  },
  "https://www.thecarleton.ca/": {
-  "checked": "2026-12-30T15:10:26.997Z"
+  "checked": "2026-12-31T15:10:51.795Z"
  },
  "https://symphonynovascotia.ca/": {
-  "checked": "2026-12-30T15:10:26.997Z"
+  "checked": "2026-12-31T15:10:51.795Z"
  },
  "https://pas.acadiau.ca/": {
-  "checked": "2026-12-30T15:10:26.997Z"
+  "checked": "2026-12-31T15:10:51.795Z"
  },
  "https://www.scotiabank-centre.com/": {
-  "checked": "2026-12-30T15:10:26.997Z"
+  "checked": "2026-12-31T15:10:51.795Z"
  },
  "https://www.kingstheatre.ca/": {
   "checked": "2026-12-30T21:13:48.096Z"
@@ -70,7 +70,7 @@
   "checked": "2026-12-30T21:13:48.096Z"
  },
  "https://yourquadcounties.ca/": {
-  "checked": "2026-12-31T03:11:11.183Z"
+  "checked": "2026-12-31T15:10:51.795Z"
  },
  "https://community.victoriacounty.com/": {
   "checked": "2026-12-31T09:11:45.395Z"
