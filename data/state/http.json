@@ -1,15 +1,15 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"145d0ce17ef6985ca577b5696d4727fd\"",
-  "lastModified": "Thu, 31 Dec 2026 02:19:12 GMT",
-  "checked": "2026-12-31T03:09:12.209Z",
-  "ok": "2026-12-31T03:09:12.209Z"
+  "etag": "W/\"c2c09d6ebca825f4cb029965581cd661\"",
+  "lastModified": "Thu, 31 Dec 2026 04:04:51 GMT",
+  "checked": "2026-12-31T09:09:16.835Z",
+  "ok": "2026-12-31T09:09:16.835Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"2ccdec5dab2fabe2541578576b45fe50\"",
   "lastModified": "Tue, 29 Dec 2026 19:27:46 GMT",
-  "checked": "2026-12-31T03:09:12.209Z",
-  "ok": "2026-12-31T03:09:12.209Z"
+  "checked": "2026-12-31T09:09:16.835Z",
+  "ok": "2026-12-31T09:09:16.835Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-30T21:09:04.870Z",
@@ -19,13 +19,13 @@
   "checked": "2026-12-31T03:11:11.183Z"
  },
  "https://www.neptunetheatre.com/": {
-  "checked": "2026-12-30T09:09:34.970Z"
+  "checked": "2026-12-31T09:11:45.395Z"
  },
  "https://www.debutatlantic.ca/": {
   "checked": "2026-12-30T15:10:26.997Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-31T03:11:11.183Z"
+  "checked": "2026-12-31T09:11:45.395Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2026-12-31T03:11:11.183Z"
@@ -58,10 +58,10 @@
   "checked": "2026-12-31T03:11:11.183Z"
  },
  "https://www.cbisland.com/": {
-  "checked": "2026-12-30T09:09:34.970Z"
+  "checked": "2026-12-31T09:11:45.395Z"
  },
  "https://cbrl.ca/": {
-  "checked": "2026-12-30T03:10:34.362Z"
+  "checked": "2026-12-31T09:11:45.395Z"
  },
  "https://gaeliccollege.edu/": {
   "checked": "2026-12-30T21:13:48.096Z"
@@ -73,7 +73,7 @@
   "checked": "2026-12-31T03:11:11.183Z"
  },
  "https://community.victoriacounty.com/": {
-  "checked": "2026-12-30T09:09:34.970Z"
+  "checked": "2026-12-31T09:11:45.395Z"
  },
  "https://chesterplayhouse.ca/": {
   "checked": "2026-12-30T21:13:48.096Z"
@@ -86,5 +86,8 @@
  },
  "https://www.visitstpeters.com/": {
   "checked": "2026-12-30T21:13:48.096Z"
+ },
+ "https://coastalnovascotia.ca/": {
+  "checked": "2026-12-31T09:11:45.395Z"
  }
 }
