@@ -1,15 +1,15 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"9752b79275be8d3e88607626513ad42d\"",
-  "lastModified": "Thu, 31 Dec 2026 20:53:16 GMT",
-  "checked": "2026-12-31T21:09:23.560Z",
-  "ok": "2026-12-31T21:09:23.560Z"
+  "etag": "W/\"95108f95b7819f4857ae073f94900993\"",
+  "lastModified": "Fri, 01 Jan 2027 02:50:22 GMT",
+  "checked": "2027-01-01T03:09:07.652Z",
+  "ok": "2027-01-01T03:09:07.652Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"2ccdec5dab2fabe2541578576b45fe50\"",
   "lastModified": "Tue, 29 Dec 2026 19:27:46 GMT",
-  "checked": "2026-12-31T21:09:23.560Z",
-  "ok": "2026-12-31T21:09:23.560Z"
+  "checked": "2027-01-01T03:09:07.652Z",
+  "ok": "2027-01-01T03:09:07.652Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2026-12-31T21:09:23.560Z",
@@ -25,19 +25,19 @@
   "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2026-12-31T21:16:49.979Z"
+  "checked": "2027-01-01T03:10:24.852Z"
  },
  "https://www.989xfm.ca/": {
-  "checked": "2026-12-31T15:10:51.795Z"
+  "checked": "2027-01-01T03:10:24.852Z"
  },
  "https://www.nshealth.ca/": {
-  "checked": "2026-12-31T03:11:11.183Z"
+  "checked": "2027-01-01T03:10:24.852Z"
  },
  "https://www.cbrm.ns.ca/": {
-  "checked": "2026-12-31T03:11:11.183Z"
+  "checked": "2027-01-01T03:10:24.852Z"
  },
  "https://www.gorock.ca/": {
-  "checked": "2026-12-31T15:10:51.795Z"
+  "checked": "2027-01-01T03:10:24.852Z"
  },
  "https://www.thecarleton.ca/": {
   "checked": "2026-12-31T15:10:51.795Z"
@@ -55,7 +55,7 @@
   "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://porthawkesburyreporter.com/": {
-  "checked": "2026-12-31T03:11:11.183Z"
+  "checked": "2027-01-01T03:10:24.852Z"
  },
  "https://www.cbisland.com/": {
   "checked": "2026-12-31T09:11:45.395Z"
@@ -64,13 +64,13 @@
   "checked": "2026-12-31T09:11:45.395Z"
  },
  "https://gaeliccollege.edu/": {
-  "checked": "2026-12-30T21:13:48.096Z"
+  "checked": "2027-01-01T03:10:24.852Z"
  },
  "https://halifax.bibliocommons.com/": {
   "checked": "2026-12-31T21:16:49.979Z"
  },
  "https://yourquadcounties.ca/": {
-  "checked": "2026-12-31T15:10:51.795Z"
+  "checked": "2027-01-01T03:10:24.852Z"
  },
  "https://community.victoriacounty.com/": {
   "checked": "2026-12-31T09:11:45.395Z"
