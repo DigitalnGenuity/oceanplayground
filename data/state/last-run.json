@@ -1,11 +1,11 @@
 {
- "id": "20270101T031024",
- "started": "2027-01-01T03:10:24.852Z",
- "finished": "2027-01-01T03:10:25.079Z",
+ "id": "20270101T091017",
+ "started": "2027-01-01T09:10:17.902Z",
+ "finished": "2027-01-01T09:10:18.078Z",
  "status": "success",
  "counts": {
-  "added": 3,
-  "updated": 0,
+  "added": 2,
+  "updated": 1,
   "unchanged": 0,
   "rejected": 0,
   "archived": 0
