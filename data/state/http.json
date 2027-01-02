@@ -1,31 +1,31 @@
 {
  "https://globalnews.ca/halifax/feed/": {
-  "etag": "W/\"08d764a8891b9ff0279a78dfec36aa15\"",
-  "lastModified": "Sat, 02 Jan 2027 03:07:53 GMT",
-  "checked": "2027-01-02T03:09:12.984Z",
-  "ok": "2027-01-02T03:09:12.984Z"
+  "etag": "W/\"a7795bb416492bdd4235dda2eb75faab\"",
+  "lastModified": "Sat, 02 Jan 2027 08:02:27 GMT",
+  "checked": "2027-01-02T09:09:14.382Z",
+  "ok": "2027-01-02T09:09:14.382Z"
  },
  "https://www.thecoast.ca/feed/": {
   "etag": "W/\"2ccdec5dab2fabe2541578576b45fe50\"",
   "lastModified": "Tue, 29 Dec 2026 19:27:46 GMT",
-  "checked": "2027-01-02T03:09:12.984Z",
-  "ok": "2027-01-02T03:09:12.984Z"
+  "checked": "2027-01-02T09:09:14.382Z",
+  "ok": "2027-01-02T09:09:14.382Z"
  },
  "https://jobs.nshealth.ca/nsha/go/All-Opportunities/2571417/": {
   "checked": "2027-01-01T21:09:11.674Z",
   "ok": "2027-01-01T21:09:11.674Z"
  },
  "https://decostecentre.ca/": {
-  "checked": "2027-01-01T09:10:17.902Z"
+  "checked": "2027-01-02T09:09:52.456Z"
  },
  "https://www.neptunetheatre.com/": {
-  "checked": "2027-01-01T09:10:17.902Z"
+  "checked": "2027-01-02T09:09:52.456Z"
  },
  "https://www.debutatlantic.ca/": {
   "checked": "2027-01-01T21:17:56.795Z"
  },
  "https://news.novascotia.ca/": {
-  "checked": "2027-01-02T03:09:40.091Z"
+  "checked": "2027-01-02T09:09:52.456Z"
  },
  "https://www.989xfm.ca/": {
   "checked": "2027-01-02T03:09:40.091Z"
@@ -58,10 +58,10 @@
   "checked": "2027-01-02T03:09:40.091Z"
  },
  "https://www.cbisland.com/": {
-  "checked": "2027-01-01T09:10:17.902Z"
+  "checked": "2027-01-02T09:09:52.456Z"
  },
  "https://cbrl.ca/": {
-  "checked": "2027-01-01T09:10:17.902Z"
+  "checked": "2027-01-02T09:09:52.456Z"
  },
  "https://gaeliccollege.edu/": {
   "checked": "2027-01-02T03:09:40.091Z"
@@ -73,7 +73,7 @@
   "checked": "2027-01-02T03:09:40.091Z"
  },
  "https://community.victoriacounty.com/": {
-  "checked": "2027-01-01T09:10:17.902Z"
+  "checked": "2027-01-02T09:09:52.456Z"
  },
  "https://chesterplayhouse.ca/": {
   "checked": "2027-01-01T21:17:56.795Z"
@@ -88,6 +88,6 @@
   "checked": "2027-01-01T21:17:56.795Z"
  },
  "https://coastalnovascotia.ca/": {
-  "checked": "2027-01-01T09:10:17.902Z"
+  "checked": "2027-01-02T09:09:52.456Z"
  }
 }
