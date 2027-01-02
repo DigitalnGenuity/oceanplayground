@@ -1,269 +1,5 @@
 [
  {
-  "id": "20261228T031026",
-  "started": "2026-12-28T03:10:26.464Z",
-  "status": "success",
-  "dryRun": false,
-  "sources": [
-   {
-    "id": "go-rock",
-    "status": "ok",
-    "found": 2
-   },
-   {
-    "id": "quad-counties",
-    "status": "ok",
-    "found": 1
-   },
-   {
-    "id": "ns-government-news",
-    "status": "ok",
-    "found": 0
-   },
-   {
-    "id": "ns-health",
-    "status": "ok",
-    "found": 0
-   },
-   {
-    "id": "cbrm",
-    "status": "ok",
-    "found": 0
-   },
-   {
-    "id": "port-hawkesbury-reporter",
-    "status": "ok",
-    "found": 0
-   },
-   {
-    "id": "decoste",
-    "status": "ok",
-    "found": 0
-   },
-   {
-    "id": "cb-library",
-    "status": "ok",
-    "found": 0
-   }
-  ],
-  "counts": {
-   "added": 3,
-   "updated": 0,
-   "unchanged": 0,
-   "rejected": 0,
-   "archived": 0
-  },
-  "warnings": [],
-  "finished": "2026-12-28T03:10:26.719Z"
- },
- {
-  "id": "20261228T090913",
-  "started": "2026-12-28T09:09:13.201Z",
-  "status": "success",
-  "dryRun": false,
-  "sources": [
-   {
-    "id": "ns-government-news",
-    "status": "needs-claude"
-   },
-   {
-    "id": "ctv-atlantic",
-    "status": "disabled"
-   },
-   {
-    "id": "go-rock",
-    "status": "not-due"
-   },
-   {
-    "id": "xfm-antigonish",
-    "status": "needs-claude"
-   },
-   {
-    "id": "quad-counties",
-    "status": "not-due"
-   },
-   {
-    "id": "ns-health",
-    "status": "not-due"
-   },
-   {
-    "id": "cbrm",
-    "status": "not-due"
-   },
-   {
-    "id": "port-hawkesbury-reporter",
-    "status": "not-due"
-   },
-   {
-    "id": "halifax-herald",
-    "status": "disabled"
-   },
-   {
-    "id": "neptune",
-    "status": "needs-claude"
-   },
-   {
-    "id": "symphony-ns",
-    "status": "needs-claude"
-   },
-   {
-    "id": "decoste",
-    "status": "not-due"
-   },
-   {
-    "id": "centrestage",
-    "status": "disabled"
-   },
-   {
-    "id": "halifax-libraries",
-    "status": "not-due"
-   },
-   {
-    "id": "chester-playhouse",
-    "status": "needs-claude"
-   },
-   {
-    "id": "debut-atlantic",
-    "status": "not-due"
-   },
-   {
-    "id": "annapolis-royal",
-    "status": "needs-claude"
-   },
-   {
-    "id": "victoria-county",
-    "status": "needs-claude"
-   },
-   {
-    "id": "astor",
-    "status": "needs-claude"
-   },
-   {
-    "id": "acadia-pas",
-    "status": "not-due"
-   },
-   {
-    "id": "the-carleton",
-    "status": "not-due"
-   },
-   {
-    "id": "st-peters",
-    "status": "needs-claude"
-   },
-   {
-    "id": "cb-library",
-    "status": "not-due"
-   },
-   {
-    "id": "kings-theatre",
-    "status": "not-due"
-   },
-   {
-    "id": "scotiabank-centre",
-    "status": "not-due"
-   },
-   {
-    "id": "gaelic-college",
-    "status": "not-due"
-   },
-   {
-    "id": "novascotia-tourism",
-    "status": "needs-claude"
-   },
-   {
-    "id": "cape-breton-tourism",
-    "status": "needs-claude"
-   },
-   {
-    "id": "discover-halifax",
-    "status": "needs-claude"
-   },
-   {
-    "id": "coastal-ns",
-    "status": "needs-claude"
-   },
-   {
-    "id": "eventbrite",
-    "status": "disabled"
-   },
-   {
-    "id": "songkick",
-    "status": "disabled"
-   },
-   {
-    "id": "axs",
-    "status": "disabled"
-   },
-   {
-    "id": "livenation",
-    "status": "disabled"
-   },
-   {
-    "id": "allevents",
-    "status": "disabled"
-   },
-   {
-    "id": "facebook",
-    "status": "disabled"
-   },
-   {
-    "id": "ns-government-jobs",
-    "status": "disabled"
-   },
-   {
-    "id": "ns-health-jobs",
-    "status": "not-due"
-   },
-   {
-    "id": "ns-school-jobs",
-    "status": "disabled"
-   },
-   {
-    "id": "cbrm-jobs",
-    "status": "needs-claude"
-   },
-   {
-    "id": "iwk-jobs",
-    "status": "disabled"
-   },
-   {
-    "id": "job-bank",
-    "status": "disabled"
-   },
-   {
-    "id": "previous-site",
-    "status": "disabled"
-   },
-   {
-    "id": "official-site",
-    "status": "needs-claude"
-   },
-   {
-    "id": "overture-places",
-    "status": "not-due"
-   },
-   {
-    "id": "global-halifax",
-    "status": "ok",
-    "found": 10
-   },
-   {
-    "id": "the-coast",
-    "status": "unchanged",
-    "found": 0
-   }
-  ],
-  "counts": {
-   "added": 0,
-   "updated": 0,
-   "unchanged": 10,
-   "rejected": 0,
-   "archived": 6
-  },
-  "warnings": [],
-  "finished": "2026-12-28T09:09:14.949Z"
- },
- {
   "id": "20261228T090945",
   "started": "2026-12-28T09:09:45.753Z",
   "status": "success",
@@ -5018,5 +4754,269 @@
   },
   "warnings": [],
   "finished": "2027-01-01T21:17:57.050Z"
+ },
+ {
+  "id": "20270102T030912",
+  "started": "2027-01-02T03:09:12.984Z",
+  "status": "success",
+  "dryRun": false,
+  "sources": [
+   {
+    "id": "ns-government-news",
+    "status": "needs-claude"
+   },
+   {
+    "id": "ctv-atlantic",
+    "status": "disabled"
+   },
+   {
+    "id": "go-rock",
+    "status": "needs-claude"
+   },
+   {
+    "id": "xfm-antigonish",
+    "status": "needs-claude"
+   },
+   {
+    "id": "quad-counties",
+    "status": "needs-claude"
+   },
+   {
+    "id": "ns-health",
+    "status": "needs-claude"
+   },
+   {
+    "id": "cbrm",
+    "status": "needs-claude"
+   },
+   {
+    "id": "port-hawkesbury-reporter",
+    "status": "needs-claude"
+   },
+   {
+    "id": "halifax-herald",
+    "status": "disabled"
+   },
+   {
+    "id": "neptune",
+    "status": "not-due"
+   },
+   {
+    "id": "symphony-ns",
+    "status": "not-due"
+   },
+   {
+    "id": "decoste",
+    "status": "not-due"
+   },
+   {
+    "id": "centrestage",
+    "status": "disabled"
+   },
+   {
+    "id": "halifax-libraries",
+    "status": "not-due"
+   },
+   {
+    "id": "chester-playhouse",
+    "status": "not-due"
+   },
+   {
+    "id": "debut-atlantic",
+    "status": "not-due"
+   },
+   {
+    "id": "annapolis-royal",
+    "status": "not-due"
+   },
+   {
+    "id": "victoria-county",
+    "status": "not-due"
+   },
+   {
+    "id": "astor",
+    "status": "not-due"
+   },
+   {
+    "id": "acadia-pas",
+    "status": "not-due"
+   },
+   {
+    "id": "the-carleton",
+    "status": "not-due"
+   },
+   {
+    "id": "st-peters",
+    "status": "not-due"
+   },
+   {
+    "id": "cb-library",
+    "status": "not-due"
+   },
+   {
+    "id": "kings-theatre",
+    "status": "not-due"
+   },
+   {
+    "id": "scotiabank-centre",
+    "status": "not-due"
+   },
+   {
+    "id": "gaelic-college",
+    "status": "needs-claude"
+   },
+   {
+    "id": "novascotia-tourism",
+    "status": "needs-claude"
+   },
+   {
+    "id": "cape-breton-tourism",
+    "status": "not-due"
+   },
+   {
+    "id": "discover-halifax",
+    "status": "needs-claude"
+   },
+   {
+    "id": "coastal-ns",
+    "status": "not-due"
+   },
+   {
+    "id": "eventbrite",
+    "status": "disabled"
+   },
+   {
+    "id": "songkick",
+    "status": "disabled"
+   },
+   {
+    "id": "axs",
+    "status": "disabled"
+   },
+   {
+    "id": "livenation",
+    "status": "disabled"
+   },
+   {
+    "id": "allevents",
+    "status": "disabled"
+   },
+   {
+    "id": "facebook",
+    "status": "disabled"
+   },
+   {
+    "id": "ns-government-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "ns-health-jobs",
+    "status": "not-due"
+   },
+   {
+    "id": "ns-school-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "cbrm-jobs",
+    "status": "needs-claude"
+   },
+   {
+    "id": "iwk-jobs",
+    "status": "disabled"
+   },
+   {
+    "id": "job-bank",
+    "status": "disabled"
+   },
+   {
+    "id": "previous-site",
+    "status": "disabled"
+   },
+   {
+    "id": "official-site",
+    "status": "needs-claude"
+   },
+   {
+    "id": "overture-places",
+    "status": "not-due"
+   },
+   {
+    "id": "the-coast",
+    "status": "unchanged",
+    "found": 0
+   },
+   {
+    "id": "global-halifax",
+    "status": "ok",
+    "found": 10
+   }
+  ],
+  "counts": {
+   "added": 0,
+   "updated": 0,
+   "unchanged": 10,
+   "rejected": 0,
+   "archived": 0
+  },
+  "warnings": [],
+  "finished": "2027-01-02T03:09:15.076Z"
+ },
+ {
+  "id": "20270102T030940",
+  "started": "2027-01-02T03:09:40.091Z",
+  "status": "success",
+  "dryRun": false,
+  "sources": [
+   {
+    "id": "ns-government-news",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "go-rock",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "xfm-antigonish",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "quad-counties",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "ns-health",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "cbrm",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "port-hawkesbury-reporter",
+    "status": "ok",
+    "found": 0
+   },
+   {
+    "id": "gaelic-college",
+    "status": "ok",
+    "found": 0
+   }
+  ],
+  "counts": {
+   "added": 0,
+   "updated": 0,
+   "unchanged": 0,
+   "rejected": 0,
+   "archived": 0
+  },
+  "warnings": [],
+  "finished": "2027-01-02T03:09:40.287Z"
  }
 ]
